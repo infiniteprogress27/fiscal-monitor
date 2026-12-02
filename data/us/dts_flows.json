@@ -2,16 +2,6 @@
  "sample": false,
  "series": [
   {
-   "date": "2026-10-15",
-   "deposits": 491.9,
-   "withdrawals": 442.1
-  },
-  {
-   "date": "2026-10-16",
-   "deposits": 71.5,
-   "withdrawals": 39.9
-  },
-  {
    "date": "2026-10-19",
    "deposits": 64.5,
    "withdrawals": 31.2
@@ -145,7 +135,17 @@
    "date": "2026-11-25",
    "deposits": 44.2,
    "withdrawals": 113.9
+  },
+  {
+   "date": "2026-11-27",
+   "deposits": 405.3,
+   "withdrawals": 359.6
+  },
+  {
+   "date": "2026-11-30",
+   "deposits": 307.0,
+   "withdrawals": 254.3
   }
  ],
- "fetched_at": "2026-11-29T03:10:04.128241Z"
+ "fetched_at": "2026-12-02T17:45:02.831014Z"
 }
