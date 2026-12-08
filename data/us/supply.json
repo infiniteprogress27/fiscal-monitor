@@ -1860,7 +1860,13 @@
    "tbills_share": 23.0,
    "bills_bn": 7382.0,
    "soma_bills": 571.5
+  },
+  {
+   "month": "2026-11",
+   "tbills_share": 23.4,
+   "bills_bn": 7609.0,
+   "soma_bills": 585.9
   }
  ],
- "fetched_at": "2026-12-01T00:48:33.059880Z"
+ "fetched_at": "2026-12-08T01:04:34.193061Z"
 }
