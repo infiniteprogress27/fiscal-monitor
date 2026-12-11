@@ -1,37 +1,37 @@
 {
  "sample": false,
- "as_of": "2026-10",
+ "as_of": "2026-11",
  "rows": [
   {
    "id": "rev_ind",
    "cat": "个人所得税",
-   "fytd": 186.0,
-   "fytd_prior": 217.0
+   "fytd": 366.0,
+   "fytd_prior": 364.0
   },
   {
    "id": "rev_pay",
    "cat": "Payroll(社保税)",
-   "fytd": 131.0,
-   "fytd_prior": 128.0
+   "fytd": 276.0,
+   "fytd_prior": 266.0
   },
   {
    "id": "rev_tariff",
    "cat": "关税",
-   "fytd": 19.0,
-   "fytd_prior": 31.0
-  },
-  {
-   "id": "rev_corp",
-   "cat": "企业所得税",
-   "fytd": 18.0,
-   "fytd_prior": 15.0
+   "fytd": 39.0,
+   "fytd_prior": 62.0
   },
   {
    "id": "rev_other",
    "cat": "其他收入",
-   "fytd": 14.0,
-   "fytd_prior": 13.0
+   "fytd": 28.0,
+   "fytd_prior": 27.0
+  },
+  {
+   "id": "rev_corp",
+   "cat": "企业所得税",
+   "fytd": 17.0,
+   "fytd_prior": 22.0
   }
  ],
- "fetched_at": "2026-12-10T10:41:38.034850Z"
+ "fetched_at": "2026-12-11T11:43:43.663374Z"
 }
