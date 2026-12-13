@@ -2,11 +2,6 @@
  "sample": false,
  "series": [
   {
-   "date": "2026-10-28",
-   "deposits": 35.6,
-   "withdrawals": 105.8
-  },
-  {
    "date": "2026-10-29",
    "deposits": 373.8,
    "withdrawals": 358.7
@@ -152,5 +147,5 @@
    "withdrawals": 351.3
   }
  ],
- "fetched_at": "2026-12-12T11:56:35.348229Z"
+ "fetched_at": "2026-12-13T09:44:39.117425Z"
 }
