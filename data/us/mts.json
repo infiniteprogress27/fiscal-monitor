@@ -579,10 +579,10 @@
   },
   {
    "month": "2026-11",
-   "receipts": 357.1,
-   "outlays": 539.7,
-   "balance": -182.6
+   "receipts": 557.9,
+   "outlays": 580.6,
+   "balance": -22.8
   }
  ],
- "fetched_at": "2026-12-12T11:56:57.260240Z"
+ "fetched_at": "2026-12-15T09:17:00.285325Z"
 }
