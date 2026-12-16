@@ -2,6 +2,13 @@
  "sample": false,
  "records": [
   {
+   "op_date": "2026-12-16",
+   "bucket": null,
+   "max_bn": null,
+   "accepted_bn": null,
+   "offer_to_max": null
+  },
+  {
    "op_date": "2026-12-08",
    "bucket": null,
    "max_bn": null,
@@ -240,5 +247,5 @@
    "offer_to_max": null
   }
  ],
- "fetched_at": "2026-12-15T15:08:58.627443Z"
+ "fetched_at": "2026-12-16T08:09:32.842079Z"
 }
