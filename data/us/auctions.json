@@ -480,67 +480,7 @@
    "pd_pct": null,
    "indirect_pct": null,
    "tail_bp": null
-  },
-  {
-   "auction_date": "2026-09-16",
-   "type": "Bill",
-   "term": "17-Week",
-   "cusip": "912797WQ6",
-   "offering_bn": 72.0,
-   "high_yield": 4.141,
-   "btc": 2.72,
-   "pd_pct": null,
-   "indirect_pct": null,
-   "tail_bp": null
-  },
-  {
-   "auction_date": "2026-09-15",
-   "type": "Bond",
-   "term": "19-Year 11-Month",
-   "cusip": "912810UX4",
-   "offering_bn": 13.0,
-   "high_yield": 5.42,
-   "btc": 2.57,
-   "pd_pct": null,
-   "indirect_pct": null,
-   "tail_bp": null
-  },
-  {
-   "auction_date": "2026-09-15",
-   "type": "Bill",
-   "term": "6-Week",
-   "cusip": "912797SK4",
-   "offering_bn": 75.0,
-   "high_yield": 3.921,
-   "btc": 3.16,
-   "pd_pct": null,
-   "indirect_pct": null,
-   "tail_bp": null
-  },
-  {
-   "auction_date": "2026-09-14",
-   "type": "Bill",
-   "term": "26-Week",
-   "cusip": "912797UD7",
-   "offering_bn": 79.0,
-   "high_yield": 4.203,
-   "btc": 2.74,
-   "pd_pct": null,
-   "indirect_pct": null,
-   "tail_bp": null
-  },
-  {
-   "auction_date": "2026-09-14",
-   "type": "Bill",
-   "term": "13-Week",
-   "cusip": "912797VH7",
-   "offering_bn": 92.0,
-   "high_yield": 4.066,
-   "btc": 2.64,
-   "pd_pct": null,
-   "indirect_pct": null,
-   "tail_bp": null
   }
  ],
- "fetched_at": "2026-12-17T23:58:26.814438Z"
+ "fetched_at": "2026-12-21T20:40:13.924324Z"
 }

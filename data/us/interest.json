@@ -2,10 +2,6 @@
  "sample": false,
  "series": [
   {
-   "month": "2016-10",
-   "expense_bn": 23.0
-  },
-  {
    "month": "2016-11",
    "expense_bn": 28.7
   },
@@ -490,5 +486,5 @@
    "expense_bn": 129.7
   }
  ],
- "fetched_at": "2026-12-15T09:17:05.611147Z"
+ "fetched_at": "2026-12-21T20:40:01.361649Z"
 }
