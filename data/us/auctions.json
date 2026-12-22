@@ -444,43 +444,7 @@
    "pd_pct": null,
    "indirect_pct": null,
    "tail_bp": null
-  },
-  {
-   "auction_date": "2026-09-17",
-   "type": "Note",
-   "term": "9-Year 10-Month",
-   "cusip": "91282CRE3",
-   "offering_bn": 19.0,
-   "high_yield": 2.653,
-   "btc": 2.24,
-   "pd_pct": null,
-   "indirect_pct": null,
-   "tail_bp": null
-  },
-  {
-   "auction_date": "2026-09-17",
-   "type": "Bill",
-   "term": "4-Week",
-   "cusip": "912797VM6",
-   "offering_bn": 90.0,
-   "high_yield": 3.885,
-   "btc": 3.02,
-   "pd_pct": null,
-   "indirect_pct": null,
-   "tail_bp": null
-  },
-  {
-   "auction_date": "2026-09-17",
-   "type": "Bill",
-   "term": "8-Week",
-   "cusip": "912797VX2",
-   "offering_bn": 85.0,
-   "high_yield": 3.999,
-   "btc": 2.94,
-   "pd_pct": null,
-   "indirect_pct": null,
-   "tail_bp": null
   }
  ],
- "fetched_at": "2026-12-21T23:48:36.418313Z"
+ "fetched_at": "2026-12-22T02:27:01.590142Z"
 }
