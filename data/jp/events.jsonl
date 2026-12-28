@@ -89,8 +89,8 @@
 {"id": "jpauc-2026-12-24-2年", "date": "2026-12-24", "cat": "发行", "owner": "auctions_jp", "dtype": "自动", "label": "招标 2年 ¥2.8T", "checklist": [], "status": "occurred", "created_at": "2026-11-11", "result": {"summary": "倍数 3.72 · 尾差 0.5bp"}}
 {"id": "jpauc-2026-12-25-流动性供给", "date": "2026-12-25", "cat": "发行", "owner": "auctions_jp", "dtype": "估", "label": "招标 流动性供给 ¥0.6T", "checklist": [], "status": "cancelled", "created_at": "2026-09-27"}
 {"id": "jpauc-2027-01-01-10年", "date": "2027-01-01", "cat": "发行", "owner": "auctions_jp", "dtype": "估", "label": "招标 10年 ¥2.6T", "checklist": [], "status": "cancelled", "created_at": "2026-10-04"}
-{"id": "jpauc-2027-01-05-10年", "date": "2027-01-05", "cat": "发行", "owner": "auctions_jp", "dtype": "公告", "label": "招标 10年", "checklist": [], "status": "scheduled", "created_at": "2026-12-01"}
-{"id": "jpauc-2027-01-07-30年", "date": "2027-01-07", "cat": "发行", "owner": "auctions_jp", "dtype": "公告", "label": "招标 30年", "checklist": [], "status": "scheduled", "created_at": "2026-12-01"}
+{"id": "jpauc-2027-01-05-10年", "date": "2027-01-05", "cat": "发行", "owner": "auctions_jp", "dtype": "公告", "label": "招标 10年 ¥2.6T", "checklist": [], "status": "scheduled", "created_at": "2026-12-01"}
+{"id": "jpauc-2027-01-07-30年", "date": "2027-01-07", "cat": "发行", "owner": "auctions_jp", "dtype": "公告", "label": "招标 30年 ¥0.6T", "checklist": [], "status": "scheduled", "created_at": "2026-12-01"}
 {"id": "jpauc-2027-01-08-5年", "date": "2027-01-08", "cat": "发行", "owner": "auctions_jp", "dtype": "估", "label": "招标 5年 ¥2.4T", "checklist": [], "status": "cancelled", "created_at": "2026-10-11"}
 {"id": "jpauc-2027-01-11-20年", "date": "2027-01-11", "cat": "发行", "owner": "auctions_jp", "dtype": "估", "label": "招标 20年 ¥0.9T", "checklist": [], "status": "cancelled", "created_at": "2026-10-14"}
 {"id": "jpauc-2027-01-13-5年", "date": "2027-01-13", "cat": "发行", "owner": "auctions_jp", "dtype": "公告", "label": "招标 5年", "checklist": [], "status": "scheduled", "created_at": "2026-12-01"}
