@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-30T09:19Z",
+ "as_of": "2026-12-30T09:35Z",
  "data": [
   {
    "ds": "debt",
@@ -71,15 +71,14 @@
   {
    "ds": "upcoming",
    "name": "即将拍卖",
-   "last": "2026-10-29",
-   "age": 62,
+   "last": "2027-01-05",
+   "age": -6,
    "max": 2,
-   "late": true,
+   "late": false,
    "objs": [
     "qra_cycle",
     "issuance_forward"
-   ],
-   "since": "2026-12-30"
+   ]
   },
   {
    "ds": "issuance_fwd",
