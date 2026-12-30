@@ -1984,7 +1984,7 @@
    "bills": 2162.0,
    "bills_mat": 2209.5,
    "bills_known": 260.0,
-   "bills_t": 2373.6,
+   "bills_t": 2373.5,
    "bills_mat_t": 2209.5,
    "coupon_auc": 366,
    "bills_auc": 2162.0
@@ -2043,7 +2043,7 @@
    "off_buybacks": 80,
    "off_net_bills": 532,
    "open_bill_auctions": 75,
-   "scale": 1.1112250486999575
+   "scale": 1.111222181654972
   }
  },
  "weeks": [
@@ -3006,5 +3006,5 @@
    "FRN": 30
   }
  },
- "fetched_at": "2026-12-30T09:33:32.051940Z"
+ "fetched_at": "2026-12-30T22:57:14.974792Z"
 }

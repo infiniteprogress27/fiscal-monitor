@@ -3,14 +3,6 @@
  "records": [
   {
    "announce": "2026-12-29",
-   "auction_date": "2026-12-30",
-   "issue_date": "2027-01-05",
-   "type": "Bill",
-   "term": "17-Week",
-   "offering_bn": 75.0
-  },
-  {
-   "announce": "2026-12-29",
    "auction_date": "2026-12-31",
    "issue_date": "2027-01-05",
    "type": "Bill",
@@ -50,5 +42,5 @@
    "offering_bn": null
   }
  ],
- "fetched_at": "2026-12-30T09:31:06.564928Z"
+ "fetched_at": "2026-12-30T22:57:12.231023Z"
 }
