@@ -42,6 +42,7 @@ jobs:
         env:
           CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
           CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Commit if changed
         run: |
           git config user.name fiscal-bot
@@ -51,3 +52,7 @@ jobs:
           # 运行期间main可能有人工推送(代码/锚), 先rebase再推; 人工不碰data/docs(pre-commit守门), 不会冲突
           git pull --rebase origin main
           git push
+      # 数据已提交后再检查: 有当天新出现的停更则本次运行标红, GitHub发失败邮件
+      - name: Freshness gate
+        if: ${{ steps.m.outputs.mode != 'sample' }}
+        run: python scripts/freshness.py --check

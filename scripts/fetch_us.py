@@ -66,6 +66,19 @@ def api_get(endpoint, params, max_pages=6):
     return out
 
 
+def auctions_all(start, fields=None, flt="", max_pages=20):
+    """拍卖记录(拍卖日>=start), FiscalData历史 + TreasuryDirect补齐。各用途统一走这里, 不直接调auctions_query。
+    flt: 附加FiscalData过滤; 有附加过滤时调用方对返回再自行过滤(TreasuryDirect侧不带过滤)。"""
+    import auctions_src as A
+    q = {"filter": f"auction_date:gte:{start}" + (f",{flt}" if flt else ""), "sort": "auction_date"}
+    if fields: q["fields"] = fields
+    try:
+        fd = api_get("/v1/accounting/od/auctions_query", q, max_pages=max_pages)
+    except Exception as e:
+        print(f"    FiscalData拍卖接口失败, 只用TreasuryDirect: {e}"); fd = []
+    return [r for r in A.merge(fd, start=date.fromisoformat(start)) if (r.get("auction_date") or "") >= start]
+
+
 def ago(n):
     return (TODAY - timedelta(days=n)).isoformat()
 
@@ -214,26 +227,37 @@ def fetch_tga():
 
 
 def fetch_mts():
-    """MTS表1: classification=月份名 + MTH/D; dfct_sur赤字为正取负。"""
+    """MTS表1。每份报告含上一财年与本财年逐月行, 月份行的年份由其父行(FY 20XX)决定, 不是record_date;
+    同月取最新一份报告的修订值。写入前与报告自带的Year-to-Date合计核对, 不平则保留上一版。"""
     recs = api_get("/v1/accounting/mts/mts_table_1",
                    {"filter": f"record_date:gte:{ago(2950)}", "sort": "record_date"}, max_pages=8)
-    bym = {}
+    fy_of = {}
     for r in recs:
-        if (r.get("record_type_cd"), r.get("data_type_cd")) != ("MTH", "D"): continue
-        if (r.get("classification_desc") or "") not in MONTHS_EN: continue
-        rcpt = _pick(r, ["current_month_gross_rcpt_amt"])
-        outl = _pick(r, ["current_month_gross_outly_amt"])
+        m = re.fullmatch(r"FY (\d{4})", (r.get("classification_desc") or "").strip())
+        if m: fy_of[(r["record_date"], r["classification_id"])] = int(m[1])
+    bym, ytd = {}, {}
+    for r in recs:                                             # record_date升序, 后写覆盖先写
+        fy = fy_of.get((r["record_date"], r.get("parent_id")))
+        if not fy: continue
+        name = (r.get("classification_desc") or "").strip()
+        rcpt, outl = _pick(r, ["current_month_gross_rcpt_amt"]), _pick(r, ["current_month_gross_outly_amt"])
         dfct = _pick(r, ["current_month_dfct_sur_amt"])
-        if rcpt is None or outl is None: continue
-        bym[r["record_date"][:7]] = {
-            "receipts": round(rcpt/1e9, 1), "outlays": round(outl/1e9, 1),
-            "balance": round((-dfct if dfct is not None else rcpt-outl)/1e9, 1)}
+        if name == "Year-to-Date":
+            if dfct is not None: ytd[fy] = (r["record_date"], -dfct / 1e9)
+            continue
+        if name not in MONTHS_EN or rcpt is None or outl is None: continue
+        mi = datetime.strptime(name, "%B").month
+        bym[f"{fy - (mi >= 10)}-{mi:02d}"] = {"receipts": round(rcpt/1e9, 1), "outlays": round(outl/1e9, 1),
+                                             "balance": round((-dfct if dfct is not None else rcpt-outl)/1e9, 1)}
     s = [{"month": m, **v} for m, v in sorted(bym.items())]
     if not s:
         if recs: _debug("mts", recs)
         print("  !! mts零命中, 保留上一版")
         return
-    _write("mts", {"sample": False, "series": s})
+    for fy, (rd, tot) in ytd.items():
+        got = sum(r["balance"] for r in s if f"{fy-1}-10" <= r["month"] <= f"{fy}-09")
+        assert abs(got - tot) < 3, f"MTS FY{fy}逐月合计{got:.0f}与报告合计{tot:.0f}不平"
+    _write("mts", {"sample": False, "series": s, "ytd_check": {str(k): round(v[1], 1) for k, v in ytd.items()}})
 
 
 def _fetch_cat(table, name, mapping, labels, rest_id=None):
@@ -265,8 +289,7 @@ def _fetch_cat(table, name, mapping, labels, rest_id=None):
 
 
 def fetch_auctions():
-    recs = api_get("/v1/accounting/od/auctions_query",
-                   {"filter": f"auction_date:gte:{ago(95)}", "sort": "-auction_date"})
+    recs = auctions_all(ago(95))[::-1]
     rows = []
     for r in recs:
         off = _pick(r, ["offering_amt", "total_accepted"])
@@ -283,10 +306,13 @@ def fetch_auctions():
 
 
 def fetch_upcoming():
-    recs = api_get("/v1/accounting/od/upcoming_auctions", {"sort": "auction_date"})
+    # FiscalData的upcoming_auctions混有2024年旧记录且自2026-10停更, 改取TreasuryDirect(已公告+已排定)
+    import auctions_src as A
+    recs = sorted(A.td_upcoming(), key=lambda r: r.get("auction_date") or "")
+    if not recs: raise RuntimeError("TreasuryDirect upcoming为空")
     rows = [{"announce": r.get("announcemt_date") or r.get("announcement_date"),
              "auction_date": r.get("auction_date"), "issue_date": r.get("issue_date"),
-             "type": r.get("security_type"), "term": r.get("security_term"),
+             "type": A.kind(r), "term": r.get("security_term"),
              "offering_bn": round(_pick(r, ["offering_amt"])/1e9, 1) if _pick(r, ["offering_amt"]) else None}
             for r in recs]
     _write("upcoming", {"sample": False, "records": rows})
@@ -299,25 +325,53 @@ BUYBACK_ENDPOINTS = ["/v1/accounting/od/treasury_securities_buybacks_operations"
                      "/v1/accounting/od/buybacks"]
 
 def fetch_buybacks():
-    recs, used = [], None
-    for ep in BUYBACK_ENDPOINTS:
+    """逐场回购结果(近180天) + 2024年以来累计(全量求和, 不再用人工锚)。"""
+    recs = []
+    for ep in ["/v1/accounting/od/buybacks_operations"] + BUYBACK_ENDPOINTS:
         try:
-            recs = api_get(ep, {"filter": f"operation_date:gte:{ago(180)}", "sort": "-operation_date"})
-            if recs:
-                used = ep; break
+            recs = api_get(ep, {"filter": "operation_date:gte:2024-04-01", "sort": "-operation_date"})
+            if recs: print(f"  buybacks端点: {ep}"); break
         except Exception:
             continue
-    if used: print(f"  buybacks端点: {used}")
-    rows = []
+    seen, rows, cum = set(), [], 0.0
+    lo = ago(180)
     for r in recs:
-        mx = _pick(r, ["max_purchase_amt", "maximum_purchase_amt"])
+        key = (r.get("operation_date"), r.get("operation_start_time_est"), r.get("maturity_bucket"))
+        if key in seen: continue
+        seen.add(key)
+        mx = _pick(r, ["max_par_amt_redeemed", "max_purchase_amt", "maximum_purchase_amt"])
         acc = _pick(r, ["total_par_amt_accepted", "par_amt_accepted", "total_accepted_amt"])
-        rows.append({"op_date": r.get("operation_date"), "bucket": r.get("security_bucket") or r.get("bucket_desc"),
+        off = _pick(r, ["total_par_amt_offered"])
+        cum += (acc or 0) / 1e9
+        if (r.get("operation_date") or "") < lo: continue
+        rows.append({"op_date": r.get("operation_date"), "bucket": _bb_bucket(f"{r.get('security_type') or ''} {r.get('maturity_bucket') or ''}"),
+                     "type": "现金管理" if "cash" in (r.get("operation_type") or "").lower() else "流动性支持",
                      "max_bn": round(mx/1e9, 2) if mx else None,
-                     "accepted_bn": round(acc/1e9, 2) if acc else None,
-                     "offer_to_max": _pick(r, ["offer_to_max_ratio"])})
+                     "offered_bn": round(off/1e9, 2) if off is not None else None,
+                     "accepted_bn": round(acc/1e9, 2) if acc is not None else None,
+                     "offer_to_max": round(off/mx, 1) if off is not None and mx else None})
     if not rows and recs: _debug("buybacks", recs)
-    _write("buybacks", {"sample": False, "records": rows})
+    _write("buybacks", {"sample": False, "records": rows, "cum_bn": round(cum, 1),
+                        "cum_from": min((r["operation_date"] for r in recs), default=None), "n_ops": len(seen)})
+
+
+Z1_SERIES = [("货币市场基金", ["BOGZ1FL633061105Q"]), ("存款类银行机构", ["BOGZ1FL703061105Q"]), ("家庭与非营利机构(含境内对冲基金)", ["HNOTSAQ027S"]),
+             ("保险公司", ["BOGZ1FL523061105Q"]), ("私人与州地方养老金", ["BOGZ1FL573061105Q", "BOGZ1FL223061143Q"])]
+
+
+def fetch_z1():
+    """Z.1各部门国债持有(FRED镜像, 百万→十亿)。养老金不含联邦雇员基金(其持有主要为非流通国债)。"""
+    import requests, csv, io
+    def ser(sid):
+        r = requests.get("https://fred.stlouisfed.org/graph/fredgraph.csv", params={"id": sid, "cosd": ago(900)}, timeout=60)
+        r.raise_for_status()
+        return {(x.get("observation_date") or x.get("DATE")): float(x[sid]) / 1000 for x in csv.DictReader(io.StringIO(r.text)) if x.get(sid) not in (None, "", ".")}
+    got = [(n, [ser(i) for i in ids]) for n, ids in Z1_SERIES]
+    d = min(max(x) for _, xs in got for x in xs)
+    q = f"{d[:4]}Q{(int(d[5:7]) + 2) // 3}"
+    ly = f"{int(d[:4]) - 1}{d[4:]}"
+    rows = [{"holder": n, "bn": round(sum(x[d] for x in xs)), "yoy_bn": round(sum(x[d] - x[ly] for x in xs)) if all(ly in x for x in xs) else None} for n, xs in got]
+    _write("z1_holders", {"sample": False, "as_of": q, "rows": rows, "source": "Federal Reserve Z.1 via FRED"})
 
 
 def fetch_avg_rates():
@@ -685,7 +739,7 @@ def fetch_annual():
 APPROPS_STAGES = [  # (列名, 动作文本正则) — 首跑校验候选, 校准后写结论
     ("House Cmte", r"House Committee on Appropriations|Placed on the Union Calendar"),
     ("House Floor", r"Passed/agreed to in House|On passage Passed"),
-    ("Senate Cmte", r"Committee on Appropriations\. (Original measure )?[Rr]eported|Placed on Senate Legislative Calendar"),
+    ("Senate Cmte", r"Committee on Appropriations\. (Original measure )?[Rr]eported"),
     ("Senate Floor", r"Passed/agreed to in Senate|Passed Senate"),
     ("Law", r"Became Public Law"),
 ]
@@ -1323,11 +1377,7 @@ def apply_corp_xlsx(path):
 def fetch_gross():
     """月度总发行: 全口径与coupon口径分列, 2000+ (weekly)。"""
     bym, byc = {}, {}
-    for y0 in range(2000, 2027, 3):
-        recs = api_get("/v1/accounting/od/auctions_query",
-                       {"filter": f"auction_date:gte:{y0}-01-01,auction_date:lt:{y0+3}-01-01",
-                        "fields": "auction_date,total_accepted,offering_amt,security_type",
-                        "sort": "auction_date"}, max_pages=6)
+    for recs in (auctions_all("2000-01-01", fields="auction_date,issue_date,cusip,total_accepted,offering_amt,security_type"),):
         for r in recs:
             m = (r.get("auction_date") or "")[:7]
             v = _pick(r, ["total_accepted", "offering_amt"])
@@ -1344,6 +1394,49 @@ def fetch_gross():
         "coupon": [{"month": m, "bn": round(byc.get(m, 0), 0)} for m in ms]})
 
 
+CBO_REPO = "US-CBO/cbo-data"   # CBO官方GitHub数据仓库: cbo.gov封机房, 此处不封
+
+def fetch_cbo():
+    """CBO十年基线: 最近两版 ten_year_budget → cbo_matrix.json (weekly)。取代2026-08起的样例数字。
+    符号: proj_deficit_total为负=赤字; chg_*为正=增赤。2025-01版关税未单列(含在其他收入)。"""
+    import csv, io, os
+    import requests
+    hd = {"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"} if os.environ.get("GITHUB_TOKEN") else {}
+    ls = requests.get(f"https://api.github.com/repos/{CBO_REPO}/contents/data/budget/ten_year_budget", headers=hd, timeout=60)
+    ls.raise_for_status()
+    files = sorted((m.group(1), f["download_url"]) for f in ls.json() if (m := re.match(r"annual_fy_(\d{4}-\d\d)\.csv", f["name"])))
+    raw = {}
+    for v, u in files[-2:]:
+        d = {}
+        for x in csv.DictReader(io.StringIO(requests.get(u, timeout=60).text)):
+            try: d.setdefault(x["variable"], {})[int(x["date"][2:])] = float(x["value"])
+            except ValueError: continue
+        raw[v] = d
+    cur = files[-1][0]
+    yrs = sorted(y for y in raw[cur]["proj_deficit_total"] if y >= int(cur[:4]))
+    data, chg = {}, []
+    for v, d in raw.items():
+        g = lambda k: [d.get(k, {}).get(y) for y in yrs]
+        r = lambda a: [None if x is None else round(x) for x in a]
+        tot, intr, disc, deb = g("proj_outlays_total"), g("proj_outlays_net_interest"), g("proj_disc_total_outlays_timing_adj"), g("proj_debt_held_by_public")
+        sh, df = g("proj_deficit_total_timing_adj_gdp_share"), g("proj_deficit_total_timing_adj")
+        data[v] = {"rev_ind": r(g("proj_rev_individual_income")), "rev_pay": r(g("proj_rev_payroll")), "rev_corp": r(g("proj_rev_corporate_income")),
+                   "rev_tariff": r(g("proj_rev_customs")), "rev_other": r(g("proj_rev_other")),
+                   "out_mand": [None if None in (a, b, c) else round(a - b - c) for a, b, c in zip(tot, intr, disc)],
+                   "out_disc": r(disc), "out_int": r(intr), "debt_public": r(deb),
+                   "ngdp": [None if None in (a, b) or not b else round(100 * a / b) for a, b in zip(df, sh)]}
+        for y in yrs[:2]:
+            c = {k: d.get(f"chg_{k}_deficit_total", {}).get(y) for k in ("leg", "econ", "tech")}
+            if all(x is not None for x in c.values()):
+                chg.append({"version": v, "fy": y, "legislative": round(-c["leg"]), "economic": round(-c["econ"]), "technical": round(-c["tech"])})
+        chk = sum(x[0] or 0 for k, x in data[v].items() if k.startswith("out_")) - sum(x[0] or 0 for k, x in data[v].items() if k.startswith("rev_"))
+        assert abs(chk + d["proj_deficit_total"][yrs[0]]) < 6, f"CBO {v} 分项与总赤字不平: {chk} vs {d['proj_deficit_total'][yrs[0]]}"
+    old = json.loads((OUT / "cbo_matrix.json").read_text(encoding="utf-8"))
+    _write("cbo_matrix", {"sample": False, "unit": "USD bn", "years": yrs, "source": f"https://github.com/{CBO_REPO}",
+        "versions": [{"id": v, "label": f"{v}版" + ("·现行" if v == cur else "")} for v, _ in files[-2:]],
+        "items": old["items"], "data": data, "changes": chg})
+
+
 def fetch_soma():
     """NY Fed SOMA汇总: bills持仓与总量, 月末降采样 (weekly)。"""
     import requests
@@ -1354,7 +1447,8 @@ def fetch_soma():
     for x in rows:
         d = x.get("asOfDate") or ""
         bills = _pick(x, ["bills"], float)
-        tot = _pick(x, ["total", "totalSoma"], float)
+        # total含MBS与机构债(约1.9T), 与marketable国债相比须只取国债四类
+        tot = sum(_pick(x, [k], float) or 0 for k in ("bills", "notesbonds", "tips", "frn", "tipsInflationCompensation"))
         if d and bills is not None:
             bym[d[:7]] = {"month": d[:7], "soma_bills": round(bills/1e9, 1),
                           "soma_total": round((tot or 0)/1e9, 1)}
@@ -1462,9 +1556,7 @@ def fetch_market():
 def fetch_auctions_history():
     """拍卖历史深回溯至账本纪元, 供事件数据库存档 (weekly)。"""
     from events import HISTORY_EPOCH
-    recs = api_get("/v1/accounting/od/auctions_query",
-                   {"filter": f"auction_date:gte:{HISTORY_EPOCH.isoformat()}",
-                    "sort": "auction_date"}, max_pages=12)
+    recs = auctions_all(HISTORY_EPOCH.isoformat())
     rows = [{"auction_date": r.get("auction_date"), "type": r.get("security_type"),
              "term": r.get("security_term"),
              "offering_bn": round(_pick(r, ["offering_amt", "total_accepted"])/1e9, 1)
@@ -1482,9 +1574,7 @@ def fetch_coupon_deep():
     NEW_TERMS = {"2-Year", "3-Year", "5-Year", "7-Year", "10-Year", "20-Year", "30-Year"}
     sizes, news, b1y = {}, {}, {}
     for ty in ("Note", "Bond"):
-        recs = api_get("/v1/accounting/od/auctions_query",
-                       {"filter": f"auction_date:gte:2007-01-01,security_type:eq:{ty}",
-                        "sort": "auction_date"}, max_pages=15)
+        recs = [r for r in auctions_all("2007-01-01", flt=f"security_type:eq:{ty}") if r.get("security_type") == ty]
         for r in recs:
             skip = False
             for fk in ("inflation_index_security", "tips", "floating_rate", "frn"):
@@ -1501,9 +1591,7 @@ def fetch_coupon_deep():
                 sizes.setdefault(m, {})[key] = max(sizes.get(m, {}).get(key, 0), off/1e9)
                 if term in NEW_TERMS:      # 新发场次单列(图用, 阶梯态)
                     news.setdefault(m, {})[key] = max(news.get(m, {}).get(key, 0), off/1e9)
-    recs = api_get("/v1/accounting/od/auctions_query",
-                   {"filter": "auction_date:gte:2001-01-01,security_term:eq:52-Week",
-                    "sort": "auction_date"}, max_pages=4)
+    recs = [r for r in auctions_all("2001-01-01", flt="security_term:eq:52-Week") if r.get("security_term") == "52-Week"]
     for r in recs:
         m = (r.get("auction_date") or "")[:7]
         hy = _pick(r, ["high_discnt_rate", "high_investment_rate", "high_yield"])
@@ -1521,20 +1609,26 @@ def fetch_coupon_deep():
             {"month": m, "rate": round(sum(v)/len(v), 3)} for m, v in sorted(b1y.items())]})
 
 
+def fetch_issuance_fwd():
+    """月度总发行与国库券前瞻 → issuance_fwd.json。"""
+    import issuance_fwd
+    issuance_fwd.fetch()
+
+
 # ---------------------------------------------------------------- 调度注册表
 # run.py 按组取用: daily=日度源; intraday=拍卖日快线; weekly=慢频;
 # due组=事件账本判定当日到期的文件类抓取
 FETCHERS = {
-    "daily":    [ensure_seeds, fetch_debt, fetch_debt_limit, fetch_tga, fetch_dts_flows, fetch_upcoming,
-                 fetch_approps_status, fetch_qra_docs, fetch_buyback_calendar],
-    "intraday": [ensure_seeds, fetch_auctions, fetch_upcoming, fetch_buybacks],
-    "weekly":   [ensure_seeds, fetch_mts,
+    "daily":    [ensure_seeds, fetch_auctions, fetch_debt, fetch_debt_limit, fetch_tga, fetch_dts_flows, fetch_upcoming,
+                 fetch_approps_status, fetch_qra_docs, fetch_buyback_calendar, fetch_issuance_fwd],
+    "intraday": [ensure_seeds, fetch_auctions, fetch_upcoming, fetch_buybacks, fetch_issuance_fwd],
+    "weekly":   [ensure_seeds, fetch_z1, fetch_mts,
                  fetch_avg_rates, fetch_interest,
                  fetch_mspd, fetch_buybacks, fetch_auctions, fetch_auctions_history,
                  fetch_debt_limit_history, fetch_market, fetch_approps_status,
                  fetch_soma, fetch_debt_long, fetch_supply, fetch_coupon_deep,
                  fetch_local, fetch_tic, fetch_tic_history, fetch_gross, fetch_corp, fetch_fed_corp, fetch_allotments,
-                 fetch_annual],
+                 fetch_annual, fetch_cbo, fetch_issuance_fwd],
     "due:mts":  [fetch_mts, fetch_avg_rates, fetch_interest,
                  fetch_annual],
     "due:mspd": [fetch_mspd],

@@ -40,7 +40,8 @@ def refresh_ledger(rollforward=True, full_history=False, watch_changes=None):
         EV.rollforward(evs, start=EV.HISTORY_EPOCH if full_history else None)
     seed = yaml.safe_load((ROOT / "config/events_seed.yaml").read_text(encoding="utf-8"))
     EV.merge_seed(evs, seed.get("events"))
-    EV.gen_tentative_auctions(evs)
+    if not EV.sync_official_calendar(evs, _j("issuance_fwd")):
+        EV.gen_tentative_auctions(evs)      # 官方日历缺失时才用规则推算
     EV.sync_auctions(evs, _j("upcoming"), _j("auctions"), history=_j("auctions_history"))
     EV.supersede_tentative(evs)
     bbs_p = ROOT / "config/buyback_schedule.yaml"
@@ -54,7 +55,7 @@ def refresh_ledger(rollforward=True, full_history=False, watch_changes=None):
     EV.save(evs)
     meta = {"maintained_at": __import__("datetime").datetime.now().strftime("%Y-%m-%d %H:%M"),
             "counts": {}, "rules": {
-                "发行": "暂定=规则推算(日滚), 公告覆盖(daily), 结果回填(intraday)",
+                "发行": "暂定=财政部官方拍卖日历(随QRA更新), 公告覆盖(daily), 结果回填(intraday)",
                 "回购": "计划表=财政部暂定回购日历XML(daily), 结果回填(intraday)",
                 "文件": "节奏规则自动展开(daily滚动/weekly全量)",
                 "立法/到期日": "events_seed.yaml, 每周核对(weekly提醒)"}}
@@ -66,6 +67,7 @@ def refresh_ledger(rollforward=True, full_history=False, watch_changes=None):
 
 
 def build():
+    subprocess.run([sys.executable, str(ROOT / "scripts/freshness.py"), "--write"], check=True)
     subprocess.run([sys.executable, str(ROOT / "scripts/build_site.py")], check=True)
 
 
@@ -118,6 +120,7 @@ def jp(mode):
         if mode == "sample": FJ.write_sample()
         else: FJ.run_group(mode)
         EJ.refresh()
+        subprocess.run([sys.executable, str(ROOT / "scripts/freshness.py"), "--write"], check=True)
         subprocess.run([sys.executable, str(ROOT / "scripts/build_jp.py")], check=True)
     except Exception as e:
         print(f"!! jp流水失败(不阻塞): {e}")

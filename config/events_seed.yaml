@@ -20,38 +20,39 @@ events:
     cat: 政治
     owner: appropriations
     dtype: 法定
-    label: 中期选举
-    checklist: [两院控制权情景 → 跛脚鸭议程]
+    label: "中期选举 · 民主党据报道赢得两院多数"
+    checklist: []
   - id: leg-cr-expiry
     group: 重要到期日
     date: "2026-12-04"
     cat: 立法
     owner: appropriations
     dtype: 法定
-    label: CR到期 · 关门风险节点
-    checklist: [后续CR或omnibus路径, policy rider清单, 两院投票排期]
+    label: "众院版CR(H.R.9770)到期日 · 未生效, 已被H.R.6500取代"
+    checklist: []
   - id: man-sine-die
     date: "2026-12-18"
     cat: 人工
     owner: paygo
     dtype: 估计
-    label: sine die预估 · PAYGO豁免观察窗
-    checklist: [豁免条款载体, 记分卡年末余额, 未完成立法届末清零风险]
+    label: "两院年内表决基本结束 · PAYGO清零已随P.L.119-163成法"
+    checklist: [本届国会1/3正式终结]
   - id: man-cbo-summer
     group: 重要文件
     date: "2026-08-20"
     cat: 人工
     owner: cbo_baseline
     dtype: 估计
-    label: CBO夏季基线更新 (估计)
-    checklist: [FY26/27赤字修订, 三因素分解, 关税假设]
+    label: "CBO夏季基线更新窗口 · 最终未发布, 现行仍为2026-02版"
+    checklist: []
   - id: leg-119-end
     group: 重要到期日
     date: "2027-01-03"
     cat: 立法
     owner: appropriations
     dtype: 法定
-    label: 第119届国会终结 · 未完成立法清零
+    label: "第119届国会终结, 第120届开幕 · 未完成立法全部失效"
+    checklist: [H.Con.Res.113及和解指令失效, NDAA与ACA延长案须重提, PAYGO记分卡清零生效]
   - id: man-house-return
     date: "2026-09-02"
     cat: 立法
@@ -71,45 +72,47 @@ events:
     cat: 立法
     owner: appropriations
     dtype: 估计
-    label: NDAA FY2027 floor窗口 (估)
+    label: "NDAA FY2027参院窗口 · 当时未完成, 截至12/30未成法"
+    checklist: []
   - id: leg-farmbill-expiry
     date: "2026-09-30"
     cat: 立法
     group: 重要到期日
     owner: mandatory_legislation
     dtype: 法定
-    label: Farm Bill延长到期 (SNAP等授权)
-    checklist: [参院版进度, 再延长vs成法, SNAP授权空窗风险]
+    label: "Farm Bill延长到期 · 12/23五年期新法成法"
+    checklist: []
   - id: leg-iija-expiry
     date: "2026-09-30"
     cat: 立法
     group: 重要到期日
     owner: mandatory_legislation
     dtype: 法定
-    label: 地面交通授权(IIJA)到期
-    checklist: [BUILD America 250 floor排期, HTF转移条款]
+    label: "地面交通授权(IIJA)到期 · 已两次延长, 现至2027-03-19"
+    checklist: []
   - id: leg-exim-expiry
     date: "2026-12-31"
     cat: 立法
     group: 重要到期日
     owner: mandatory_legislation
     dtype: 法定
-    label: Ex-Im Bank授权到期
+    label: "Ex-Im Bank授权到期 · 重授权案(至2031年)已送交总统"
+    checklist: [S.5985是否签署]
   - id: man-aca-enrollment
     date: "2026-11-01"
     cat: 人工
     group: 立法时间
     owner: tax_legislation
     dtype: 惯例
-    label: 2027开放注册开始 · ACA补贴博弈压力点
-    checklist: [参院谈判状态, 2027保费公布冲击]
+    label: "2027年ACA开放注册开始 · 增强补贴未恢复"
+    checklist: [注册至2027-01-15]
   - id: leg-def-supp-request
     date: "2026-06-24"
     cat: 立法
     owner: appropriations
     dtype: 法定
-    label: 白宫递交FY2027国防补充请求 $87.6B
-    checklist: [载体法案号确认后挂监听锚, 紧急指定范围]
+    label: "白宫递交FY2027国防补充请求 $87.6B · 截至12/30未成法"
+    checklist: [新国会是否重提]
   - id: leg-cr-senate-pass
     date: "2026-08-08"
     cat: 立法
@@ -129,15 +132,15 @@ events:
     cat: 到期
     owner: appropriations
     dtype: 法定
-    label: CR到期节点(H.R.6500, 法定)
-    checklist: [omnibus或再CR, 国防topline谈判结果]
+    label: "CR(H.R.6500)到期 · 次日由P.L.119-163接续, 未关门"
+    checklist: []
   - id: leg-cr-signed
     date: "2026-09-02"
     cat: 立法
     owner: appropriations
     dtype: 法定
-    label: 总统签署H.R.6500成法(CR至12/11, 含OMB规则冻结·授权延长)
-    checklist: [P.L.编号, 12/11节点转法定]
+    label: "总统签署H.R.6500(P.L.119-103, CR至12/11)"
+    checklist: []
   - id: leg-warpowers-0924
     date: "2026-09-24"
     cat: 立法
@@ -163,21 +166,22 @@ events:
     cat: 立法
     owner: appropriations
     dtype: 法定
-    label: 中期选举 · 决定跛脚鸭会期议程与国防topline杠杆
-    checklist: [两院控制权, 拨款/补充拨款/NDAA排序]
+    label: "中期选举 · 据报道参院56-44, 众院约260-175(民主党)"
+    checklist: [认证结果]
   - id: node-lameduck
     date: "2026-11-16"
     cat: 立法
     owner: appropriations
     dtype: 估
-    label: 跛脚鸭会期开始(估) · 12/11前决胜窗口
+    label: "跛脚鸭会期开始(估) · 结果: CR与农业法案成法, 补充拨款与NDAA未成"
+    checklist: []
   - id: node-farmbill-lapse
     date: "2026-09-30"
     cat: 到期
     owner: mandatory_legislation
     dtype: 法定
-    label: 农业法案延长期到期(10/1起授权过期); 参院版待选举后表决
-    checklist: [CR/跛脚鸭载体是否再延长, SNAP条款谈判]
+    label: "农业法案延长期到期 · 12/23新法成法后了结"
+    checklist: []
   - id: node-buyback-longend
     date: "2026-09-09"
     cat: 发行
@@ -189,4 +193,147 @@ events:
     cat: 文件
     owner: cash_buyback
     dtype: 法定
-    label: QRA审视回购规模(长端加码是否常态化)
+    label: "QRA审视回购规模 · 流动性支持季度上限380亿升至700亿, 现金管理250亿不变"
+    checklist: []
+  # ---- 2026-12-30核实补充 ----
+  - id: leg-ndaa-house-1216
+    date: "2026-12-16"
+    cat: 立法
+    owner: fiscal_expansion
+    dtype: 法定
+    label: "众院205-216否决NDAA折中案(H.R.11244)"
+    checklist: []
+  - id: leg-shell-1209
+    date: "2026-12-09"
+    cat: 立法
+    owner: fiscal_expansion
+    dtype: 法定
+    label: "参院45-50未推进年终大包(H.R.2913), 补充拨款未能搭车"
+    checklist: []
+  - id: leg-cr2-signed
+    date: "2026-12-12"
+    cat: 立法
+    owner: appropriations
+    dtype: 法定
+    label: "总统签署P.L.119-163: 两项全年拨款, 其余10项CR至2027-03-19"
+    checklist: []
+  - id: leg-cit-refund-1218
+    date: "2026-12-18"
+    cat: 立法
+    owner: tax_legislation
+    dtype: 法定
+    label: "国际贸易法院扩大IEEPA关税退款范围(Slip Op. 26-156)"
+    checklist: [政府是否上诉]
+  - id: leg-farmbill-signed
+    date: "2026-12-23"
+    cat: 立法
+    owner: mandatory_legislation
+    dtype: 法定
+    label: "总统签署五年期农业法案(H.R.11270), SNAP州分担推迟至FY2030"
+    checklist: [公法编号, CBO评分]
+  - id: leg-medicaid-work
+    date: "2027-01-01"
+    cat: 到期
+    group: 重要到期日
+    owner: mandatory_legislation
+    dtype: 法定
+    label: "Medicaid工作要求生效 · 31州选择暂缓停保至6/30"
+    checklist: [各州执行差异]
+  - id: man-aca-enroll-end
+    date: "2027-01-15"
+    cat: 人工
+    owner: tax_legislation
+    dtype: 惯例
+    label: "2027年ACA开放注册截止"
+    checklist: [CMS全国注册人数]
+  - id: man-paygo-report
+    date: "2027-01-25"
+    cat: 文件
+    owner: paygo
+    dtype: 估计
+    label: "OMB PAYGO年度报告 (估计) · 余额按零计"
+    checklist: [新记分卡余额]
+  - id: man-cbo-outlook
+    date: "2027-02-10"
+    cat: 文件
+    owner: cbo_baseline
+    dtype: 估计
+    label: "CBO预算与经济展望2027-2037 (CBO仅称年初, 日期为估计)"
+    checklist: [三因素分解, 关税收入假设, FY2027赤字]
+  - id: man-cit-cape
+    date: "2027-02-16"
+    cat: 立法
+    owner: tax_legislation
+    dtype: 估计
+    label: "海关完成退款系统调整期限 (按判决60日推算)"
+    checklist: [退款规模]
+  - id: man-debt-limit-hit
+    date: "2027-02-28"
+    cat: 到期
+    group: 重要到期日
+    owner: debt_limit
+    dtype: 估计
+    label: "债务上限预期触及窗口 (BPC: 2-3月)"
+    checklist: [财长致国会信, EM启动, SLGS停售]
+  - id: man-cit-report
+    date: "2027-03-18"
+    cat: 立法
+    owner: tax_legislation
+    dtype: 估计
+    label: "海关向国际贸易法院报告退款进展 (按判决推算)"
+    checklist: []
+  - id: leg-cr-0319
+    date: "2027-03-19"
+    cat: 到期
+    group: 重要到期日
+    owner: appropriations
+    dtype: 法定
+    label: "CR到期 · 10项拨款"
+    checklist: [再CR或全年拨款, 国防topline, 补充拨款是否搭车]
+  - id: leg-surface-0319
+    date: "2027-03-19"
+    cat: 到期
+    group: 重要到期日
+    owner: mandatory_legislation
+    dtype: 法定
+    label: "地面交通授权到期"
+    checklist: [再延长或五年案, HTF转移]
+  - id: leg-health-0331
+    date: "2027-03-31"
+    cat: 到期
+    group: 重要到期日
+    owner: mandatory_legislation
+    dtype: 法定
+    label: "Medicare医生费率上调与卫生延长项目到期"
+    checklist: [延长载体]
+  - id: leg-cbr-0415
+    date: "2027-04-15"
+    cat: 立法
+    owner: budget_cycle
+    dtype: 法定
+    label: "FY2028预算决议法定目标日"
+    checklist: [新国会是否提出决议]
+  - id: leg-medicaid-holdharmless
+    date: "2027-06-30"
+    cat: 到期
+    group: 重要到期日
+    owner: mandatory_legislation
+    dtype: 法定
+    label: "Medicaid工作要求暂缓停保期结束"
+    checklist: []
+  - id: man-xdate
+    date: "2027-11-01"
+    cat: 到期
+    group: 重要到期日
+    owner: debt_limit
+    dtype: 估计
+    label: "X日参考点 (BofA基准11月; 按BPC推算为8-12月)"
+    checklist: [财政部官方估计, CBO估计]
+  - id: leg-fy27-end
+    date: "2027-09-30"
+    cat: 到期
+    group: 重要到期日
+    owner: appropriations
+    dtype: 法定
+    label: "FY2027财年结束"
+    checklist: [FY2028拨款进度]

@@ -242,6 +242,24 @@ def _week_anchor(y, m, contains_day, weekday):
     return base + timedelta(days=weekday - base.weekday())
 
 
+def sync_official_calendar(evs, fwd):
+    """财政部暂定拍卖日历(XML, 随QRA发布, 覆盖约6个月) → 暂定事件; 旧的规则推算事件作废。返回是否可用。"""
+    rows = [r for r in (fwd or {}).get("calendar_rows") or [] if r["auction"] > TODAY.isoformat()]
+    if not rows: return False
+    ids = set()
+    for r in rows:
+        term = r["term"] + (" TIPS" if r["kind"] == "TIPS" else " FRN" if r["kind"] == "FRN" else "")
+        eid = f"tauc-{r['auction']}-{_slug(term)}"; ids.add(eid)
+        upsert(evs, {"id": eid, "date": r["auction"], "cat": "发行", "owner": "qra_cycle", "dtype": "官方暂定",
+                     "label": f"拍卖(官方暂定) {term} {r['kind'] if r['kind'] in ('Bill','Note','Bond') else ''}".strip(), "term": r["term"], "checklist": []})
+        e = next(x for x in evs if x["id"] == eid); e["dtype"] = "官方暂定"
+        if e["status"] == "cancelled" and "公告覆盖" not in str(e.get("result")): e["status"] = "scheduled"
+    for e in evs:
+        if e["id"].startswith("tauc-") and e["id"] not in ids and e["date"] > TODAY.isoformat() and e["status"] != "cancelled":
+            e["status"] = "cancelled"; e["result"] = {"summary": "已被财政部官方日历取代"}
+    return True
+
+
 def gen_tentative_auctions(evs, ahead=100):
     lo, hi = TODAY + timedelta(days=1), TODAY + timedelta(days=ahead)
     anchor52 = date(2026, 7, 28)          # 52wk每4周周二, 锚点已知拍卖日

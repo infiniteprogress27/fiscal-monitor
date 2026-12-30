@@ -4,18 +4,18 @@
 # 本文件为定性层唯一维护点, 定量由 fetch_us.py 落至 data/us/, 渲染由 build_site.py 按 id 绑定。
 
 country: US
-updated: "2026-09-30"
+updated: "2026-12-30"
 
 # 人工锚 (卖方/官方预期, 手动维护)
 anchors:
-  cbo_fy2026_deficit_bn: 1850          # CBO基线FY2026赤字, 进度对比的基线路径锚
-  mbr_latest: "7月MBR: 当月赤字估计约240B, 待8/12 MTS核对"
+  cbo_fy2026_deficit_bn: 1853          # CBO 2026-02基线FY2026赤字(现行版, 夏季未更新); 实际$1,988B
+  mbr_latest: "CBO 12/8月报: FY2027前两个月(10-11月)赤字约$588B, 同比+$130B(收入-2%, 支出+10%)"
   qra_borrowing_q3_bn: 671             # 5月QRFE对Q3(7-9月)私人净融资估计
   qra_borrowing_q3_street: "GS 827 / JPM 731 / BofA 613 / DB 730"
-  tga_target_bn: 1000                  # 7月底指引水位
+  tga_target_bn: 1000                  # 仅在qra_history缺当季假设时兜底
   debt_limit_bn: 41100
-  house_topline_fy27_bn: 1856          # 众院12法案基础拨款合计
-  fy2026_enacted_bn: 1639
+  house_topline_fy27_bn: 1856          # 众院12法案合计, AAF 2026-06-30汇总$1,856.4B; 众院未通过全部302(b), 无正式总额
+  fy2026_enacted_bn: 1639              # AAF同表$1,639.0B(国土含ICE/BSO口径); CRFB口径$1,622B
   loans_fin_assets_bn: 1780            # 贷款类金融资产(高教为主), CBO口径, 年度人工更新
 
 layers:
@@ -31,15 +31,21 @@ layers:
         grp: 重要立法
         view: expiry_table
         status_line: stage
-        verified: "2026-09-30"
+        verified: "2026-12-30"
+        sources_checked:
+          - {what: "最高法25-250号案卷: IEEPA不授权征收关税", url: "https://www.supremecourt.gov/search.aspx?filename=/docket/docketfiles/html/public/25-250.html", level: 原件}
+          - {what: "国际贸易法院Slip Op. 26-156(12/18, 退款范围)", url: "https://www.cit.uscourts.gov/sites/cit/files/26-156.pdf", level: 原件}
+          - {what: "CBO: 关税政策变化对赤字的影响(8/20)", url: "https://www.cbo.gov/publication/62704", level: 原件}
+          - {what: "H.R.1834进展", url: "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr1834.xml", level: 原件}
+          - {what: "KFF: 2026年ACA实际参保人数", url: "https://www.kff.org/affordable-care-act/how-has-aca-marketplace-enrollment-changed-across-states-in-2026/", level: 报道}
         laws: [pl119-21]
         bills:
           - {ref: 119-hr-1834, name: ACA补贴延长(H.R.1834)}
           - {ref: 119-s-3385, name: Lower Health Care Costs(S.3385)}
         qual:
-          state: OBBBA(P.L.119-21)已将TCJA个人条款永久化; 现存到期集中在2028-2029政治性日落条款与已到期的ACA增强补贴
-          base_case: ACA补贴僵持至2026-11开放注册压力点, 中期选举变量; 2028/2029日落届时成为新一轮税改筹码
-          watch: "参院ACA补贴谈判(众院版已过); IEEPA关税最高法判决(收入端最大尾部); 延长全部OBBBA临时条款合计≈$1.5T/10yr(JCT众院版口径), 2028悬崖的总价签"
+          state: "TCJA个人条款已由OBBBA(P.L.119-21)永久化; 其余临时条款集中在2028-2029年到期。ACA增强补贴2025年底到期后未恢复: 众院案1/8通过, 参院至今未表决。IEEPA关税2/20被最高法判定无授权, 退款进行中"
+          base_case: "ACA延长案随本届国会1/3终结, 须在新国会重新提出; 参院仍需60票, 总统仍可否决, 预期短期难以成法(推断)。关税退款预期延续至2027年春, 压低净关税收入(依据: 12/18判决扩大退款范围)"
+          watch: "新国会是否重提ACA补贴; 国际贸易法院判决后的退款程序(60日内调整系统, 约2/16; 其后30日内报告, 约3/18)及政府是否上诉; 301条款关税的收入与诉讼; 2028年到期条款的延长成本(JCT众院版口径约$1.5T/10年, 本次未复核)"
         provisions:
           - {item: TCJA个人所得税条款, vehicle: OBBBA永久化, expiry: 无到期, plan: —, impact: ""}
           - {item: 100%奖励折旧/研发费用化, vehicle: OBBBA永久化, expiry: 无到期, plan: —, impact: ""}
@@ -47,8 +53,8 @@ layers:
           - {item: 小费/加班费免税, vehicle: OBBBA, expiry: 2028年底, plan: 选举周期筹码, impact: "-$33B/yr (JCT成法$130B/4yr均)"}
           - {item: 老年人附加扣除, vehicle: OBBBA, expiry: 2028年底, plan: 同上, impact: "-$23B/yr (JCT成法$93B/4yr均)"}
           - {item: 车贷利息扣除, vehicle: OBBBA, expiry: 2028年底, plan: 同上, impact: "-$8B/yr (JCT成法$31B/4yr均)"}
-          - {item: ACA增强保费补贴(ePTC), vehicle: ARPA/IRA, expiry: 已到期 2025-12-31, plan: "众院3年延长案已过(1/8·230-196), 参院60票僵持; 压力点2026-11开放注册", impact: "-$28B/yr (CBO对S.3385 $82.9B/3yr均; 已到期, 节省已入基线)"}
-          - {item: 关税收入(IEEPA), vehicle: 行政命令, expiry: 最高法判决敞口, plan: 判决若败→退款+收入基线重估, impact: "+$300B/yr量级 (财政部实收口径; 特殊: 败诉另有一次性退款)"}
+          - {item: ACA增强保费补贴(ePTC), vehicle: ARPA/IRA, expiry: 已到期 2025-12-31, plan: "未恢复。众院案1/8以230-196通过, 参院自2/10列入日程后无动作; S.3385于2025-12-11程序表决51-48未达60票。两案随本届国会1/3终结", impact: "-$28B/yr (CBO对S.3385 $82.9B/3yr均; 已到期, 节省已入基线)"}
+          - {item: 关税收入(IEEPA), vehicle: 行政命令(已失效), expiry: "2026-02-20最高法判决终止", plan: "已征约$166B; 海关12/1申报已核定退款约$140B; 12/18判决将退款扩至已最终清算的货物, 潜在再增逾$30B, 政府保留上诉。替代: 122条款关税7/24到期, 此后改用301条款(据报道10-12.5%)", impact: "收入减少并一次性退款; CBO 8/20估计关税政策变化使2027-36年赤字较2月基线增加$0.9T"}
         sources:
           - {name: JCT到期条款清单(JCX), freq: 年度, kind: PDF, link: "https://www.jct.gov/publications/"}
           - {name: congress.gov 法案追踪, freq: 事件, kind: API}
@@ -58,24 +64,32 @@ layers:
         grp: 重要立法
         view: expiry_table
         status_line: stage
-        verified: "2026-09-30"
+        verified: "2026-12-30"
+        sources_checked:
+          - {what: "农业法案H.R.11270: 12/23签署", url: "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11270.xml", level: 原件}
+          - {what: "农业法案文本(4102条: SNAP州分担推迟至FY2030)", url: "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm", level: 原件}
+          - {what: "P.L.119-163文本(地面交通至3/19, 医生费率至3/31)", url: "https://www.govinfo.gov/content/pkg/BILLS-119hr1520enr/html/BILLS-119hr1520enr.htm", level: 原件}
+          - {what: "2026年受托人报告摘要", url: "https://www.ssa.gov/oact/trsum/", level: 原件}
+          - {what: "KFF: 31州推迟执行Medicaid工作要求", url: "https://www.kff.org/quick-insights/31-states-have-elected-to-delay-enforcing-medicaid-work-requirements-until-june-30-2027/", level: 报道}
         laws: [pl119-21]
         bills:
-          - {ref: 119-hr-7567, name: Farm Bill(H.R.7567)}
+          - {ref: 119-hr-11270, name: Farm Bill成法版(H.R.11270)}
+          - {ref: 119-hr-7567, name: Farm Bill众院早期版(H.R.7567)}
           - {ref: 119-hr-8870, name: BUILD America 250(H.R.8870)}
+          - {ref: 119-s-5985, name: Ex-Im重授权(S.5985)}
         qual:
-          state: "农业法案延长期9/30到期→10/1起授权过期(商品项目已由OBBBA单独授权, CRP等受影响); 参院农委9/16党线过参院版, 全院表决在中期选举后"
-          base_case: Farm Bill与地面交通在选举年大概率延长或压线通过; 信托基金问题本届无立法动能
-          watch: 参院Farm Bill markup; BUILD America 250 floor排期; OBBBA的Medicaid工作要求执行时间表与州诉讼
+          state: "五年期农业法案12/23签署成法, 授权至FY2031, SNAP州成本分担推迟至FY2030。地面交通授权由P.L.119-163延长至2027-03-19。Ex-Im重授权两院已过, 截至12/30未查到签署"
+          base_case: "地面交通五年案须在新国会重新提出, 预期3/19前先再次短期延长(依据: H.R.8870过委员会后七个月未上众院全院)。社保与Medicare信托基金未见立法推进"
+          watch: "Ex-Im签署(现授权12/31到期); 3/19地面交通到期; 3/31 Medicare医生费率与卫生延长项目到期; Medicaid工作要求1/1起生效, 31州宽限至6/30"
         provisions:
-          - {item: Farm Bill(含SNAP授权), vehicle: 2018法案三度延长, expiry: "2026-09-30(部分程序7/24已到期)", plan: "众院H.R.7567已过(4/30·224-200), 参院6/23讨论稿markup中, 通不过则再延长", impact: "≈0 (BBEDCA§257基线假设延续; 特殊: 商品条款极端回落1938/49永久法)"}
-          - {item: 地面交通授权(IIJA), vehicle: IIJA, expiry: 2026-09-30, plan: "H.R.8870 BUILD America 250($580B/5yr)过T&I 62-2, floor待排; H.R.6500已成法: 地面交通授权延长至12/11(过渡桥落地); HTF缺口靠一般基金转移", impact: "≈0 (§257假设合同授权按通胀延续)"}
-          - {item: Medicaid(OBBBA修订), vehicle: OBBBA, expiry: "工作要求2026年底起分批生效", plan: "州执行差异与诉讼, 关注豁免", impact: ""}
-          - {item: SNAP州成本分担, vehicle: OBBBA, expiry: FY2028起生效, plan: 州预算博弈, impact: ""}
-          - {item: Social Security(OASDI), vehicle: 社保法, expiry: 信托基金耗尽~2034→自动削减约23%, plan: 无现实立法路径, impact: "≈0 (基线假设足额支付; 特殊: 真实缺口看受托人精算~3.8%应税工资)"}
-          - {item: Medicare HI信托基金, vehicle: 社保法XVIII, expiry: 耗尽~2033, plan: 同上, impact: "≈0 (同上)"}
-          - {item: Medicare医生费率(doc fix), vehicle: 年度载体, expiry: 每年末, plan: 惯例修补, impact: "-$2~4B/yr (CBO逐案)"}
-          - {item: Ex-Im Bank授权, vehicle: 2019重授权, expiry: 2026-12-31, plan: 跛脚鸭会期载体, impact: "≈0 (自负盈亏记分)"}
+          - {item: Farm Bill(含SNAP授权), vehicle: "H.R.11270(12/23成法)", expiry: FY2031, plan: "已了结: 众院12/11以376-43通过(据报道), 参院12/18以88-9通过, 12/23签署; 公法编号截至12/30未查到", impact: "截至12/30未查到CBO对成法版的评分; 特殊: 永久法回落风险解除"}
+          - {item: 地面交通授权(IIJA), vehicle: "P.L.119-163短期延长", expiry: 2027-03-19, plan: "五年案H.R.8870于5/22以62-2过T&I委员会, 未上全院, 随本届国会终结", impact: "CBO 9/30对H.R.8870: 2026-36年赤字-$10.0B(收入+$12.5B, 直接支出+$2.5B)"}
+          - {item: Medicaid(OBBBA修订), vehicle: OBBBA, expiry: "工作要求2027-01-01起生效", plan: "CMS 11月允许各州暂缓停保至2027-06-30; 据KFF, 截至12/11有31州(含DC)选择暂缓, 12州不暂缓", impact: ""}
+          - {item: SNAP州成本分担, vehicle: "OBBBA, 经H.R.11270第4102条修订", expiry: "FY2030起生效(原FY2028)", plan: "已推迟两年; FY2030分担比例按FY2027差错率计算", impact: ""}
+          - {item: Social Security(OASDI), vehicle: 社保法, expiry: "OASI 2032年四季度耗尽; OASDI合并2034年三季度", plan: "耗尽后分别可付78%与83%; 未见立法推进", impact: "≈0 (基线假设足额支付; 特殊: 75年精算缺口4.42%应税工资)"}
+          - {item: Medicare HI信托基金, vehicle: 社保法XVIII, expiry: 2033年二季度耗尽, plan: "耗尽后可付89%; 未见立法推进", impact: "≈0 (同上)"}
+          - {item: Medicare医生费率(doc fix), vehicle: P.L.119-163, expiry: 2027-03-31, plan: "短期上调: 一般+1.864%与APM+2.365%延至3/31, 届时须再延", impact: "-$2~4B/yr (CBO逐案, 历史量级)"}
+          - {item: Ex-Im Bank授权, vehicle: S.5985(至2031-12-31), expiry: 2026-12-31, plan: "参众两院12/16通过, 12/18送交总统; 截至12/30未查到签署", impact: "≈0 (自负盈亏记分)"}
         sources:
           - {name: 社保/Medicare受托人报告, freq: 年(春夏), kind: PDF}
           - {name: CRS Farm Bill对照(R48918), freq: 事件, kind: HTML, link: "https://www.congress.gov/crs-product/R48918"}
@@ -87,9 +101,12 @@ layers:
         grp: 总债务结构与债务上限
         view: debt_tiers
         status_line: debt_tiers
-        verified: "2026-09-30"
+        verified: "2026-12-30"
+        sources_checked:
+          - {what: "Debt to the Penny(12/28)", url: "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny", level: 原件}
+          - {what: "MSPD表1(2026-11-30)", url: "https://fiscaldata.treasury.gov/datasets/monthly-statement-public-debt/summary-of-treasury-securities-outstanding", level: 原件}
         qual:
-          state: 各口径量级见下表; 政府间债务90%为GAS(信托基金记账), 限额内≈总债务-FFB等
+          state: "截至12/28总债务$40.91T, 其中公众持有$33.10T(81%), 政府间$7.81T(19%)。11月底政府间债务的99.7%为GAS(信托基金记账)"
           watch: 公众持有/政府间的分解漂移(信托基金由盈转亏会压低政府间份额); 净金融资产口径受学生贷款政策影响
           mechanism: >
             口径瀑布: 总债务 = 公众持有 + 政府间(GAS+FFB+少量marketable)。
@@ -106,15 +123,20 @@ layers:
         grp: 总债务结构与债务上限
         view: debt_limit
         status_line: headroom
-        verified: "2026-09-30"
+        verified: "2026-12-30"
+        sources_checked:
+          - {what: "DTS限额内债务与法定限额(12/28)", url: "https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/debt-subject-to-limit", level: 原件}
+          - {what: "BPC: 2027年债务上限展望(11/18)", url: "https://bipartisanpolicy.org/issue-brief/the-debt-limit-returns-in-2027-what-to-expect/", level: 原件}
+          - {what: "财政部11月融资估计", url: "https://home.treasury.gov/news/press-releases/sb0675", level: 原件}
+          - {what: "BofA判断", url: "https://fortune.com/2026/11/09/us-debt-limit-outlook-xdate-deadline-default-congress-summer-recess/", level: 报道}
         laws: [pl119-21]
         qual:
-          state: 有空间。限额$41.1T (P.L.119-21, 2025-07-04上调$5T), 限额内债务约$39.8T
-          base_case: 按当前赤字节奏, 2027年上半年再次达限; 达限后EM(G-Fund为主, 约$300-400B)可再撑数月
-          watch: DTS限额内债务日度逼近速度; SLGS停售公告(达限前兆); 财长致国会信(X日一手估计)
+          state: "限额$41.1T(P.L.119-21, 2025-07-04上调$5T)。截至12/28限额内债务$40.91T, 剩余约$190B。截至12/30未查到财政部致国会信或X日官方估计"
+          base_case: "预期2027年2月前后达限(BPC: 2-3月; BofA: 2月)。旁证: 财政部预期一季度净融资$800B, 远高于剩余空间。BPC估计达限后现金与EM可支撑约6-9个月, 对应X日约在8-12月(推算); BofA基准为11月"
+          watch: "限额内债务每日逼近速度; SLGS停售公告; 财长致国会信与EM启动; CBO的X日估计; 新国会的提限载体(参院60票或和解)。据报道民主党将控制两院, 提限须与总统达成一致"
           mechanism: >
             达限后顺序: EM置换腾空间 → 调减Tbills → 减coupon → X日。
-            解决路径: 常规立法(需60票)或和解程序(51票, 每财年一次机会)。
+            解决路径: 常规立法(需60票)或和解程序(51票, 须先有预算决议指令)。
             X日估计三源: 财长信 / CBO专题 / BPC追踪, 取估计带而非点。
             图中限额空档=暂停期(suspension, 无限额), 暂停结束按实际发生额重置。法定限额史可回溯1917(统一限额制1939), 实际线2005年前为年度总债务近似(DTS日度自2005/6)。
         limit_history:
@@ -162,7 +184,11 @@ layers:
         grp: 支出上限与财政规则
         view: caps_view
         status_line: stage
-        verified: "2026-09-30"
+        verified: "2026-12-30"
+        sources_checked:
+          - {what: "AAF: FY2027众院法案合计(6/30)", url: "https://www.americanactionforum.org/insight/a-fy-2027-appropriations-progress-report/", level: 报道}
+          - {what: "CRFB拨款追踪(12/14)", url: "https://www.crfb.org/blogs/appropriations-watch-fy-2027", level: 报道}
+          - {what: "P.L.119-163文本(CR至3/19)", url: "https://www.govinfo.gov/content/pkg/BILLS-119hr1520enr/html/BILLS-119hr1520enr.htm", level: 原件}
         laws: [cba, bbedca, fra]
         watch_pages:
           - {id: crs-approps-status, url: "https://crsreports.congress.gov/AppropriationsStatusTable", name: CRS拨款状态表}
@@ -172,12 +198,12 @@ layers:
           - {name: 参院拨款委, url: "https://www.appropriations.senate.gov/"}
           - {name: CRS拨款状态表, url: "https://crsreports.congress.gov/AppropriationsStatusTable"}
         qual:
-          state: FY2027无法定cap(FRA随FY2025到期), 现行约束只剩302(a)/(b)程序性上限
-          base_case: 两院topline谈判决定事实上限; 参院要求国防/非国防同步增长
-          watch: "302(b)分配表更新(链接直达); 是否立法设新cap; cap外渠道(紧急指定/和解注入)规模——见年度财政扩张对象"
+          state: "FY2027无法定cap(FRA的cap只覆盖FY2024-25), 仅有302(a)/(b)程序性上限。众院仅在4/22通过部分小组的临时302(b); 参院未通过分配。10项法案按FY2026水平运行至3/19"
+          base_case: "预期全年topline由新国会谈判, 3/19前难以确定(依据: 两院至今无共同总额)。未见设立新法定cap的立法推进"
+          watch: "新国会拨款委重定的302(b); 3/19前是否达成topline协议; cap外渠道(紧急指定、和解)的规模, 见年度财政扩张"
           mechanism: 法定cap超限触发OMB全面削减(15日内); 程序上限靠point of order执行, 众院特别规则可豁免, 参院需60票
         caps_table:
-          - {fy: FY2027, defense: 无法定cap, nondefense: 无法定cap, note: "众院topline合计$1,856B(+13%), FY2026 enacted $1,639B; 参院未定"}
+          - {fy: FY2027, defense: 无法定cap, nondefense: 无法定cap, note: "众院法案合计$1,856B(+13%), FY2026成法$1,639B(均为AAF 6/30口径); 参院未定; 已成法仅立法部门与军建-退伍军人两项"}
           - {fy: FY2025(FRA), defense: "$895.2B", nondefense: "$710.7B", note: "已执行完毕, FRA到期"}
           - {fy: FY2024(FRA), defense: "$886.3B", nondefense: "$703.7B", note: 另有转移基座类调整在cap外}
           - {fy: FY2012-21(BCA), defense: 逐年cap, nondefense: 逐年cap, note: "四次BBA两党协议上调, 2013年触发过sequester"}
@@ -190,21 +216,24 @@ layers:
         grp: 支出上限与财政规则
         view: paygo_view
         status_line: stage
-        verified: "2026-09-30"
+        verified: "2026-12-30"
+        sources_checked:
+          - {what: "P.L.119-163 Division I第101条(清零条款)", url: "https://www.govinfo.gov/content/pkg/BILLS-119hr1520enr/html/BILLS-119hr1520enr.htm", level: 原件}
+          - {what: "OMB PAYGO记分卡(2026-11)", url: "https://www.whitehouse.gov/wp-content/uploads/2026/11/PAYGO-scorecards_11-26.pdf", level: 原件}
         laws: [paygo2010, bbedca]
         links:
           - {name: OMB(检索PAYGO Annual Report), url: "https://www.whitehouse.gov/omb/"}
           - {name: CBO PAYGO估计, url: "https://www.cbo.gov/topics/budget"}
         qual:
-          state: 记分卡已于2025年末被整体清零(H.R.5371), OBBBA约$3.4T借记连同4% Medicare sequester一并豁免; 2026年新立法重新累积
-          base_case: 下次结算=第119届国会结束后14日(约2027-01下旬); 历史零触发, 年末照例豁免
-          watch: 2026年内新增记分(ACA延长案若过会显著入账); 豁免条款挂哪个载体
+          state: "OMB 11月记分卡显示2026年累积借记: 5年口径$13.8B/年, 10年口径$6.9B/年, 几乎全部来自Secure America Act(P.L.119-98)。12/12签署的P.L.119-163已规定余额在本届国会休会时清零"
+          base_case: "本次不触发sequester(依据: P.L.119-163第101(d)条对年度报告与sequester判定均按零计)。2027年新立法从零重新累积"
+          watch: "OMB年度报告(会期结束后14个工作日内, 约1月下旬); 新国会立法的累积额"
           mechanism: 5年/10年双记分卡取大者, 借记触发强制性支出sequester(Medicare限4%); 豁免三法= 不记分条款/清零/直接豁免
         scorecard:
-          - {item: 5年/10年记分卡余额, value: "0 (2025-12清零)", note: H.R.5371随CR清除~$3.4T OBBBA借记}
-          - {item: 被豁免的sequester, value: "4% Medicare + 其他强制性", note: "原定2026-02-01生效, CBO估FY2026 Medicare削减约$45B"}
-          - {item: 2026年新累积, value: 累积中, note: 下次OMB报告 ~2027-01}
-          - {item: 豁免先例, value: TCJA(2018)/ARPA(2021)/OBBBA(2025), note: 零触发纪录延续}
+          - {item: 5年/10年记分卡余额, value: "$13.8B / $6.9B 每年(11月)", note: "OMB 2026-11; 将于本届国会休会时清零"}
+          - {item: 被豁免的sequester, value: "$13.8B(OMB潜在额)", note: "P.L.119-163第101(d)条清零, 不触发"}
+          - {item: 2026年新累积, value: "+$69.2B / 2026-31年", note: "其中Secure America Act +$69.5B"}
+          - {item: 豁免先例, value: "TCJA/ARPA/OBBBA/2026年", note: "2025年底由H.R.5371清零; 零触发纪录延续"}
         sources:
           - {name: OMB PAYGO Annual Report, freq: 年, kind: PDF}
           - {name: CBO PAYGO estimates(逐案), freq: 事件, kind: PDF}
@@ -214,7 +243,12 @@ layers:
         grp: 支出上限与财政规则
         view: qual_only
         status_line: stage
-        verified: "2026-09-30"
+        verified: "2026-12-30"
+        sources_checked:
+          - {what: "GAO裁定B-338788(9/29)汇总页", url: "https://www.gao.gov/legal/appropriations-law/impoundment-control-act", level: 原件}
+          - {what: "白宫9/25撤销拨款特别咨文", url: "https://www.whitehouse.gov/wp-content/uploads/2026/09/September-Rescissions-Package-for-Speaker-Johnson_signed-9.25.26.pdf", level: 原件}
+          - {what: "加州等撤诉", url: "https://news.bloomberglaw.com/business-and-practice/california-drops-challenge-to-trumps-alleged-funds-denial", level: 报道}
+          - {what: "CREW v. OMB案情页", url: "https://www.citizen.org/litigation/crew-v-omb/", level: 报道}
         laws: [ica, ada]
         watch_pages:
           - {id: apportionment-db, url: "https://apportionment-public.max.gov/", name: Apportionment库}
@@ -223,9 +257,9 @@ layers:
           - {name: OpenOMB镜像, url: "https://openomb.org/"}
           - {name: GAO Appropriations Law裁定, url: "https://www.gao.gov/legal/appropriations-law"}
         qual:
-          state: 活跃博弈。apportionment公开库经诉讼恢复(25/8), 26/1法院进一步令公开spend plans, 政府上诉中(D.C.巡回)
-          base_case: OMB继续以footnote条件、慢分配、pocket rescission测试ICA边界; 库的可用性本身是信号
-          watch: A类footnote附条件的新apportionment; rescission special message(45天窗口); GAO B系列裁定; 上诉裁决
+          state: "白宫9/25在财年结束前5天提出撤销$810M拨款; GAO 9/29裁定ICA不允许借此扣款至失效。加州等州起诉后于12月自行撤诉, 未形成实体判决。拨付数据库公开案仍在D.C.巡回上诉, 截至12/30未查到实体裁决"
+          base_case: "预期行政部门继续使用附条件footnote、延迟拨付与财年末撤销请求(依据: 2025年8月与2026年9月连续两年使用)。实际约束取决于诉讼与新国会拨款条款(推断)"
+          watch: "D.C.巡回对拨付数据库案的裁决; GAO后续B系列裁定; 3/19拨款载体是否加入限制扣款条款; 新的撤销特别咨文(45天窗口); 拨付库是否持续可访问"
           mechanism: >
             冻结资金不需要正式rescission: 附条件footnote或拖延apportionment即可实现事实扣款。
             ICA程序: rescission需国会45天内批准, deferral仅限三种法定理由。
@@ -244,7 +278,13 @@ layers:
         name: CBO基线与评分中枢
         view: baseline_center
         status_line: stage
-        verified: "2026-09-30"
+        verified: "2026-12-30"
+        sources_checked:
+          - {what: "CBO 2026年2月预算展望(现行基线)", url: "https://www.cbo.gov/publication/61882", level: 原件}
+          - {what: "CBO: FY2026决算汇总(11/9)", url: "https://www.cbo.gov/publication/61986", level: 原件}
+          - {what: "CBO月报(12/8)", url: "https://www.cbo.gov/publication/61987", level: 原件}
+          - {what: "CRFB: 2月基线变化分解", url: "https://www.crfb.org/papers/cbos-february-2026-budget-and-economic-outlook", level: 报道}
+          - {what: "CBO对H.R.8870评分(9/30)", url: "https://www.cbo.gov/publication/62817", level: 原件}
         laws: [cba]
         links:
           - {name: CBO机读数据页, url: "https://www.cbo.gov/data/budget-economic-data"}
@@ -252,19 +292,20 @@ layers:
         watch_pages:
           - {id: cbo-data-page, url: "https://www.cbo.gov/data/budget-economic-data", name: CBO数据页}
         qual:
-          state: 现行基线2月版; 夏季更新截至9/8未见发布(CBO页面对runner封锁, 需人肉确认); 版本间移动看三因素分解
-          base_case: 夏季版计入年内立法与关税收入重估; 立法评分经监听器自动捕获(congress.gov关联CBO estimates)
-          watch: 三因素分解中立法项的构成; IEEPA判决对关税收入假设的冲击; ACA延长案若成法+$28B/yr入基线
+          state: "现行基线仍为2026-02-11版, 夏季未发布更新。FY2026实际赤字$2.0T(GDP的6.2%), 同比+$217B, 比2月基线高约$140B(8%)。FY2027前两个月赤字$588B, 同比+$130B"
+          base_case: "CBO预告2027年初发布2027-2037年预算与经济展望, 日期未定。预期计入关税收入下修(CBO 8/20已估2027-36年赤字+$0.9T)与2026年新立法"
+          watch: "新基线发布日期与三因素分解; 关税收入与退款假设; Secure America Act(约$70B)与农业法案的入账; FY2027赤字起点"
           mechanism: >
             基线是全系统的锚工厂: CBR起点、302(a)参照、收支进度对比的路径锚、所有评分的参照系。
             版本路径与分解为低频人工锚(年2-3次, 页面监听触发提醒); 法案评分发布由立法监听器自动捕获。
         baseline_changes:
-          - {version: 2026-01版, legislative: -410, economic: 120, technical: 45, note: 计入OBBBA与关税}
-          - {version: 2026-05版, legislative: -15, economic: 40, technical: 25, note: 春季更新·关税收入上调}
+          - {version: 2026-02版, legislative: null, economic: null, technical: null, note: "FY2026赤字较2025-01版+$0.1T, 单年分项未查到; 10年(2026-35)合计+$1.4T: 立法+3.4T、经济+0.7T、技术-2.7T(正数为增赤, 据CRFB)"}
         scores:
-          - {bill: S.3385, name: ACA补贴3年延长, score: "+$82.9B/3yr", status: CBO已评(2025-12), note: 参院僵持}
-          - {bill: H.R.7567, name: Farm Bill, score: 待录入, status: 委员会报告随附, note: 监听器捕获新评分后更新}
-          - {bill: H.R.8870, name: BUILD America 250, score: 待评分, status: floor前, note: "$580B/5yr授权额非评分"}
+          - {bill: S.3385, name: ACA补贴3年延长, score: "+$82.9B/3yr", status: CBO已评(2025-12), note: "2025-12-11参院程序表决未过, 随本届国会终结"}
+          - {bill: H.R.11270, name: Farm Bill成法版, score: 未查到, status: "12/23成法", note: "截至12/30未查到CBO评分"}
+          - {bill: H.R.7567, name: Farm Bill众院早期版, score: 未核清, status: "CBO已评, 已被H.R.11270取代", note: "金额以CBO原文为准, 本次未能准确读出"}
+          - {bill: H.R.8870, name: BUILD America 250, score: "-$10.0B", status: CBO已评(2026-09-30), note: "收入+$12.5B, 直接支出+$2.5B; 未上全院, 随本届国会终结"}
+          - {bill: S.2, name: "Secure America Act(P.L.119-98)", score: "+$69.5B", status: "6/10成法", note: "OMB PAYGO表引用的估计数, 支出集中在FY2026-30"}
         sources:
           - {name: 10-Year Budget Projections(xlsx), freq: 年2-3次, kind: 机读}
           - {name: Changes in Baseline(三因素), freq: 随更新, kind: xlsx}
@@ -274,58 +315,64 @@ layers:
         name: 预算周期
         view: cycle_instances
         status_line: stage
-        verified: "2026-10-01"
+        verified: "2026-12-30"
+        sources_checked:
+          - {what: "H.Con.Res.113进展", url: "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hconres/BILLSTATUS-119hconres113.xml", level: 原件}
+          - {what: "H.Con.Res.113文本(和解指令)", url: "https://www.govinfo.gov/content/pkg/BILLS-119hconres113eh/html/BILLS-119hconres113eh.htm", level: 原件}
+          - {what: "H.R.1520(P.L.119-163)进展", url: "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr1520.xml", level: 原件}
+          - {what: "OMB年中审查页面", url: "https://www.whitehouse.gov/omb/information-resources/budget/mid-session-review/", level: 原件}
+          - {what: "AEI: MSR于9/4发布且无赤字预测", url: "https://www.aei.org/economics/health-care/the-office-of-management-and-budgets-minimalist-mid-session-review/", level: 报道}
         laws: [cba]
         qual:
-          state: "FY2027于10/1在CR下开局: 无两院CBR·无全年拨款·无补充拨款·和解仅众院版, 四条线全部压入跛脚鸭会期(11/16-12/11)"
-          base_case: "12/11前再CR至1-2月概率最高; 选举结果决定参院是否启动deeming与国防topline让步; 补充拨款搭车12月载体"
-          watch: "11/3选举→跛脚鸭议程排序(拨款/补充/NDAA/农业法案); 参院deeming; MSR; 12/11载体形态"
+          state: "FY2027预算决议仅众院通过(7/22, 216-214), 参院未动。12/12签署P.L.119-163: 两项全年拨款成法, 其余10项CR至2027-03-19。未产生任何和解法案, 补充拨款未成法"
+          base_case: "本届未完成立法1/3全部终结。预期FY2027余下10项在3/19前谈判, 再次CR的可能较高(依据: 两院无topline)。据报道民主党将接掌两院, 共和党单独走和解的路径预期关闭(推断)"
+          watch: "1/3新国会开幕与委员会重组; 2/1 FY2028总统预算法定期限(上年4/3才提交); 3/19 CR到期; 4/15预算决议目标日; 新国会是否就FY2027另立预算决议或deeming"
         instances:
           - fy: 2027
             active: true
-            threea: "302(a)确立: 无两院一致CBR; 众院经H.Con.Res.113自设topline, 参院8/8搁置自家党线决议后未再动(deeming待跛脚鸭会期)"
+            threea: "302(a)确立: 无两院一致CBR; 众院通过H.Con.Res.113, 参院未行动也未deeming; 该决议1/3随第119届国会终结"
             flow_states:
               pb1: done
               pb2: done
               pb3: done
               pb4: done
-              pb5: "pending!"        # MSR逾期(DDL 7/15), 截至10/1未见
+              pb5: done                # MSR 9/4发布(无赤字预测)
               b0: done
               b1: done
               b2: done
-              b3: active             # 众院已过H.Con.Res.113, 参院8/8搁置
+              b3: active               # 众院7/22通过, 参院未动
               b4: pending
               b5: pending
-              b6: pending            # deeming替代路径(选举后)
-              r1: active             # 指令仅众院版
-              r2: active             # 众院7月已按指令通过和解包($95B战费等); 参院拒走和解
+              b6: pending              # 参院未采用deeming
+              r1: "pending!"           # 指令仅众院版, 未生效
+              r2: pending              # 截至12/30未见和解法案
               r3: pending
               a1: done
-              a2: active             # 302(b)众定参无共识
-              a3: active             # 众院全委12/12(6月); 参院零markup
-              a4: active             # 众院floor部分法案
-              a5: pending
-              a6: pending
-              a7: "pending!"         # 10/1前成法: 已失守(零法案成法)
+              a2: active               # 众院仅部分临时302(b); 参院未定
+              a3: active               # 众院全委12/12; 参院无法案报出
+              a4: active               # 众院全院单独通过3项(军建/农业/国务)
+              a5: active               # 仅经H.R.1520通过2项(12/11, 82-14)
+              a6: active               # 2项随CR打包
+              a7: "active!"            # 2/12成法(12/12), 已过10/1期限
               sp1: done              # 6/24 $87.6B请求
-              sp2: active            # 众院经和解包过$95B; 参院卡(民主党以战争授权为条件)
+              sp2: pending              # 两院均未表决
               sp3: pending
-              f1: active             # CR(H.R.6500)10/1起实际运行
-              f2: "pending!"         # 12/11到期节点
+              f1: active               # 第二份CR: P.L.119-163, 至3/19
+              f2: "pending!"           # 2027-03-19到期
               f3: pending
             flow_note: "结构为固定模板, 每年仅状态变化; 勾稽线: 302(a)→302(b)为硬下发(可被deeming虚线替代), 和解指令自共同决议下达(无指令则改税法/强制性支出几乎不可能), 拨款未按期转入资金现实线(CR→到期节点→再CR/omnibus, 失败即关门); 和解产出详情见Reconciliation对象"
             swimlanes:
-              - {lane: President Budget, stage: "PB已提交(春); MSR逾期未发(DDL 7/15, 截至10/1未见)", next: MSR发布}
-              - {lane: 预算决议(CBR), stage: "众院过H.Con.Res.113(含和解指令); 参院8/8搁置自家党线决议(载荷含伊朗战费+voter ID), 此后未动", next: 跛脚鸭会期deeming或放弃}
-              - {lane: 302(a)/(b), stage: "众院4月党线302(b)打包(32-28); 参院国防/非国防分配至今无共识, FY27零markup", next: 选举后topline谈判}
-              - {lane: 和解指令, stage: "众院7月已按指令通过和解包($95B战费+voter ID等); 参院拒走和解路径(Thune: 占用数周floor时间)", next: 参院对应决议或Recon 3.0放弃}
-              - {lane: 常规拨款, stage: "10/1 FY27在CR(H.R.6500, 至12/11)下开局; 12法案零成法, 众院全委12/12过(党线)、floor部分; 参院零", next: 12/11节点(再CR概率最高)}
-              - {lane: 补充拨款, stage: "$87.6B(6/24)卡死: 参院民主党以战争授权为条件, 9/24战争权力决议49-50未过; Hegseth 9/30交待战费", next: 跛脚鸭会期搭车12月载体}
+              - {lane: "President Budget", stage: "FY2027总统预算4/3提交; MSR据报道9/4发布, 仅有两张支出表, 无新赤字预测", next: "FY2028预算(法定期限2/1)"}
+              - {lane: "预算决议(CBR)", stage: "众院7/22以216-214通过H.Con.Res.113; 参院7/23列入日程后无动作, 1/3失效", next: "新国会另行提出或放弃"}
+              - {lane: "302(a)/(b)", stage: "众院4/22以32-28通过部分小组的临时302(b), 无正式总额; 参院委员会未通过分配", next: "新国会topline谈判"}
+              - {lane: "和解指令", stage: "H.Con.Res.113指令合计$95B(军事60、情报13、农业12、众院行政10), 期限9/11; 截至12/30未见任何和解法案", next: "随决议1/3失效"}
+              - {lane: "常规拨款", stage: "2/12成法(立法部门、军建-退伍军人, P.L.119-163); 其余10项CR至3/19", next: "3/19到期节点"}
+              - {lane: "补充拨款", stage: "$87.6B请求(6/24)两院均未表决; 参院12/9纳入年终大包的程序表决45-50未过; 民主党要求限制对伊朗军事行动(据The Hill)", next: "新国会重新谈判"}
           - fy: 2026
             active: false
-            threea: "302(a): FRA cap已到期年, 以事实topline $1,639B收官"
+            threea: "302(a): FRA cap已到期年, 以事实topline $1,639B收官(AAF口径)"
             swimlanes:
-              - {lane: 全周期回顾, stage: "三次关门后于2026-04以DHS法案+CR打包完成(Homeland Security and Further Additional Continuing Appropriations Act, 2026)", next: —}
+              - {lane: 全周期回顾, stage: "三次关门后于2026-04以DHS法案+CR打包完成(P.L.119-86, Homeland Security and Further Additional Continuing Appropriations Act, 2026)", next: —}
         sources:
           - {name: congress.gov(决议与deeming), freq: 事件, kind: API}
           - {name: CBO Analysis of PB, freq: 春季, kind: 机读}
@@ -334,41 +381,49 @@ layers:
         name: 拨款(年度)
         view: approps_v2
         status_line: stage
-        verified: "2026-10-01"
+        verified: "2026-12-30"
+        sources_checked:
+          - {what: "H.R.1520(P.L.119-163)进展", url: "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr1520.xml", level: 原件}
+          - {what: "P.L.119-163文本", url: "https://www.govinfo.gov/content/pkg/BILLS-119hr1520enr/html/BILLS-119hr1520enr.htm", level: 原件}
+          - {what: "CRFB拨款追踪(12/14)", url: "https://www.crfb.org/blogs/appropriations-watch-fy-2027", level: 报道}
+          - {what: "AAF法案额汇总(6/30)", url: "https://www.americanactionforum.org/insight/a-fy-2027-appropriations-progress-report/", level: 报道}
+          - {what: "H.R.2913程序表决", url: "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2913.xml", level: 原件}
         laws: [cba, ada]
         bills:
-          - {ref: 119-hr-6500, name: CR(H.R.9770)}
+          - {ref: 119-hr-1520, name: "CR至3/19+两项全年拨款(H.R.1520, P.L.119-163)"}
+          - {ref: 119-hr-6500, name: "CR至12/11(H.R.6500, P.L.119-103)"}
         links:
           - {name: CRS拨款状态表, url: "https://crsreports.congress.gov/AppropriationsStatusTable"}
           - {name: CRFB Appropriations Watch, url: "https://www.crfb.org/blogs/appropriations-watch-fy-2027"}
           - {name: 众院拨款委, url: "https://appropriations.house.gov/"}
           - {name: 参院拨款委, url: "https://www.appropriations.senate.gov/"}
         qual:
-          state: "FY2027于10/1在CR(H.R.6500, 至12/11)下开局; 国会已休会至11/3中期选举; 12法案零成法, 补充拨款与NDAA一并压入跛脚鸭会期"
-          base_case: "跛脚鸭会期(11/16起)决胜: 再CR至1-2月概率最高; 补充拨款可能搭车12月载体; 选举结果决定国防topline谈判杠杆"
-          watch: "11/3选举结果→跛脚鸭议程; 12/11节点; 补充拨款($87.6B, 参院民主党以战争授权为条件)是否搭车; 国防topline"
-          background: FY2026三次关门(10/1-11/12 ACA; 1/31-2/3; DHS 2/14-4/30共76天), 2026-04打包收官, ICE/BSO资金剔除改走和解
+          state: "12/12签署P.L.119-163: 立法部门与军建-退伍军人两项全年拨款成法, 其余10项CR至2027-03-19, 未发生关门。$87.6B补充拨款与NDAA均未成法"
+          base_case: "预期3/19前由新国会谈判余下10项, 再次CR的可能较高(依据: 参院无一项报出, 两院无topline)。补充拨款若重启, 预期以限制对伊朗军事行动的条款为交换(依据: 12月谈判条件)"
+          watch: "1/3后拨款委换届与新302(b); 3/19到期节点; 补充拨款是否重提及金额; 国防法案额(众院$1,072B对FY2026 $839B)"
+          background: FY2026三次关门(10/1-11/12 ACA; 1/31-2/3; DHS 2/14-4/30共76天), 2026-04打包收官; ICE/CBP资金改走和解, 6/10成法(P.L.119-98, 约$70B)
         instances:
           - fy: 2027
             active: true
             supplementals:
-              - {name: FY2027国防补充请求, requested_bn: 87.6, date: "2026-06-24", stage: 众院拨款委审议中, designation: 紧急指定(cap外), note: 弹药与库存补给为主}
+              - {name: FY2027国防补充请求, requested_bn: 87.6, date: "2026-06-24", stage: "未成法; 两院均未表决", designation: 紧急指定(cap外), note: "国防部约$67B, 其余含农业援助等(据报道); 未并入P.L.119-163, 新国会须重新立案"}
             cr_chain:
               - {name: H.R.9770(众院版), covers: 至2026-12-04, status: "被替代(参院改用H.R.6500为载体)"}
-              - {name: "H.R.6500 Continuing Appropriations and Extensions Act, 2027", covers: 至2026-12-11, status: "已成法: 参院8/8 90-6 → 众院9/1 370-48(suspension) → 总统9/2签署; 含OMB拨款审批规则冻结·地面交通与退伍军人授权延长·hemp禁令推迟"}
+              - {name: "H.R.6500 Continuing Appropriations and Extensions Act, 2027", covers: 至2026-12-11, status: "已到期(P.L.119-103): 参院8/8 90-6 → 众院9/1 370-48 → 总统9/2签署; 由H.R.1520接续"}
+              - {name: "H.R.1520 Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027", covers: 至2027-03-19, status: "现行(P.L.119-163): 众院12/9 → 参院12/11 82-14 → 总统12/12签署; 含两项全年拨款·地面交通延至3/19·卫生项目延至3/31·OMB拨款规则冻结延至3/19·PAYGO清零"}
             matrix:
-              - {bill: Defense, h302b: null, s302b: null, fy26: null, house: 全委, senate: 未动, note: 全委6/24通过}
-              - {bill: Labor-HHS-Ed, h302b: null, s302b: null, fy26: null, house: 全委, senate: 未动, note: 争议最大}
-              - {bill: MilCon-VA, h302b: null, s302b: null, fy26: null, house: floor, senate: 未动, note: ""}
-              - {bill: Agriculture-FDA, h302b: null, s302b: null, fy26: null, house: 全委, senate: 未动, note: ""}
-              - {bill: CJS, h302b: null, s302b: null, fy26: null, house: 全委, senate: 未动, note: ""}
-              - {bill: Energy-Water, h302b: null, s302b: null, fy26: null, house: floor, senate: 未动, note: ""}
-              - {bill: FSGG, h302b: null, s302b: null, fy26: null, house: 全委, senate: 未动, note: ""}
-              - {bill: Homeland, h302b: null, s302b: null, fy26: null, house: 全委, senate: 未动, note: ICE/BSO走和解}
-              - {bill: Interior-Env, h302b: null, s302b: null, fy26: null, house: 全委, senate: 未动, note: ""}
-              - {bill: Leg Branch, h302b: null, s302b: null, fy26: null, house: floor, senate: 未动, note: ""}
-              - {bill: SFOPS, h302b: null, s302b: null, fy26: null, house: 全委, senate: 未动, note: ""}
-              - {bill: THUD, h302b: null, s302b: null, fy26: null, house: 全委, senate: 未动, note: ""}
+              - {bill: Defense, h302b: null, s302b: null, fy26: 838.7, house: 全委, senate: 未动, note: "众院全委6/24; 法案额$1,072.0B"}
+              - {bill: Labor-HHS-Ed, h302b: null, s302b: null, fy26: 194.9, house: 全委, senate: 未动, note: "众院全委6/9; 法案额$189.3B"}
+              - {bill: MilCon-VA, h302b: 157.0, s302b: null, fy26: 153.3, house: enacted, senate: enacted, note: "P.L.119-163(12/12); 众院5/15曾单独通过"}
+              - {bill: Agriculture-FDA, h302b: 26.3, s302b: null, fy26: 26.7, house: floor, senate: 未动, note: "众院6/4以213-210通过"}
+              - {bill: CJS, h302b: 77.3, s302b: null, fy26: 78.0, house: 全委, senate: 未动, note: "众院全委5/13"}
+              - {bill: Energy-Water, h302b: 58.5, s302b: null, fy26: 58.0, house: 全委, senate: 未动, note: "众院全委5/20; 6/23报出规则, 未上全院表决"}
+              - {bill: FSGG, h302b: 25.3, s302b: null, fy26: 26.3, house: 全委, senate: 未动, note: "众院全委4/22"}
+              - {bill: Homeland, h302b: null, s302b: null, fy26: 64.4, house: 全委, senate: 未动, note: "众院全委6/11; 法案额$64.9B; ICE/CBP另有P.L.119-98约$70B"}
+              - {bill: Interior-Env, h302b: null, s302b: null, fy26: 38.6, house: 全委, senate: 未动, note: "众院全委6/3; 法案额$38.9B"}
+              - {bill: Leg Branch, h302b: 7.3, s302b: null, fy26: 7.3, house: enacted, senate: enacted, note: "P.L.119-163(12/12)"}
+              - {bill: SFOPS, h302b: 47.3, s302b: null, fy26: 50.0, house: floor, senate: 未动, note: "众院7/15以217-209通过"}
+              - {bill: THUD, h302b: null, s302b: null, fy26: 102.9, house: 全委, senate: 未动, note: "众院全委6/3; 法案额$92.2B"}
             toplines: {house_total: 1856, senate_total: null, fy26_enacted: 1639}
         sources:
           - {name: Appropriations Status Table, freq: 持续, kind: HTML解析·自动检测}
@@ -379,14 +434,22 @@ layers:
         name: 年度财政扩张
         view: expansion_view
         status_line: expansion
-        verified: "2026-09-30"
+        verified: "2026-12-30"
+        sources_checked:
+          - {what: "H.Con.Res.113文本(指令合计$95B)", url: "https://www.govinfo.gov/content/pkg/BILLS-119hconres113eh/html/BILLS-119hconres113eh.htm", level: 原件}
+          - {what: "Secure America Act(P.L.119-98)进展", url: "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2.xml", level: 原件}
+          - {what: "NDAA折中案H.R.11244众院未过", url: "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11244.xml", level: 原件}
+          - {what: "OMB PAYGO表(P.L.119-98 $69.5B)", url: "https://www.whitehouse.gov/wp-content/uploads/2026/11/PAYGO-scorecards_11-26.pdf", level: 原件}
+          - {what: "参院12/9程序表决与补充拨款谈判", url: "https://thehill.com/homenews/senate/6270332-senate-democrats-block-thune-funding-bill/", level: 报道}
         laws: [cba]
         bills:
           - {ref: 119-hconres-113, name: FY27预算决议(H.Con.Res.113)}
+          - {ref: 119-hr-11244, name: NDAA折中案(H.R.11244)}
+          - {ref: 119-s-4784, name: NDAA参院版(S.4784)}
         qual:
-          state: "FY2027基线外扩张已提出$437.6B(国防和解$350B+补充$87.6B), 已成法$0; 另有常规topline加码(+28%国防)走12法案在基线内"
-          base_case: "补充拨款年内可成法; $350B和解件中期选举前推进存疑; 常规增量随enacted入基线"
-          watch: "补充拨款$87.6B卡死: 众院7月经和解载体过$95B, 参院拒走和解且民主党以战争授权为条件(9/24战争权力决议49-50未过); 跛脚鸭会期能否合流入12月载体; Recon 3.0是否重启"
+          state: "FY2027基线外请求$437.6B(国防和解$350B+补充$87.6B), 截至12/30成法$0。众院预算决议只给出$95B和解指令, 且未产生法案。FY2026财年内另成法Secure America Act $69.5B(6/10)"
+          base_case: "$350B和解请求预期作废(依据: 决议1/3失效, 据报道共和党失去两院多数)。补充拨款仍有两党谈判基础, 金额与时间未定。国防常规增量取决于3/19前后的全年拨款"
+          watch: "补充拨款是否重提及附带的伊朗军事行动限制; 新国会国防topline; FY2027 NDAA是否重启(参院12/20程序表决56-42未过, 众院12/16以205-216否决折中案); 参院民主党的2027年和解议程"
           mechanism: >
             对象追踪的是行为类别(基线外/预算外的年度财政扩张), 载体逐年变: 拨款加码、补充拨款(紧急指定, cap外)、
             和解(51票通道)、独立授权。和解程序机制: 每财年三类议题各一次, 参院51票+20h辩论,
@@ -395,18 +458,21 @@ layers:
           - fy: 2027
             active: true
             rows:
-              - {item: 国防常规增量, scale: "topline +28%(NDAA授权~$1.14T)", vehicle: 12法案(国防小组), stage: 众院过全委, baseline: 基线内, impact: 随enacted入基线, proposed_bn: null, enacted_bn: null}
-              - {item: 国防和解注入, scale: "$350B", vehicle: 和解(Reconciliation 3.0), stage: 参院未动·前景存疑, baseline: 基线外, impact: CBO评分后入, proposed_bn: 350, enacted_bn: 0}
-              - {item: 国防补充拨款, scale: "$87.6B", vehicle: 补充拨款(紧急指定), stage: 众院拨款委审议中(6/24递交), baseline: cap外, impact: 成法后入, proposed_bn: 87.6, enacted_bn: 0}
-              - {item: ICE/BSO资金, scale: 待指令额度, vehicle: 和解(Reconciliation 3.0), stage: 随和解件, baseline: 基线外, impact: 同上, proposed_bn: null, enacted_bn: 0}
+              - {item: 国防常规增量, scale: "众院法案$1,072B, +28%(+$233B)", vehicle: 12法案(国防小组), stage: "众院过全委; 现按CR运行至3/19", baseline: 基线内, impact: 随enacted入基线, proposed_bn: null, enacted_bn: null}
+              - {item: 国防和解注入, scale: "$350B(总统请求)", vehicle: 和解(Reconciliation 3.0), stage: "众院决议仅指令$95B, 其中军事$60B; 无法案, 1/3失效", baseline: 基线外, impact: 无, proposed_bn: 350, enacted_bn: 0}
+              - {item: 国防补充拨款, scale: "$87.6B", vehicle: 补充拨款(紧急指定), stage: "未成法; 两院均未表决", baseline: cap外, impact: 成法后入, proposed_bn: 87.6, enacted_bn: 0}
+              - {item: ICE/BSO资金, scale: "已在FY2026单独成法", vehicle: 和解(P.L.119-98), stage: "已了结, 见FY2026", baseline: 基线外, impact: "资金可用至FY2029", proposed_bn: null, enacted_bn: null}
             directives:
-              - {committee: 军事委员会(拟), instruction: "$350B(FY27请求口径)", product: 国防和解件, byrd: 未审}
-              - {committee: 司法/国土安全, instruction: 待参院决议确认, product: ICE/BSO资金, byrd: 未审}
+              - {committee: 军事委员会, instruction: "$60B(H.Con.Res.113)", product: 未产生法案, byrd: 未进入}
+              - {committee: 情报委员会, instruction: "$13B", product: 未产生法案, byrd: 未进入}
+              - {committee: 农业委员会, instruction: "$12B", product: 未产生法案, byrd: 未进入}
+              - {committee: 众院行政委员会, instruction: "$10B", product: 未产生法案, byrd: 未进入}
           - fy: 2026
             active: false
             rows:
               - {item: OBBBA国防注入, scale: "$156.2B(FY25拨付·5年可用)", vehicle: 和解(P.L.119-21 Title II), stage: 已成法, baseline: 基线外→已入基线, impact: "DOD计$113B入FY26", proposed_bn: 156.2, enacted_bn: 156.2}
               - {item: OBBBA减税与边境, scale: "净增赤~$3.4T/10yr", vehicle: 和解(P.L.119-21), stage: 已成法, baseline: 已入基线, impact: 记分卡2025-12清零, proposed_bn: null, enacted_bn: null}
+              - {item: ICE/CBP和解资金(Secure America Act), scale: "$69.5B(可用至FY2029)", vehicle: 和解(P.L.119-98), stage: "已成法(6/10; 参院52-47, 众院214-212)", baseline: 未入现行基线, impact: "2月基线之后成法; FY2026-30年支出", proposed_bn: 69.5, enacted_bn: 69.5}
         sources:
           - {name: congress.gov(决议/和解件/补充案), freq: 事件, kind: API·监听}
           - {name: CBO/JCT评分, freq: 逐案, kind: 机读·监听}
@@ -421,7 +487,8 @@ layers:
         name: 年度收支进度
         view: annual_widget
         status_line: fytd
-        verified: "2026-09-30"
+        text: static
+        verified: "2026-12-30"
         qual:
           state: 上图下表联动; 默认六线=收/支/赤绝对额+各自/NGDP; 点击表行切换为该科目双轴视图
           watch: 关税与净利息是结构变化最快的两个科目; Mandatory/Discretionary比价长期漂移
@@ -438,10 +505,10 @@ layers:
         name: 月度收支进度
         view: fytd_progress
         status_line: fytd
-        verified: "2026-09-30"
+        verified: "2026-12-30"
         qual:
-          state: FYTD四类线=当年+近6财年+CBO基线路径+DTS预测点; FY2026累计略高于可比带上沿
-          base_case: 全年落在CBO锚附近, 关税收入与利息支出是两侧主要变量
+          state: FYTD四类线=当年+近6财年+CBO基线路径+DTS预测点; FY{{fy}} 前{{fy_n}}个月累计赤字 {{fytd}}B, 去年同期 {{fytd_ly}}B(差 {{fytd_diff}}B); CBO现行版全年 {{cbo_fy}}B
+          base_case: "FY2026实际赤字1,988B, 高出CBO 2026-02版约136B; FY2027开局同比继续扩大, 据此推断CBO全年锚偏低的风险较大; 关税收入(含退款)与利息支出是两侧主要变量"
           watch: MBR先行估计与MTS落地偏差及归因; DTS预测点与随后MTS的偏差(校准楔子用); 4/6/9/1缴税大月
           mechanism: >
             锚链条 DTS(日)→DTS预测点(本系统)→MBR(月初,±5bn)→MTS(实际)。
@@ -457,7 +524,8 @@ layers:
         view: local_widget
         status_line: text
         text_status: "州地方年度收支与央地划分; 转移支付为勾稽线"
-        verified: "2026-09-30"
+        text: static
+        verified: "2026-12-30"
         qual:
           state: 联邦/州地方四线对照+联邦转移支付; 点击表行切换分项双轴视图
           watch: 联邦转移占州地方收入比(依赖度); 州地方自有收入增速vs支出刚性
@@ -489,12 +557,13 @@ layers:
       - id: qra_cycle
         name: QRA周期
         view: qra_view
-        status_line: stage
-        verified: "2026-09-30"
+        status_line: text
+        text_status: "11/4: 附息券规模不变, 指引维持「未来几个季度」; 下一次QRFE 2/1, Statement 2/3"
+        verified: "2026-12-30"
         qual:
-          state: "8/5 Statement: coupon结构维持不变, 前瞻指引延续; 下一QRFE 11/2(周一)·Statement 11/4"
-          base_case: coupon尺寸维持至FY27中, 增量融资靠Tbills; 卖方共识增coupon窗口在2027年8月起
-          watch: QRFE三指标vs卖方锚; 前瞻指引措辞diff; TBAC专题
+          state: "11/4 Statement: 名义附息券与浮息券规模维持不变, 指引为「未来几个季度」(next several quarters)维持, 同时继续评估日后调整; 7年期自2027年3月起改为季度新发加两次续发; 12月下调短期限国库券规模, 预计1月起全曲线上调; 下一次QRFE 2027-02-01(周一), Statement 2027-02-03"
+          base_case: 附息券规模维持至FY27中, 增量融资靠国库券; 11月QRA前卖方预期的加码时点集中在2027年5月至8月, MS预期2027年2月起
+          watch: QRFE三指标与卖方预期之差; 前瞻指引措辞变化(是否删去「几个季度」); 1月国库券上调幅度; TBAC专题
           mechanism: >
             周一QRFE(融资估计)→周三Statement+TBAC文件包。QRFE表纵向为季度(近3年),
             横向为两指标: 私人持有净融资、期末TGA假设。coupon结构表为月度各期限拍卖规模,
@@ -504,44 +573,65 @@ layers:
           - {name: auctions_query(coupon尺寸推导), freq: 逐场, kind: API}
           - {name: 卖方preview, freq: 季, kind: 人工锚}
 
+      - id: issuance_forward
+        name: 月度发行总量与前瞻
+        view: issuance_forward
+        node_from: qra_cycle
+        status_line: issuance_fwd
+        text: static
+        qual:
+          mechanism: >
+            数据每个工作日自动更新, 页面数字全部由数据生成。发行与到期取财政部拍卖记录(私人部门认购);
+            未来场次的日期取财政部暂定拍卖日历; 季度净融资与附息券净增取财政部融资估计及其给TBAC的推算表。
+            国库券净增 = 私人净融资 + 回购 - 附息券净增。
+        sources:
+          - {name: 财政部暂定拍卖日历(XML·约6个月), freq: 季·随QRA, kind: 机读, link: "https://home.treasury.gov/policy-issues/financing-the-government/quarterly-refunding"}
+          - {name: TreasuryDirect拍卖公告与结果, freq: 逐场, kind: API}
+          - {name: FiscalData auctions_query(历史), freq: 逐场, kind: API}
+          - {name: Treasury Presentation to TBAC(季度推算表), freq: 季, kind: PDF机读}
+          - {name: MSPD(存量核对), freq: 月, kind: API}
+
       - id: gross_issuance
         name: 总发行对照
         view: issuance_view
         status_line: text
         text_status: "国债月度总发行(拍卖实况) vs 企业债发行(SIFMA口径锚); 挤出效应观察窗"
-        verified: "2026-09-30"
+        text: static
+        verified: "2026-12-30"
         qual:
-          state: 国债侧2000年起全自动; 企业债为SIFMA月度口径人工锚(对话更新)
+          state: 国债侧2000年起全自动; 企业债为SIFMA月度口径, 每月自动更新
           watch: 企业债放量月份与国债拍卖尾部的同月相关; 发债窗口对拍卖日历的避让
           mechanism: >
             国债=当月全部拍卖接纳额加总(bills+coupon, 拍卖实况); 企业债=SIFMA投资级+高收益
             月度总发行。两者之和即固收一级市场月度总供给, 企业债占比走高的月份是挤出观察点。
         sources:
           - {name: auctions_query(全场次2000+), freq: 周, kind: API}
-          - {name: SIFMA公司债月度统计, freq: 月, kind: 人工锚·对话更新}
+          - {name: SIFMA公司债月度统计, freq: 月, kind: 自动·SIFMA统计页差分}
 
       - id: auction_demand
         name: 拍卖需求结构
         view: demand_heatmap
         status_line: text
         text_status: "Coupon一级市场投资者类别配售份额, 月度×年份热力表"
-        verified: "2026-09-30"
+        text: static
+        verified: "2026-12-30"
         qual:
           state: 五类投资者月度配售份额; 基金持续吸收交易商让出的份额是结构主线
           watch: Investment funds份额新高; SOMA再投资月份挤占; 海外份额趋势位
           mechanism: >
-            数据为财政部Investor Class Auction Allotments月度报告(Coupon口径), 官方为XLS无API,
-            更新通道=对话转换(上传xls或数值即转)。色阶为该类别历史分位: 红高蓝低。
+            数据为财政部Investor Class Auction Allotments报告(附息券口径), 官方XLS每周自动抓取。色阶为该类别历史分位: 红高蓝低。
         sources:
-          - {name: Treasury Investor Class Auction Allotments, freq: 月, kind: XLS·对话转换}
+          - {name: Treasury Investor Class Auction Allotments, freq: 月, kind: XLS·自动}
 
       - id: funding_forecast
         name: 财年融资预测
         view: funding_widget
-        status_line: stage
-        verified: "2026-09-30"
+        status_line: text
+        text_status: "自当前财年起三年联动; 国库券净供给为残差, 假设可在表内修改"
+        text: static
+        verified: "2026-12-30"
         qual:
-          state: FY2026-2028三年联动模型; 基线赤字自动取CBO现行版, 八项假设可编辑, 全表实时重算
+          state: 三年联动模型, 自当前财年起滚动; 基线赤字取CBO现行版, 期初存量与期初TGA取上财年末实际, SOMA持仓以最新实际平推; 其余假设(期末TGA、总拍卖、到期、Fed rollover、回购)为历史录入值, 超出原测算年份的沿用最后一年, 可在表内修改
           base_case: bills为残差调节阀; coupon不加码则bills占比持续上行穿越区间
           watch: 预测的bills占比路径vs TBAC 15-20%建议区间; 与卖方Exhibit式测算对照
           mechanism: >
@@ -558,11 +648,11 @@ layers:
         name: TGA与回购管理
         view: cash_buyback
         status_line: tga
-        verified: "2026-09-30"
+        verified: "2026-12-30"
         qual:
-          state: "回购加码: 8/19起长端(10-30y)单场≥$4B(此前$2B), 本季流动性支持上限≥$54B; 现金管理$150B/年; 11/4 QRA审视是否常态化"
-          base_case: "长端加码大概率在11/4延续或制度化——财政部把回购当作压制长端期限溢价的准工具; TGA维持$850B-1T"
-          watch: "长端篮offer/cap倍数(8/18 20-30y达9.9x); 11/4是否扩到其他篮; 回购与coupon增发的组合信号"
+          state: "本季({{bb_start}}至{{bb_end}})流动性支持回购上限 {{bb_ls_cap}}B, 已执行 {{bb_ls_done}}B; 现金管理上限 {{bb_cm_cap}}B, 已执行 {{bb_cm_done}}B; 20-30年篮: {{bb_long}}。TGA {{tga_date}} 为 {{tga}}B, {{tga_q}}季末假设 {{tga_assume}}B"
+          base_case: "长端加码已在11/4 QRA延续: 10-30年单场上限60亿, 流动性支持季度上限由380亿升至700亿; 财政部预计TGA峰值约1.025万亿(±500亿), 出现在11月末和1月末"
+          watch: "20-30年篮实际接纳额是否持续低于上限; 2/3 QRA是否再调上限或扩到其他篮; 回购与附息券增发的组合信号"
           mechanism: >
             回购二分: 流动性支持回购=周度常规操作, 买入off-the-run老券缓解做市商资产负债表,
             每季度按bucket设上限(envelope); 现金管理回购=围绕缴税日的季节性操作,
@@ -582,9 +672,10 @@ layers:
         name: 债务存量
         view: debt_long
         status_line: debt_total
-        verified: "2026-09-30"
+        text: static
+        verified: "2026-12-30"
         qual:
-          state: 总债务约$39.9T, 约128%NGDP; 50年尺度下两次台阶=GFC与COVID
+          state: 总债务 {{debt_total_t}}万亿美元({{debt_date}}), 为名义GDP的 {{debt_ngdp}}%; 50年尺度下两次台阶=GFC与COVID
           watch: /NGDP的斜率变化(名义增长与赤字的赛跑); 公众持有/政府间分解漂移
         sources:
           - {name: Historical Debt Outstanding(1790+年度), freq: 年, kind: API}
@@ -595,24 +686,25 @@ layers:
         name: 存量结构·到期墙·WAM
         view: structure_view
         status_line: none
-        verified: "2026-09-30"
+        text: static
+        verified: "2026-12-30"
         qual:
-          state: WAM约71个月, 历史高位区间上沿; 均值线61.7, ±1σ带54-70
+          state: WAM {{wam}}个月({{wam_month}}); 全史均值 {{wam_mean}}, ±1σ区间 {{wam_lo}}-{{wam_hi}}
           watch: bills供给挤压WAM回落速度; 到期墙对再融资分布
-          mechanism: WAM序列为TBAC图表口径(季度, 每QRA后人工校准data/us/wam.json); 均值与σ带由全史计算
+          mechanism: 2001年起由MSPD逐券存量加权剩余期限自动计算(不含FFB), 此前为TBAC图表节点插值; 均值与σ带由全史计算
         sources:
           - {name: MSPD 逐CUSIP(结构与到期), freq: 月, kind: API}
-          - {name: TBAC discussion charts(WAM), freq: 季, kind: 手动校准}
+          - {name: TBAC discussion charts(2001年前WAM), freq: 历史, kind: 一次性录入}
 
       - id: supply_structure
         name: 供给结构
         view: supply_share
         status_line: tbills_share
-        verified: "2026-09-30"
+        verified: "2026-12-30"
         qual:
-          state: Tbills份额约22.3%, 区间上方; SOMA增持bills降低私人吸收压力
+          state: 国库券份额 {{bills_share}}%({{bills_share_month}}), 高于TBAC建议的15-20%区间; SOMA持有国库券 {{soma_bills}}B, 继续增持降低私人部门的吸收压力
           base_case: 增coupon前bills份额缓升; SOMA bills持仓是私人口径的关键调节项
-          watch: 份额突破23%; SOMA bills增持节奏; 私人持有bills占比(融资预测联动)
+          watch: 份额继续上行的速度; SOMA国库券增持节奏; 私人持有bills占比(融资预测联动)
         sources:
           - {name: MSPD(bills存量与份额), freq: 月, kind: API}
           - {name: NY Fed SOMA summary(bills持仓), freq: 周四, kind: API}
@@ -621,30 +713,25 @@ layers:
         name: 持有人结构
         view: holders_v3
         status_line: none
-        verified: "2026-09-30"
+        text: static
+        verified: "2026-12-30"
         qual:
-          state: "国别累计变化图可调起始基点; 近端TIC逐月自动累积, 2000-2025历史段为示例锚(TIC历史文件可一次替换为全真实)"
+          state: "国别累计变化图可调起始基点, TIC逐月自动更新; 部门持有取自Z.1, 每季自动更新"
           watch: TIC国别月度; SOMA rollover/增持; Z.1季度全景
-        anchors_z1:
-          as_of: 2026Q1
-          rows:
-            - {holder: 货币市场基金, bn: 4400}
-            - {holder: 商业银行, bn: 1750}
-            - {holder: 家庭与对冲基金, bn: 3400}
-            - {holder: 养老与保险, bn: 1500}
         sources:
           - {name: TIC MFH表(自动解析), freq: 月(滞后6周), kind: 机读}
           - {name: NY Fed SOMA holdings (CUSIP级), freq: 周四, kind: Fed接口}
-          - {name: Z.1 L.210, freq: 季, kind: Fed接口}
+          - {name: Z.1 部门持有(FRED镜像), freq: 季·滞后约10周, kind: API}
           - {name: NY Fed PD statistics, freq: 周, kind: Fed接口}
 
       - id: interest_cost
         name: 利息成本
         view: interest_view
         status_line: avg_rate
-        verified: "2026-09-30"
+        text: static
+        verified: "2026-12-30"
         qual:
-          state: 存量加权利率缓升(到期低息券置换); 1Y bill发行利率为边际成本参照
+          state: 存量加权利率 {{avg_rate}}%, 52周国库券发行利率 {{bill1y}}%(边际成本参照), 裂口 {{rate_gap}}个百分点
           watch: 加权利率与1Y bill的裂口(置换压力方向); 月度利息支出vs CBO预测进度
           mechanism: 加权利率(存量平均)对1Y bill(边际新发)的追赶是利息支出的核心动力学; 裂口收窄=置换压力衰减
         sources:
@@ -654,13 +741,13 @@ layers:
 
 
 framework_laws:
-  - {id: cba, name: CBA 1974 (国会预算法), note: 预算决议/和解/CBO设立, 302条款体系, status: 现行, last_change: 多次修订}
-  - {id: bbedca, name: BBEDCA 1985 (Gramm-Rudman), note: sequestration机制与强制/自由裁量定义; BCA 2011的Joint Committee sequester按其执行, 强制性支出机械削减延续至2031(Medicare至2033), 不响应当前行为, status: 现行·JC条款机械执行中, last_change: FRA 2023延长JC条款}
-  - {id: ica, name: ICA 1974 (扣押控制法), note: rescission(45天窗口)/deferral(三类法定理由)程序, status: 现行·合宪性受本届政府挑战, last_change: 2026诉讼进行中}
-  - {id: ada, name: Antideficiency Act, note: apportionment法律基础, 超拨款义务为违法, status: 现行, last_change: —}
-  - {id: paygo2010, name: Statutory PAYGO 2010, note: 赤字中性记分卡, 会期结束后14日结算, status: 现行·历史零触发(年年豁免), last_change: —}
-  - {id: fra, name: FRA 2023, note: FY24-25 discretionary caps + 债限暂停至2025/1, status: caps已到期·无后继, last_change: 2025/9到期}
-  - {id: pl119-21, name: P.L.119-21 (OBBBA 2025), note: 债限+$5T至$41.1T, TCJA永久化等, status: 现行, last_change: 2025-07-04颁布}
+  - {id: cba, name: CBA 1974 (国会预算法), note: "预算决议/和解/CBO设立, 302条款体系", status: 现行, last_change: 多次修订}
+  - {id: bbedca, name: BBEDCA 1985 (Gramm-Rudman), note: "sequestration机制与强制/自由裁量定义; BCA 2011的Joint Committee sequester按其执行, 强制性支出机械削减延续至2031(Medicare至2033), 不响应当前行为", status: 现行·JC条款机械执行中, last_change: FRA 2023延长JC条款}
+  - {id: ica, name: ICA 1974 (扣押控制法), note: "rescission(45天窗口)/deferral(三类法定理由)程序", status: 现行·合宪性受本届政府挑战, last_change: "2026-09-29 GAO裁定不得借撤销请求扣款至失效(B-338788)"}
+  - {id: ada, name: Antideficiency Act, note: "apportionment法律基础, 超拨款义务为违法", status: 现行, last_change: —}
+  - {id: paygo2010, name: Statutory PAYGO 2010, note: "赤字中性记分卡, 会期结束后14个工作日内结算", status: 现行·历史零触发(年年豁免), last_change: "2026-12-12 P.L.119-163规定余额清零"}
+  - {id: fra, name: FRA 2023, note: "FY24-25 discretionary caps + 债限暂停至2025/1", status: caps已到期·无后继, last_change: 2025/9到期}
+  - {id: pl119-21, name: P.L.119-21 (OBBBA 2025), note: "债限+$5T至$41.1T, TCJA永久化等", status: 现行, last_change: "2026-12-23 农业法案将SNAP州分担推迟至FY2030"}
 
 reference:
   pipeline_notes:

@@ -86,6 +86,14 @@ def dts_nowcast(mts_series, dts_series):
             "mtd": round(mtd, 0), "frac": round(frac, 2), "hist_avg": round(avg, 0)}
 
 
+def cbo_deficit(fy):
+    """CBO现行版该财年赤字(正数), 无则None。"""
+    m = J("cbo_matrix")
+    if not m or m.get("sample") or fy not in m.get("years", []): return None
+    i = m["years"].index(fy); d = m["data"][m["versions"][-1]["id"]]
+    return sum(d[k][i] for k in d if k.startswith("out_")) - sum(d[k][i] for k in d if k.startswith("rev_"))
+
+
 def fy_paths(mts_series):
     """按财年分组累计赤字: {fy: [cum1..cum12]}"""
     fys = {}
@@ -121,6 +129,9 @@ def _status_metric(obj, ctx):
         dsl = (ctx["debt_limit"].get("series") or [{}])[-1]
         hr = a["debt_limit_bn"] - dsl.get("subj_limit", 0) if dsl.get("subj_limit") else None
         return f"headroom <b>{bn(hr)}</b> · 限额内 {bn(dsl.get('subj_limit'))}"
+    if t == "issuance_fwd":
+        import view_issuance
+        return view_issuance.status(ctx)
     if t == "text":
         return esc(obj.get("text_status", ""))
     if t == "fytd":
@@ -130,9 +141,11 @@ def _status_metric(obj, ctx):
 
     if t == "tga":
         last = (ctx["tga"].get("series") or [{}])[-1]
-        dev = last.get("close", 0) - a["tga_target_bn"] if last.get("close") else None
+        q = tga_assumption(ctx)
+        ref, lab = (q[1], f"{q[0]}季末假设{q[1]:,.0f}B") if q else (a["tga_target_bn"], f"目标{a['tga_target_bn']:,.0f}B")
+        dev = last.get("close", 0) - ref if last.get("close") else None
         sign = "+" if dev and dev > 0 else ""
-        return f"<b>{bn(last.get('close'))}</b> · vs目标 {sign}{fmt(dev)}B"
+        return f"<b>{bn(last.get('close'))}</b> · 较{lab} {sign}{fmt(dev)}B"
     if t == "tbills_share":
         s = (ctx["supply"].get("series") or [{}])[-1]
         return f"Tbills份额 <b>{fmt(s.get('tbills_share'), 1)}%</b> · 区间15-20%上方"
@@ -159,22 +172,110 @@ OBJ_NAMES = {}   # oid -> 名称
 LAWS = []        # 框架法档案
 WATCH = {}       # watch_state: obj_last_change等
 
-STALE_DAYS = 45
+FRESH = {}       # data/<国>/freshness.json: 数据停更与文字待核清单 (scripts/freshness.py)
+
+
+def _obj_ids(obj):
+    return obj.get("part_ids") or [obj["id"]]
+
 
 def freshness_marks(obj):
-    marks = []
-    v = obj.get("verified")
-    lc = (WATCH.get("obj_last_change") or {}).get(obj.get("part_ids", [obj["id"]])[0] if obj.get("part_ids") else obj["id"])
-    if lc and (not v or v < lc):
-        marks.append('<span class="mk hot">有未消化更新</span>')
-    if v:
-        age = (TODAY - date.fromisoformat(v)).days
-        if age > STALE_DAYS:
-            marks.append(f'<span class="mk old">内容{age}天未核</span>')
+    """三种标记: 数据停更(红) / 文字待核(黄) / 数据截至与文字核实日(灰)。"""
+    ids = _obj_ids(obj); marks = []
+    data = [r for r in FRESH.get("data", []) if set(r["objs"]) & set(ids)]
+    text = [t for t in FRESH.get("text", []) if t["id"] in ids]
+    late = [r for r in data if r["late"]]
+    if late:
+        tip = "；".join(f"{r['name']} 最后数据点 {r['last'] or '无'}" for r in late)
+        marks.append(f'<span class="mk hot" title="{esc(tip)}">数据停更 {len(late)}项</span>')
+    due = [t for t in text if t["due"]]
+    if due:
+        ev = [x for t in due for x in t["events"]]
+        lab = f"文字待核 · 核实后有{len(ev)}件新事件" if ev else f"文字待核 · 已{max(t['age'] for t in due)}天"
+        marks.append(f'<span class="mk old" title="{esc("；".join(ev[:12]))}">{lab}</span>')
+    lc = max([(WATCH.get("obj_last_change") or {}).get(k) or "" for k in ids] or [""])
+    v = min([t["verified"] for t in text if not t.get("static")] or [""])
+    if lc and v and v < lc:
+        marks.append(f'<span class="mk ok" title="监听的来源网页内容有变动, 不一定影响结论">来源页变动 {lc[5:]}</span>')
+    info = []
+    if data and not late:
+        past = [str(r["last"]) for r in data if r["last"] and (r["age"] or 0) >= 0]
+        if past: info.append(f"数据至 {max(past)}")
+    if v and not due: info.append(f"文字核实 {v[5:]}")
+    if info:
+        tip = "；".join(f"{r['name']} {r['last']}" for r in data)
+        marks.append(f'<span class="mk ok" title="{esc(tip)}">{" · ".join(info)}</span>')
     return "".join(marks)
 
+
+def freshness_panel():
+    """页首总览: 一行结论 + 可展开的逐项清单。"""
+    D, T = FRESH.get("data", []), FRESH.get("text", [])
+    days = lambda v: "—" if v is None or v < 0 else fmt(v)
+    if not D: return ""
+    late = [r for r in D if r["late"]]; rv = [t for t in T if not t.get("static")]; due = [t for t in rv if t["due"]]
+    cls = "hot" if late else ("old" if due else "ok")
+    head = (f'数据 <b>{len(D) - len(late)}/{len(D)}</b> 项正常更新' + (f'，停更：{esc("、".join(r["name"] for r in late))}' if late else "")
+            + f' · 文字 <b>{len(rv) - len(due)}/{len(rv)}</b> 个模块无待核' + (f'，待核 {len(due)} 个：{esc("、".join(t["name"] for t in due[:5]))}{"等" if len(due) > 5 else ""}' if due else ""))
+    dr = [(r["name"], str(r["last"] or "无"), days(r["age"]), days(r["max"]), '<span class="mk hot">停更</span>' if r["late"] else "正常") for r in sorted(D, key=lambda r: not r["late"])]
+    tr = [(t["name"], t["verified"], '<span class="mk old">待核</span>' if t["due"] else "已核", "；".join(t["events"][:6]) or ("超过复核周期" if t["due"] else "")) for t in sorted(rv, key=lambda t: not t["due"])]
+    return (f'<details class="fresh f-{cls}"><summary>{head}</summary><div class="fgrid"><div><h4>数据：按最后一个数据点的日期判断，不看抓取时间</h4>'
+            + table(["数据", "最后数据点", "#距今天数", "#允许天数", "状态"], dr)
+            + '</div><div><h4>文字：核实后又发生相关事件，或超过复核周期，即列为待核</h4>'
+            + table(["模块", "核实日", "状态", "核实后的事件"], tr) + '</div></div></details>')
+
+
+METRICS = {}     # {{指标}} → 当前值; 文字里的数字由数据填, 不手写
+
+
+def fill(x):
+    if isinstance(x, str):
+        return re.sub(r"\{\{(\w+)\}\}", lambda m: str(METRICS.get(m[1], "—")), x) if "{{" in x else x
+    if isinstance(x, list): return [fill(v) for v in x]
+    if isinstance(x, dict): return {k: fill(v) for k, v in x.items()}
+    return x
+
+
+def us_metrics(ctx):
+    last = lambda n, k="series": (ctx.get(n, {}).get(k) or [{}])[-1]
+    m = {}
+    try:
+        d = last("debt"); dl = ctx["debt_long"]
+        m["debt_total_t"] = f"{d['total'] / 1000:.1f}"; m["debt_date"] = d["date"]
+        if dl.get("ngdp") and dl["ngdp"][-1]: m["debt_ngdp"] = f"{100 * d['total'] / dl['ngdp'][-1]:.0f}"
+        s = last("supply"); m["bills_share"] = f"{s['tbills_share']:.1f}"; m["bills_share_month"] = s["month"]; m["soma_bills"] = f"{s['soma_bills']:,.0f}"
+        w = [x["wam"] for x in ctx["wam"]["series"]]; mu = sum(w) / len(w); sd = (sum((v - mu) ** 2 for v in w) / len(w)) ** .5
+        m.update(wam=f"{w[-1]:.1f}", wam_month=ctx["wam"]["series"][-1]["month"], wam_mean=f"{mu:.1f}", wam_lo=f"{mu - sd:.0f}", wam_hi=f"{mu + sd:.0f}")
+        r, b = last("avg_rates"), last("bill1y"); m.update(avg_rate=f"{r['rate']:.2f}", bill1y=f"{b['rate']:.2f}", rate_gap=f"{b['rate'] - r['rate']:.2f}")
+        t = last("tga"); m.update(tga=f"{t['close']:,.0f}", tga_date=t["date"])
+        cal, bb = ctx.get("buyback_calendar") or {}, ctx["buybacks"].get("records") or []
+        if cal.get("ops"):
+            in_q = lambda t: [r for r in bb if r.get("type") == t and cal["start"] <= r["op_date"] <= cal["end"]]
+            for k, t in (("ls", "流动性支持"), ("cm", "现金管理")):
+                ops = [o for o in cal["ops"] if o["type"] == t]
+                m[f"bb_{k}_cap"] = f"{sum(o['max_bn'] for o in ops):g}"
+                m[f"bb_{k}_done"] = f"{sum(r['accepted_bn'] or 0 for r in in_q(t)):.1f}"
+            m["bb_start"], m["bb_end"] = cal["start"], cal["end"]
+            lg = [r for r in in_q("流动性支持") if r["bucket"] == "名义券 20-30y"]
+            m["bb_long"] = "、".join(f"{r['op_date'][5:]} 接纳{r['accepted_bn']:g}B/上限{r['max_bn']:g}B" for r in sorted(lg, key=lambda r: r["op_date"])) or "本季尚无"
+        fy = max(ctx["fy_paths"]); a = ctx["fy_paths"][fy]; b = ctx["fy_paths"].get(fy - 1) or []
+        m.update(fy=fy, fy_n=len(a), fytd=f"{abs(a[-1]):,.0f}", fytd_ly=f"{abs(b[len(a) - 1]):,.0f}", fytd_diff=f"{abs(a[-1]) - abs(b[len(a) - 1]):+,.0f}", cbo_fy=f"{cbo_deficit(fy):,.0f}")
+        q = tga_assumption(ctx)
+        if q: m.update(tga_q=q[0], tga_assume=f"{q[1]:,.0f}")
+    except Exception as e:
+        print(f"  !! 指标填充不全: {e}")
+    return m
+
+
+def tga_assumption(ctx):
+    """最近一次QRFE对当季末的TGA假设。"""
+    q = f"{TODAY.year}Q{(TODAY.month + 2) // 3}"
+    r = next((r for r in ctx["qra_history"].get("rows") or [] if r["q"] == q and r.get("tga_end")), None)
+    return (q, r["tga_end"]) if r else None
+
+
 def next_node(obj):
-    ids = set(obj.get("part_ids") or []) | {obj["id"]}
+    ids = set(obj.get("part_ids") or []) | {obj["id"]} | ({obj["node_from"]} if obj.get("node_from") else set())
     fut = sorted([e for e in EVENTS if e.get("owner") in ids
                   and e["date"] >= TODAY.isoformat() and e["status"] != "cancelled"],
                  key=lambda e: e["date"])
@@ -189,8 +290,8 @@ def next_node(obj):
 # ---------------------------------------------------------------- 视图
 
 def qual_card(q):
-    if not q: return ""
     parts = []
+    if not any((q or {}).get(k) for k in ("state", "base_case", "watch")): return ""
     for k, lab in [("state", "状态"), ("base_case", "Base case"), ("watch", "观察")]:
         if q.get(k):
             parts.append(f'<div class="qrow"><span class="qk">{lab}</span><span>{esc(q[k])}</span></div>')
@@ -248,12 +349,16 @@ def v_baseline_center(obj, ctx):
   <div class="blx-tbl" id="blxTable"></div>
 </div>"""
     dec_rows = []
-    for v in obj.get("baseline_changes", []):
+    auto = (J("cbo_matrix").get("changes") or [])
+    for v in auto:
+        x = [v["legislative"], v["economic"], v["technical"]]
+        dec_rows.append((v["version"], f"FY{v['fy']}", *[fmt(k) for k in x], fmt(sum(x)), ""))
+    for v in ([] if auto else obj.get("baseline_changes", [])):
         tot = sum(x for x in [v.get("legislative"), v.get("economic"), v.get("technical")] if x is not None)
-        dec_rows.append((v["version"], fmt(v.get("legislative")), fmt(v.get("economic")),
-                         fmt(v.get("technical")), fmt(tot), v.get("note", "")))
-    h += "<h4>版本间变化 · 三因素分解 (FY2026赤字, bn, 负=增赤)</h4>"
-    h += table(["版本", "#立法", "#经济", "#技术", "#合计", "说明"], dec_rows)
+        dec_rows.append((v["version"], "FY2026", fmt(v.get("legislative")), fmt(v.get("economic")),
+                         fmt(v.get("technical")), fmt(tot) if any(v.get(k) is not None for k in ("legislative", "economic", "technical")) else "—", v.get("note", "")))
+    h += "<h4>版本间变化 · 三因素分解 (bn, 负数为赤字扩大)</h4>"
+    h += table(["版本", "财年", "#立法", "#经济", "#技术", "#合计", "说明"], dec_rows)
     sc_rows = [(r["bill"], r["name"], r["score"], r["status"], r["note"]) for r in obj.get("scores", [])]
     h += "<h4>活跃法案评分 (监听器自动捕获新评分)</h4>"
     h += table(["法案", "名称", "#10年评分", "状态", "备注"], sc_rows)
@@ -334,7 +439,7 @@ def v_fytd_progress(obj, ctx):
     for i, fy in enumerate(priors):   # 越近越深
         shade = ["#D3D9D5", "#C4CCC7", "#B2BCB6", "#9FABA4", "#8A97A1", "#6E7C86"][i % 6]
         ds.append({"label": f"FY{fy}", "data": paths[fy], "color": shade, "w": 1.1})
-    anchor = -ctx["anchors"]["cbo_fy2026_deficit_bn"]
+    anchor = -(cbo_deficit(cur) or ctx["anchors"]["cbo_fy2026_deficit_bn"])
     shapes = [[c/paths[fy][-1] for c in paths[fy]] for fy in priors[-2:]]
     if shapes:
         avg = [sum(s[i] for s in shapes)/len(shapes) for i in range(12)]
@@ -450,7 +555,7 @@ def v_structure_view(obj, ctx):
         mean = sum(vals)/len(vals)
         std = (sum((v-mean)**2 for v in vals)/len(vals)) ** 0.5
         n = len(w)
-        h += "<h4>加权平均久期 WAM (月)</h4>"
+        h += "<h4>加权平均剩余期限 WAM (月)</h4>"
         h += chart("ch_wam", "line", [x["month"][2:] for x in w],
                    [{"label": "WAM实际", "data": vals, "color": "ink", "w": 2},
                     {"label": f"全史均值 {mean:.1f}", "data": [round(mean, 1)]*n, "color": "amber", "w": 1.2},
@@ -499,7 +604,7 @@ def v_debt_tiers(obj, ctx):
         ("总债务 Total Federal Debt", "公众持有 + 政府间", bn(d.get("total")), "Debt to the Penny(日)"),
         (ind("公众持有 Held by Public", 1), "总债务 - 政府间", bn(d.get("public")), "Debt to the Penny(日)"),
         (ind("其中: 净金融资产口径", 2), "公众持有 - TGA - 贷款类金融资产", bn(net), "CBO口径(贷款资产为人工锚)"),
-        (ind("政府间 Intragov", 1), "GAS(90%+) + FFB + 少量marketable", bn(d.get("intragov")), "Debt to the Penny(日)"),
+        (ind("政府间 Intragov", 1), "GAS(99%以上) + FFB + 少量marketable", bn(d.get("intragov")), "Debt to the Penny(日)"),
         ("限额内债务 Subject to Limit", "总债务 - FFB等 ± 未摊销项", bn(dsl.get("subj_limit")), "DTS(日) / MSPD对账(月)"),
     ]
     return table(["口径", "构成", "#当前量级", "权威源"], rows) + qual_card(obj["qual"])
@@ -591,9 +696,9 @@ def v_holders_v3(obj, ctx):
     pct = lambda v: f"{100*v/mkt:.1f}%" if (v and mkt) else "—"
     rows = [("海外合计 (TIC)", fmt(ft), pct(ft), "自动·月度(滞后6周)"),
             ("美联储SOMA", fmt(soma_tot), pct(soma_tot), "自动·周度")]
-    for r in (obj.get("anchors_z1") or {}).get("rows", []):
-        rows.append((r["holder"] + " (Z.1)", fmt(r["bn"]), pct(r["bn"]),
-                     f"人工锚·{(obj.get('anchors_z1') or {}).get('as_of', '')}"))
+    z1 = ctx.get("z1_holders") or {}
+    for r in z1.get("rows") or []:
+        rows.append((r["holder"] + " (Z.1)", fmt(r["bn"]), pct(r["bn"]), f"自动·季度·{z1.get('as_of', '')}"))
     h += "<h4>持有人总览 · 占marketable比</h4>"
     h += table(["持有人", "#$bn", "#占比", "更新方式"], rows)
     return h + qual_card(obj["qual"])
@@ -726,11 +831,11 @@ def v_funding_widget(obj, ctx):
 
 def v_cash_buyback(obj, ctx):
     s = ctx["tga"].get("series") or []
-    t = ctx["anchors"]["tga_target_bn"]
+    q = tga_assumption(ctx); t = q[1] if q else ctx["anchors"]["tga_target_bn"]
     h = "<h4>TGA现金水位</h4>"
     h += chart("ch_tga", "line", [r["date"][5:] for r in s],
                [{"label": "TGA", "data": [r["close"] for r in s], "color": "blue", "w": 2, "fill": True},
-                {"label": "QRA目标", "data": [t]*len(s), "color": "muted", "dash": [5, 4], "w": 1}], "bn")
+                {"label": f"QRFE季末假设 {t:,.0f}", "data": [t]*len(s), "color": "muted", "dash": [5, 4], "w": 1}], "bn")
     bs = yaml.safe_load((ROOT / "config/buyback_schedule.yaml").read_text(encoding="utf-8")) \
         if (ROOT / "config/buyback_schedule.yaml").exists() else {}
     recs = (ctx["buybacks"].get("records") or [])
@@ -738,9 +843,10 @@ def v_cash_buyback(obj, ctx):
     cops = cal.get("ops") or []
     typed = {str(o["date"]): o.get("type", "流动性支持") for o in bs.get("ops", [])}
     typed.update({o["date"]: o["type"] for o in cops})
+    typed.update({r["op_date"]: r["type"] for r in recs if r.get("type")})
     sup = (ctx["supply"].get("series") or [{}])[-1]
     mkt = sup.get("bills_bn", 0) / (sup.get("tbills_share", 1) or 1) * 100 if sup.get("bills_bn") else None
-    cum = bs.get("cum_since_2024_bn") or 0
+    cum = ctx["buybacks"].get("cum_bn") or bs.get("cum_since_2024_bn") or 0
     qlabel = (f'{cal["start"][5:].replace("-", "/")}–{cal["end"][5:].replace("-", "/")} · {cal.get("name", "")}'
               if cops else bs.get("quarter", ""))
     h += f"<h4>回购计划结构 · {esc(qlabel)}</h4>"
@@ -782,9 +888,9 @@ def v_cash_buyback(obj, ctx):
     if cops:
         h += f'<div class="anchor-note">额度、期限篮、场次、日程取自财政部暂定回购日历(XML, <a href="{esc(cal.get("url", ""))}" target="_blank">原文</a>), daily自动更新</div>'
     pcts = f"{cum/mkt*100:.2f}%" if mkt else "—"
-    h += f'<div class="anchor-note">2024/5启动以来累计回购约 <b>{fmt(cum, 0)}bn</b>(估, 人工锚) · 占marketable存量 {pcts} · {esc(bs.get("as_of", ""))} · 两计划均不改变久期政策含义</div>'
+    h += f'<div class="anchor-note">2024/4以来累计回购 <b>{fmt(cum, 0)}bn</b>(逐场求和, {fmt(ctx["buybacks"].get("n_ops"))}场) · 占marketable存量 {pcts} · 两计划均不改变久期政策含义</div>'
     h += "<h4>近期操作</h4>"
-    h += table(["日期", "类型", "bucket", "#上限", "#接纳", "#offer/max"],
+    h += table(["日期", "类型", "期限篮", "#上限", "#接纳", "#投标/上限"],
                [((r.get("op_date") or "")[5:], typed.get(r.get("op_date"), "流动性支持"),
                  esc(r.get("bucket")), fmt(r.get("max_bn"), 1), fmt(r.get("accepted_bn"), 1),
                  fmt(r.get("offer_to_max"), 1)) for r in recs[:10]])
@@ -833,7 +939,12 @@ def v_combo(obj, ctx):
     return h
 
 
-VIEWS = {"combo": v_combo, 
+def v_issuance_forward(obj, ctx):
+    import view_issuance
+    return view_issuance.render(sys.modules[__name__], ctx) + qual_card(obj.get("qual"))
+
+
+VIEWS = {"combo": v_combo, "issuance_forward": v_issuance_forward,
     "debt_limit": v_debt_limit, "qual_only": v_qual_only,
     "expiry_table": v_expiry_table, "debt_tiers": v_debt_tiers,
     "caps_view": v_caps_view, "paygo_view": v_paygo_view,
@@ -923,10 +1034,12 @@ def main():
     for name in ["debt", "debt_limit", "debt_limit_history", "market", "tga", "mts", "mts_receipts", "mts_outlays",
                  "dts_flows", "auctions", "upcoming", "buybacks", "supply", "approps_status",
                  "qra_history", "qra_street", "qra_docs", "buyback_calendar", "coupon_sizes", "wam", "debt_long", "bill1y", "local_fiscal", "tic_holders", "soma", "tic_series", "corp_issuance", "gross_issuance", "allotments",
-                 "mspd_structure", "avg_rates", "interest"]:
+                 "mspd_structure", "avg_rates", "interest", "issuance_fwd", "z1_holders"]:
         ctx[name] = J(name)
     ctx["fy_paths"] = fy_paths(ctx["mts"].get("series") or [])
-    global EVENTS, OBJ_NAMES, LAWS
+    global EVENTS, OBJ_NAMES, LAWS, FRESH, METRICS
+    FRESH = J("freshness")
+    METRICS = us_metrics(ctx); cfg = fill(cfg); ctx["anchors"] = cfg["anchors"]
     EVENTS = load_events()
     OBJ_NAMES = {o["id"]: o["name"] for l in cfg["layers"] for o in l["objects"]}
     OBJ_NAMES.update({"tax_legislation": "立法", "mandatory_legislation": "立法",
@@ -1004,26 +1117,29 @@ def main():
 
     page = TEMPLATE
     page = page.replace("__NAV__", nav)
-    page = page.replace("__FLUX__", flux)
+    page = page.replace("__FLUX__", flux).replace("__FRESH__", freshness_panel())
     lm = J("../us/ledger_meta") if False else (json.loads((DATA / "ledger_meta.json").read_text(encoding="utf-8"))
           if (DATA / "ledger_meta.json").exists() else {})
     rules_line = " · ".join(f"{k}: {v}" for k, v in (lm.get("rules") or {}).items())
     page = page.replace("__CALRULES__",
         f"账本维护 {lm.get('maintained_at', '—')} · 暂定事件带估标, 公告后自动作废覆盖<br>更新规则 — {rules_line}")
     # 融资预测默认值(基线赤字联动CBO矩阵现行版)
-    fnx_def = {"baseline": [1925, 2075, 2250]}
-    try:
-        mxd = json.loads((DATA / "cbo_matrix.json").read_text(encoding="utf-8"))
-        vc = mxd["versions"][-1]["id"]; yrs_m = mxd["years"]
-        D = mxd["data"][vc]
-        revk = [k for k in D if k.startswith("rev_")]; outk = [k for k in D if k.startswith("out_")]
-        defs = []
-        for fy in (2026, 2027, 2028):
-            i = yrs_m.index(fy)
-            defs.append(round(sum(D[k][i] for k in outk) - sum(D[k][i] for k in revk), 0))
-        fnx_def["baseline"] = defs
-    except Exception:
-        pass
+    fy0 = TODAY.year + (TODAY.month >= 10)
+    base = {"other": {2026: -67}, "tga_end": {2026: 950, 2027: 1001, 2028: 1031}, "gross": {2026: 4395, 2027: 4432, 2028: 5414},
+            "maturing": {2026: 3325, 2027: 3615, 2028: 3915}, "rollover": {2026: 483, 2027: 460, 2028: 418}, "buyback": {2026: 265, 2027: 302, 2028: 302},
+            "soma_bills": {2026: 200, 2027: 220, 2028: 240}, "soma_total": {2026: 4200, 2027: 4150, 2028: 4100}}
+    fys = [fy0, fy0 + 1, fy0 + 2]
+    over = {k: [v.get(fy, 0 if k == "other" else v[max(v)]) for fy in fys] for k, v in base.items()}   # 超出原测算年份的沿用最后一年
+    endm = f"{fy0 - 1}-09"
+    sp = next((r for r in ctx["supply"].get("series") or [] if r["month"] == endm), None)
+    if sp:                                                     # 期初存量与期初TGA取上财年末实际
+        over["start_b0"] = round(sp["bills_bn"]); over["start_c0"] = round(sp["bills_bn"] / sp["tbills_share"] * 100 - sp["bills_bn"])
+    tg = [r for r in ctx["tga"].get("series") or [] if r["date"][:7] == endm]
+    if tg: over["tga_start0"] = round(tg[-1]["close"])
+    so = (ctx["soma"].get("series") or [{}])[-1]
+    if so.get("soma_total"):                                   # SOMA假设以最新持仓为起点平推
+        over["soma_total"] = [round(so["soma_total"])] * 3; over["soma_bills"] = [round(so["soma_bills"])] * 3
+    fnx_def = {"fys": fys, "over": over, "baseline": [round(cbo_deficit(fy) or 0) for fy in fys]}
     page_fnx = json.dumps(fnx_def, ensure_ascii=False)
     ann = J("annual")
     anx = {"years": ann.get("years", []), "series": ann.get("series", {}), "ngdp": ann.get("ngdp", []),
@@ -1253,6 +1369,13 @@ border-radius:3px;padding:0 4px}
 .mk{font-family:var(--mono);font-size:10.5px;border-radius:3px;padding:0 6px;margin-right:8px}
 .mk.hot{background:#F6E3DF;color:var(--red)}
 .mk.old{background:var(--amber-bg);color:var(--amber)}
+.mk.ok{background:transparent;color:var(--muted);font-weight:400}
+.fresh{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:5px;padding:7px 14px;margin:10px 0;font-size:12.5px}
+.fresh.f-hot{border-left-color:var(--red)}.fresh.f-old{border-left-color:var(--amber)}
+.fresh summary{cursor:pointer}.fresh td{white-space:nowrap}.fresh td:last-child{white-space:normal}.fresh .mk{white-space:nowrap}.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px;overflow-x:auto}
+.iss-key{border-left:2px solid var(--ink);padding:2px 0 2px 14px;margin:4px 0 14px;font-size:13.5px;line-height:1.75}
+.muted2{color:var(--muted)}#obj-issuance_forward table{font-size:12px}#obj-issuance_forward .work{overflow-x:auto}
+#obj-issuance_forward th.num{white-space:normal;vertical-align:bottom;min-width:52px}#obj-issuance_forward td{white-space:nowrap}
 .flux{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:8px 14px}
 .fx{display:flex;gap:10px;align-items:baseline;font-size:12.5px;padding:3px 0;
 border-bottom:1px solid #F0F2EF;flex-wrap:wrap}
@@ -1274,6 +1397,7 @@ font-family:var(--mono);font-size:11px;color:var(--muted);display:flex;justify-c
 </style></head>
 <body><div class="wrap">
 <header><h1>FISCAL MONITOR <span>/ US 美国</span>__SAMPLE__</h1><div class="meta">__META__</div></header>
+__FRESH__
 <nav class="top"><a href="#L0">L0 Timeline</a>__NAV__<a href="#ref">参考层</a></nav>
 
 <div class="layer" id="L0">
@@ -1322,7 +1446,7 @@ Chart.defaults.plugins.legend.labels.boxWidth=9;
 CHARTS.forEach(c=>{
   const el=document.getElementById(c.id); if(!el) return;
   if(c.kind==='line'){
-    const fmtT=v=>Math.abs(v)>=1000?Math.round(v/1000)+'T':Math.round(v).toLocaleString();
+    const fmtT=v=>Math.abs(v)>=1000?(Math.round(v/100)/10)+'T':Math.round(v).toLocaleString();
     const scales={y:{grid:{color:'#EDEFEA'},
       ticks:c.y_unit==='bn'?{callback:fmtT}:(c.y_unit==='%'?{callback:v=>(Math.round(v*100)/100)+'%'}:{})},
       x:(c.opts&&c.opts.time)
@@ -1357,6 +1481,24 @@ CHARTS.forEach(c=>{
       fill:!!d.fill,backgroundColor:(PAL[d.color]||d.color)+'14'}))},
       options:opts});
     if(c.opts&&c.opts.zoom) el.ondblclick=()=>ch.resetZoom();
+  } else if(c.kind==='stack'){
+    const F=(c.opts&&c.opts.fc)||[], nd=c.datasets.length;
+    const tot=c.labels.map((_,i)=>c.datasets.reduce((a,d)=>a+(d.data[i]||0),0));
+    const lab={id:'tot',afterDatasetsDraw(ch){const x=ch.ctx;x.save();x.font="600 10px 'IBM Plex Mono',monospace";x.textAlign='center';
+      const w=ch.scales.x.width/c.labels.length, step=w<34?2:1, last=c.labels.length-1;
+      c.labels.forEach((_,i)=>{ if((last-i)%step) return;
+        const ys=ch.data.datasets.map((d,k)=>ch.isDatasetVisible(k)?ch.getDatasetMeta(k).data[i]:null).filter(Boolean);
+        if(!ys.length) return; const top=Math.min(...ys.map(b=>Math.min(b.y,b.base)));
+        x.fillStyle=F[i]?PAL.gray:PAL.ink; x.fillText((c.datasets.some(d=>d.data.some(v=>v<0))&&tot[i]>0?'+':'')+Math.round(tot[i]).toLocaleString(),ys[0].x,top-5);});
+      x.restore();}};
+    new Chart(el,{type:'bar',data:{labels:c.labels,datasets:c.datasets.map(d=>({label:d.label,data:d.data,stack:'s',
+      backgroundColor:c.labels.map((_,i)=>(PAL[d.color]||d.color)+(F[i]?'59':'D9')),
+      borderColor:PAL[d.color]||d.color,borderWidth:c.labels.map((_,i)=>F[i]?1:0),categoryPercentage:.86,barPercentage:.94}))},
+      options:{maintainAspectRatio:false,layout:{padding:{top:16}},interaction:{mode:'index',intersect:false},
+        plugins:{legend:{labels:{generateLabels:ch=>ch.data.datasets.map((d,k)=>({text:d.label,fillStyle:PAL[c.datasets[k].color],strokeStyle:PAL[c.datasets[k].color],datasetIndex:k,hidden:!ch.isDatasetVisible(k)}))}},
+          tooltip:{callbacks:{title:t=>t[0].label+(F[t[0].dataIndex]?' 预期':' 实际'),label:t=>t.dataset.label+': '+Math.round(t.raw).toLocaleString()+'bn',footer:t=>'合计: '+Math.round(tot[t[0].dataIndex]).toLocaleString()+'bn'}}},
+        scales:{y:{stacked:true,grid:{color:'#EDEFEA'},ticks:{callback:v=>v.toLocaleString()}},x:{stacked:true,grid:{display:false}}}},
+      plugins:[lab]});
   } else if(c.kind==='pnbar'){
     new Chart(el,{type:'bar',data:{labels:c.labels,datasets:c.datasets.map(d=>({
       label:d.label,data:d.data,
@@ -1528,11 +1670,12 @@ if(LX && LX.years && LX.years.length && document.getElementById('lxTable')){
 const FNXD = __FNXDEF__;
 if(document.getElementById('fnxTable')){
 (function(){
-  const FYS=[2026,2027,2028], LS='fm_fnx_v1';
+  const FYS=FNXD.fys||[2026,2027,2028], LS='fm_fnx_v2_'+FYS[0];
   const DEF={baseline:FNXD.baseline||[1925,2075,2250], other:[-67,0,0],
     tga_end:[950,1001,1031], tga_start0:890, gross:[4395,4432,5414],
     maturing:[3325,3615,3915], rollover:[483,460,418], buyback:[265,302,302],
     start_c0:23318, start_b0:6397, soma_bills:[200,220,240], soma_total:[4200,4150,4100]};
+  Object.assign(DEF, FNXD.over||{});
   let E; try{E=JSON.parse(localStorage.getItem(LS))||{};}catch(e){E={};}
   const g=(k,i)=> (E[k]&&E[k][i]!=null&&E[k][i]!=='')?parseFloat(E[k][i]):(Array.isArray(DEF[k])?DEF[k][i]:DEF[k]);
   function compute(){
@@ -1722,7 +1865,7 @@ if(MX && document.getElementById('blxTable')){
 (function(){
   const YRS = MX.years, N = YRS.length;
   const VCUR = MX.versions[MX.versions.length-1].id, VPRV = MX.versions[0].id;
-  const LS = 'fm_blx_adj_v1';
+  const LS = 'fm_blx_adj_'+YRS[0]+'_'+N+'_v2';
   let adj; try{ adj = JSON.parse(localStorage.getItem(LS)) || {}; }catch(e){ adj = {}; }
   adj.rev = adj.rev || Array(N).fill(0); adj.out = adj.out || Array(N).fill(0);
   const st = {view:'cur', sel:'deficit'};

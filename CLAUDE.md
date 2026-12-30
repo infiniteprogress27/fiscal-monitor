@@ -50,13 +50,18 @@ Actions日志的下载重定向到对象存储域名, 容器内不可读, 用`da
 1. fetch → `data/<country>/<name>.json`(每文件带`sample`与`fetched_at`) → build读全部json进ctx → 视图渲染 → 页面。
 2. 事件账本: scheduled→occurred(到期推定/结果回填)/revised/cancelled, 永久库。规则事件从HISTORY_EPOCH(2025-07)展开。
 3. 监听器: 法案动作变化入流水并给对象挂"有未消化更新"徽章(监听命中晚于对象verified日期)。
-4. 定性层(qual文字)只靠对话消化更新, 这是设计使然。审计固定三段: 管线鲜度 → 逐对象事实核查(含预算周期节点状态) → 全量verified日期推到当天。
+4. 鲜度(2026-12-30起): `scripts/freshness.py` 构建前写 data/<国>/freshness.json, 页首总览+逐模块标记。数据按最后数据点日期判停更(不看抓取时间, 上游停更仍会返回200); 文字按「核实后又发生事件/超过复核周期」列待核, 流程见 REVIEW.md。`text: static`=只有定义, 数字用`{{指标}}`自动填。workflow末步 `--check` 有新停更则标红发邮件。
+   审计固定三段: 管线鲜度 → 逐对象事实核查(含预算周期节点状态) → 全量verified日期推到当天。
 5. L1三对象(立法/债务限制/支出限制)在构建期由原七对象合并(build_site main里的L1G), yaml保持原对象, 旧owner有别名映射。
+
+6. 拍卖双源(2026-12-30起): `scripts/auctions_src.py` FiscalData历史 + TreasuryDirect TA_WS补近端(FiscalData拍卖表自2026-10-22停更)。新增拍卖类抓取一律走 `auctions_all()`。
+7. 月度发行前瞻: `scripts/issuance_fwd.py` → data/us/issuance_fwd.json, 视图 `scripts/view_issuance.py`。私人口径、按交割日归月; 三层: 已公告 → 财政部暂定拍卖日历XML(约6个月)×最近一场规模 → TBAC Presentation的季度国库券净增(未公告场次同比例缩放, 缩放是本站推算)。财政部PDF下载约90秒, 解析结果按URL缓存。纳税月(4月)无季度目标, 不外推。
+8. MTS月度序列(2026-12-30修): 月份行的财年由父行FY 20XX决定, 不是record_date(旧写法各月互相覆盖, 历史全错); 写入前与Year-to-Date核对。
 
 ## 5. 数据集成色
 
 US真实自动(31): MTS表1(96月)与分科目(表4收入/表9支出)、年度分科目(FY2025赤字=官方-1775B)、DTS/TGA/债限(组件透视)/债限史(DTS精确+DTP近似)、债务长史+NGDP、MSPD结构(含表3到期墙)、WAM(2001+由MSPD表3逐券计算, 之前为TBAC节点插值)、供给结构2001+、coupon尺寸2007+(新发/续发分列)、52周bill利率、拍卖与历史、buybacks(`/v1/accounting/od/buybacks_operations`)、SOMA(NY Fed)、TIC国别2000+(mfhhis回填+mfh逐月累积)、利率与利息10年、地方收支五序列(FRED: FGRECPT/FGEXPND/W077RC1Q027SBEA/W079RCQ027SBEA/FGSL)、总发行(全口径+coupon口径)、市场日频(SPX=FRED拼接, 10Y=FRED)、拨款12法案进度(congress.gov API, 2026-11起替代被封的CRS表)、投资者类别配售(财政部IC-Coupons.xls, 2009-10+)。
-US锚/样例(4): qra_street(卖方QRA预期, 本机定时任务qra-street-update在QRA前一周每天写入; 信源=智堡卖方研报, 用户定), qra_history, cbo_matrix(2月版, CBO封机房), corp_issuance(SIFMA xls需填表无法自动; 统计页YTD差分自2026-10起逐月累积真实值, 2025-09~2026-09=SIFMA固收汇总xls; 2008-05~2025-08=美联储Table 1.46 Bonds(fetch_fed_corp每周取当期页, backfill_fed_corp一次性回填存档); 2000-01~2008-04仍为旧锚。SIFMA公司债专表不公开, 表单只给汇总表)。
+US锚/样例(4): qra_street(卖方QRA预期, 本机定时任务qra-street-update在QRA前一周每天写入; 信源=智堡卖方研报, 用户定), qra_history(QRFE新闻稿自动), corp_issuance(SIFMA xls需填表无法自动; 统计页YTD差分自2026-10起逐月累积真实值, 2025-09~2026-09=SIFMA固收汇总xls; 2008-05~2025-08=美联储Table 1.46 Bonds(fetch_fed_corp每周取当期页, backfill_fed_corp一次性回填存档); 2000-01~2008-04仍为旧锚。SIFMA公司债专表不公开, 表单只给汇总表)。
 JP真实(5): jgb_yields(财务省CSV 1974+, 英文站历史文件+当月文件累积), macro_jp(FRED JPNNGDP/JPNASSETS/IRLTLT01JPM156N + IMF WEO债务/收支/PB), auctions_jp(财务省入札カレンダー前2月~次月+逐场结果页, daily, 累积档保留2年; 利付债/物价联动/GX/流动性供给, 不含国库短期证券; 日历真实日期取代估算日程), tax_progress(财务省収入額調月度Excel 2023-02起, weekly; 各财年月末累计+当年预算线+税种进度), holders_jp(日银stat-search API db=FF, weekly; 国债·财投债+国库短期证券持有者份额2012Q1+)。
 JP锚(10): 预算构成、补充预算史、中长期测算、发行计划、期限史、国库收支、地方、债务长史、利息、日银减购。
 
@@ -103,8 +108,8 @@ QRA发布日(本机, 2026-11-04起): AgentHub shell任务 qra-release-watch(cron
 | 锚 | 文件 | 节奏 | 触发 |
 |---|---|---|---|
 | QRFE历史 | data/us/qra_history.json | 每季QRFE | qra_live.py自动从新闻稿取数 |
-| 回购结构 | data/us/buyback_calendar.json(财政部暂定回购日历XML, daily自动); config/buyback_schedule.yaml只留「目的」文字与累计回购人工锚 | 每季QRA | 自动 |
-| CBO基线矩阵 | data/us/cbo_matrix.json | CBO每版(夏季更新截至10月未见) | xlsx对话转换 |
+| 回购结构 | data/us/buyback_calendar.json(财政部暂定回购日历XML, daily自动); config/buyback_schedule.yaml只留「目的」文字; 累计回购逐场求和自动 | 每季QRA | 自动 |
+| CBO基线矩阵 | data/us/cbo_matrix.json | CBO每版 | 自动(weekly, CBO官方GitHub仓库US-CBO/cbo-data, 含三因素) |
 | 拨款状态/302(b)/CR链/预算周期节点 | objects_us.yaml appropriations·budget_cycle实例 | 每周核 | 对话 |
 | 事件种子 | config/events_seed*.yaml | 每周 | 对话 |
 | 企业债SIFMA历史 | data/us/corp_issuance.json | 一次性 | SIFMA汇总xls → apply_corp_xlsx(path); 美联储存档 → backfill_fed_corp() |
@@ -119,10 +124,7 @@ QRA发布日(本机, 2026-11-04起): AgentHub shell任务 qra-release-watch(cron
 ## 10. 待办
 
 US
-1. 11/2 QRFE录qra_history一行, 11/4 Statement后校回购结构(长端加码是否常态化)。WAM已自动。
-2. CBO夏季/秋季基线出来转cbo_matrix。
-3. 11/3中期选举后: 预算周期FY2027节点、拨款12/11节点、补充拨款$87.6B、农业法案(9/30已过期)、NDAA全部重核。
-4. Z.1 2026Q2/Q3持有者锚(货基/银行/家庭/养老)录入。
+1. 三年融资预测的期末TGA/总拍卖/到期/rollover/回购仍是旧录入值, 待用户给新测算。
 5. 拨款首跑校准: MilCon-VA/Leg Branch/SFOPS与参院侧未识别, 看日志扫描条数与_debug_approps_actions。
 6. ~~CENSUS_API_KEY~~(2026-11-01已配, QTAX已通); SIFMA汇总xls回填13个月 + 美联储回填2008-05起(2026-11-01完成)。
 7. 债务限制卡头恢复实时headroom读数(合并时丢失)。

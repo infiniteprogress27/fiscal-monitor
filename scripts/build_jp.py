@@ -288,6 +288,7 @@ def main():
     bs.OBJ_NAMES = {o["id"]: o["name"] for l in cfg["layers"] for o in l["objects"]}
     bs.LAWS = cfg.get("framework_laws", [])
     bs.WATCH = {}
+    bs.FRESH = J("freshness")
     laws_rows = [(esc(l["name"]), l["note"], l["status"], l.get("last_change", "—")) for l in bs.LAWS]
     ctx["laws_html"] = f'<details class="dossier" open><summary>框架法档案</summary>{table(["法律", "要点", "现行状态", "最近变化"], laws_rows)}</details>'
     layers_html = ""
@@ -319,7 +320,7 @@ def main():
            "__LAYERS__": layers_html,
            "__NOTES__": "".join(f"<li>{esc(n)}</li>" for n in cfg.get("reference", {}).get("pipeline_notes", [])),
            "__META__": f"生成 {datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC')} · 对象注册表 {cfg.get('updated')}",
-           "__SAMPLE__": "", "__CHARTS__": json.dumps(bs.CHARTS, ensure_ascii=False)}
+           "__FRESH__": bs.freshness_panel(), "__SAMPLE__": "", "__CHARTS__": json.dumps(bs.CHARTS, ensure_ascii=False)}
     for k, v in rep.items(): page = page.replace(k, v)
     (ROOT / "docs/jp").mkdir(parents=True, exist_ok=True)
     (ROOT / "docs/jp/index.html").write_text(page, encoding="utf-8")
