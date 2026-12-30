@@ -129,6 +129,9 @@ def _status_metric(obj, ctx):
         dsl = (ctx["debt_limit"].get("series") or [{}])[-1]
         hr = a["debt_limit_bn"] - dsl.get("subj_limit", 0) if dsl.get("subj_limit") else None
         return f"headroom <b>{bn(hr)}</b> · 限额内 {bn(dsl.get('subj_limit'))}"
+    if t == "issuance_fwd_jp":
+        import view_issuance_jp
+        return view_issuance_jp.status(sys.modules[__name__], ctx)
     if t == "issuance_fwd":
         import view_issuance
         return view_issuance.status(ctx)
@@ -1374,7 +1377,7 @@ border-radius:3px;padding:0 4px}
 .fresh.f-hot{border-left-color:var(--red)}.fresh.f-old{border-left-color:var(--amber)}
 .fresh summary{cursor:pointer}.fresh td{white-space:nowrap}.fresh td:last-child{white-space:normal}.fresh .mk{white-space:nowrap}.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px;overflow-x:auto}
 .iss-key{border-left:2px solid var(--ink);padding:2px 0 2px 14px;margin:4px 0 14px;font-size:13.5px;line-height:1.75}
-.muted2{color:var(--muted)}#obj-issuance_forward table{font-size:12px}#obj-issuance_forward .work{overflow-x:auto}
+.muted2{color:var(--muted)}#obj-issuance_forward table,#obj-issuance_forward_jp table{font-size:12px}#obj-issuance_forward .work,#obj-issuance_forward_jp .work{overflow-x:auto}
 #obj-issuance_forward th.num{white-space:normal;vertical-align:bottom;min-width:52px}#obj-issuance_forward td{white-space:nowrap}
 .flux{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:8px 14px}
 .fx{display:flex;gap:10px;align-items:baseline;font-size:12.5px;padding:3px 0;
@@ -1482,6 +1485,7 @@ CHARTS.forEach(c=>{
       options:opts});
     if(c.opts&&c.opts.zoom) el.ondblclick=()=>ch.resetZoom();
   } else if(c.kind==='stack'){
+    const DP=(c.opts&&c.opts.dec)||0, U=(c.opts&&c.opts.unit)||'bn', N=v=>(+v).toLocaleString(undefined,{minimumFractionDigits:DP,maximumFractionDigits:DP});
     const F=(c.opts&&c.opts.fc)||[], nd=c.datasets.length;
     const tot=c.labels.map((_,i)=>c.datasets.reduce((a,d)=>a+(d.data[i]||0),0));
     const lab={id:'tot',afterDatasetsDraw(ch){const x=ch.ctx;x.save();x.font="600 10px 'IBM Plex Mono',monospace";x.textAlign='center';
@@ -1489,14 +1493,14 @@ CHARTS.forEach(c=>{
       c.labels.forEach((_,i)=>{ if((last-i)%step) return;
         const ys=ch.data.datasets.map((d,k)=>ch.isDatasetVisible(k)?ch.getDatasetMeta(k).data[i]:null).filter(Boolean);
         if(!ys.length) return; const top=Math.min(...ys.map(b=>Math.min(b.y,b.base)));
-        x.fillStyle=F[i]?PAL.gray:PAL.ink; x.fillText((c.datasets.some(d=>d.data.some(v=>v<0))&&tot[i]>0?'+':'')+Math.round(tot[i]).toLocaleString(),ys[0].x,top-5);});
+        x.fillStyle=F[i]?PAL.gray:PAL.ink; x.fillText((c.datasets.some(d=>d.data.some(v=>v<0))&&tot[i]>0?'+':'')+N(tot[i]),ys[0].x,top-5);});
       x.restore();}};
     new Chart(el,{type:'bar',data:{labels:c.labels,datasets:c.datasets.map(d=>({label:d.label,data:d.data,stack:'s',
       backgroundColor:c.labels.map((_,i)=>(PAL[d.color]||d.color)+(F[i]?'59':'D9')),
       borderColor:PAL[d.color]||d.color,borderWidth:c.labels.map((_,i)=>F[i]?1:0),categoryPercentage:.86,barPercentage:.94}))},
       options:{maintainAspectRatio:false,layout:{padding:{top:16}},interaction:{mode:'index',intersect:false},
         plugins:{legend:{labels:{generateLabels:ch=>ch.data.datasets.map((d,k)=>({text:d.label,fillStyle:PAL[c.datasets[k].color],strokeStyle:PAL[c.datasets[k].color],datasetIndex:k,hidden:!ch.isDatasetVisible(k)}))}},
-          tooltip:{callbacks:{title:t=>t[0].label+(F[t[0].dataIndex]?' 预期':' 实际'),label:t=>t.dataset.label+': '+Math.round(t.raw).toLocaleString()+'bn',footer:t=>'合计: '+Math.round(tot[t[0].dataIndex]).toLocaleString()+'bn'}}},
+          tooltip:{callbacks:{title:t=>t[0].label+(F[t[0].dataIndex]?' 预期':' 实际'),label:t=>t.dataset.label+': '+N(t.raw)+U,footer:t=>'合计: '+N(tot[t[0].dataIndex])+U}}},
         scales:{y:{stacked:true,grid:{color:'#EDEFEA'},ticks:{callback:v=>v.toLocaleString()}},x:{stacked:true,grid:{display:false}}}},
       plugins:[lab]});
   } else if(c.kind==='pnbar'){

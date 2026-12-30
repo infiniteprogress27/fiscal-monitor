@@ -1622,7 +1622,7 @@ FETCHERS = {
     "daily":    [ensure_seeds, fetch_auctions, fetch_debt, fetch_debt_limit, fetch_tga, fetch_dts_flows, fetch_upcoming,
                  fetch_approps_status, fetch_qra_docs, fetch_buyback_calendar, fetch_issuance_fwd],
     "intraday": [ensure_seeds, fetch_auctions, fetch_upcoming, fetch_buybacks, fetch_issuance_fwd],
-    "weekly":   [ensure_seeds, fetch_z1, fetch_mts,
+    "weekly":   [ensure_seeds, fetch_upcoming, fetch_z1, fetch_mts,
                  fetch_avg_rates, fetch_interest,
                  fetch_mspd, fetch_buybacks, fetch_auctions, fetch_auctions_history,
                  fetch_debt_limit_history, fetch_market, fetch_approps_status,

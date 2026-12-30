@@ -19,6 +19,7 @@ US站约24个对象、13张图, 28/34数据集真实自动更新。JP站16个对
 | `scripts/events.py` | US事件账本: 规则事件(MTS/MBR/MSPD/TIC/QRA/税期)+拍卖回购同步+到期推定 |
 | `scripts/watchers.py` | 监听器: congress.gov法案latestAction(需CONGRESS_API_KEY)+页面哈希(CRS/CBO被机房封锁→QUIET_BLOCK静默) |
 | `scripts/flow_svg.py` | 预算周期通关图固定模板(25节点6泳道), 每财年只给flow_states |
+| `scripts/view_issuance_jp.py` | JP月度发行总量与前瞻: 附息国债+国库短期证券, 按发行日归月, 未公布规模按同期限最近一场 |
 | `scripts/fetch_jp.py` `build_jp.py` `events_jp.py` | JP站: build_jp以模块方式导入build_site复用引擎, 只换数据目录/注册表/视图 |
 | `scripts/run.py` | 入口: `--mode daily/intraday/weekly/sample`, 先US后JP, 任一国失败不阻塞另一国 |
 | `config/objects_us.yaml` `objects_jp.yaml` | 对象注册表: 层/对象/qual(state·base_case·watch·mechanism)/sources/人工锚/框架法档案 |
@@ -62,7 +63,7 @@ Actions日志的下载重定向到对象存储域名, 容器内不可读, 用`da
 
 US真实自动(31): MTS表1(96月)与分科目(表4收入/表9支出)、年度分科目(FY2025赤字=官方-1775B)、DTS/TGA/债限(组件透视)/债限史(DTS精确+DTP近似)、债务长史+NGDP、MSPD结构(含表3到期墙)、WAM(2001+由MSPD表3逐券计算, 之前为TBAC节点插值)、供给结构2001+、coupon尺寸2007+(新发/续发分列)、52周bill利率、拍卖与历史、buybacks(`/v1/accounting/od/buybacks_operations`)、SOMA(NY Fed)、TIC国别2000+(mfhhis回填+mfh逐月累积)、利率与利息10年、地方收支五序列(FRED: FGRECPT/FGEXPND/W077RC1Q027SBEA/W079RCQ027SBEA/FGSL)、总发行(全口径+coupon口径)、市场日频(SPX=FRED拼接, 10Y=FRED)、拨款12法案进度(congress.gov API, 2026-11起替代被封的CRS表)、投资者类别配售(财政部IC-Coupons.xls, 2009-10+)。
 US锚/样例(4): qra_street(卖方QRA预期, 本机定时任务qra-street-update在QRA前一周每天写入; 信源=智堡卖方研报, 用户定), qra_history(QRFE新闻稿自动), corp_issuance(SIFMA xls需填表无法自动; 统计页YTD差分自2026-10起逐月累积真实值, 2025-09~2026-09=SIFMA固收汇总xls; 2008-05~2025-08=美联储Table 1.46 Bonds(fetch_fed_corp每周取当期页, backfill_fed_corp一次性回填存档); 2000-01~2008-04仍为旧锚。SIFMA公司债专表不公开, 表单只给汇总表)。
-JP真实(5): jgb_yields(财务省CSV 1974+, 英文站历史文件+当月文件累积), macro_jp(FRED JPNNGDP/JPNASSETS/IRLTLT01JPM156N + IMF WEO债务/收支/PB), auctions_jp(财务省入札カレンダー前2月~次月+逐场结果页, daily, 累积档保留2年; 利付债/物价联动/GX/流动性供给, 不含国库短期证券; 日历真实日期取代估算日程), tax_progress(财务省収入額調月度Excel 2023-02起, weekly; 各财年月末累计+当年预算线+税种进度), holders_jp(日银stat-search API db=FF, weekly; 国债·财投债+国库短期证券持有者份额2012Q1+)。
+JP真实(7): jgb_yields(财务省CSV 1974+, 英文站历史文件+当月文件累积), macro_jp(FRED JPNNGDP/JPNASSETS/IRLTLT01JPM156N + IMF WEO债务/收支/PB), auctions_jp(财务省入札カレンダー前2月~次月+逐场结果页, daily, 累积档保留2年; 利付债/物价联动/GX/流动性供给; 含结果页発行日; 日历滚动到+3月; 日历真实日期取代估算日程), tax_progress(财务省収入額調月度Excel 2023-02起, weekly; 各财年月末累计+当年预算线+税种进度), tbill_jp(同一日历页的国库短期证券: 日期提前约3个月, 発行予定額提前约一周, 结果页给规模/発行日/償還期限; 首跑回填24个月以算1年期到期; daily), treasury_flows(財政資金対民間収支: 每月第2个工作日前后公布上月实绩YYYYMM.xls与当月/次月国库短期证券公募发行见込YYYYMMa.xlsx; daily; 用来核对逐场加总, 误差约0.1T), holders_jp(日银stat-search API db=FF, weekly; 国债·财投债+国库短期证券持有者份额2012Q1+)。
 JP锚(10): 预算构成、补充预算史、中长期测算、发行计划、期限史、国库收支、地方、债务长史、利息、日银减购。
 
 QRA发布日(本机, 2026-11-04起): AgentHub shell任务 qra-release-watch(cron 50 2,3,19,20, 按events.jsonl的qra_stmt-/qra_est-判断当天是否发布, 冬夏令时都覆盖) → scripts/qra_live.py 每2秒轮询「最新文件」页+新闻稿列表 → 抓正文与上季逐字红线 → data/us/qra_live/<季>/<statement|qrfe>.json(锚, pre-commit放行data/us/qra_live/) → 推送+触发daily重建; statement还会等TBAC Charges PDF(最多30分钟) → 触发 qra-release-analysis(Opus, 用户已预授权自动跑): 只写TBAC各Charge逐页总结+推荐融资表转录, 存本机并Slack私信D05DYPNHE7J, 不写网页不推仓库; qrfe时脚本同步qra_history.json。PDF只存本机 ~/agenthub/workspace/outputs/qra/<季>/。页面: QRA卡「Coupon发行结构(取本期Statement原表)+本期文件分析」包在 #qra-live 里, qra_live.py/分析任务写 data/us/qra_live/live.html, 页面在QRA当天每30秒经GitHub API直拉(不等Actions); 本期文件分析只放逐句对比(redline_strict_html, 与私信同源); 模型整理/全文红线/TBAC表/TBAC材料都不上网页(2026-11-05用户要求)。改页面代码后必须触发重建并线上核对。补救: `qra_live.py redo statement 2026Q4 [--publish]`。
@@ -113,7 +114,7 @@ QRA发布日(本机, 2026-11-04起): AgentHub shell任务 qra-release-watch(cron
 | 拨款状态/302(b)/CR链/预算周期节点 | objects_us.yaml appropriations·budget_cycle实例 | 每周核 | 对话 |
 | 事件种子 | config/events_seed*.yaml | 每周 | 对话 |
 | 企业债SIFMA历史 | data/us/corp_issuance.json | 一次性 | SIFMA汇总xls → apply_corp_xlsx(path); 美联储存档 → backfill_fed_corp() |
-| JP全部锚 | data/jp/*.json(由fetch_jp.py SEEDS生成, 改数字改代码) | 发行计划12月+改定, 补充预算, 中长期测算1/7月, 骨太6月 | 对话 |
+| JP全部锚 | data/jp/*.json(由fetch_jp.py SEEDS生成: 改seed_xxx内容并把SEED_VERSION对应日期改成当天, 下次运行自动覆盖; sample:False的文件不覆盖) | 发行计划12月+改定, 补充预算, 中长期测算1/7月, 骨太6月 | 对话 |
 
 ## 9. 凭据与权限
 
@@ -131,8 +132,8 @@ US
 8. 变化提醒规则细化。(mspd_table_3到期墙已接入)
 
 JP
-1. ~~尽力自动三项~~(2026-11-11完成: 招标/税收/资金循环全部自动, 见第5节)。剩国库对民间收支Excel未接入。holders_jp的text_status(qual)仍写日银~48%, 真实2026Q2为41.2%(含短券口径), 待对话改。
-2. 特例国债法5年延长成立确认; 骨太2026 PB表述; 中长期测算7月版录入; FY2026秋季补充预算与发行计划改定; FY2027政府案(12月下旬)。
+1. ~~尽力自动三项~~(2026-11-11完成: 招标/税收/资金循环全部自动, 见第5节)。国库对民间收支2026-12-30接入。
+2. ~~特例国债法/骨太2026/测算7月版/FY2027政府案~~(2026-12-30录入核实)。未复核: 所得税壁与育儿支援金两行、FY2019-24补充预算金额、FY2027假定利率3.9%只有报道。表格文字在objects_jp.yaml的tables, 与文字同一核实日期。
 3. 是否复刻US的拍卖需求结构(日本无投资者类别统计)与总发行对照(社债用日本证券业协会统计做锚), 待用户定。
 4. ~~招标日程规则改为财务省月度日历真实日期~~(2026-11-11随招标抓取完成; events_jp在auctions_jp为真实时停用RULE估算, 覆盖期内估算事件与样例期误写的'自动'结果作废)。
 

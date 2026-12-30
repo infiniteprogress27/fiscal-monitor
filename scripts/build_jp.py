@@ -5,6 +5,7 @@ from datetime import datetime, timedelta
 import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_site as bs
+import view_issuance_jp
 
 ROOT = bs.ROOT
 bs.DATA = ROOT / "data" / "jp"
@@ -21,33 +22,27 @@ def _note(t): return f'<div class="anchor-note">{t}</div>'
 
 
 # ------------------------------------------------------------------ L1
+def cfg_tables(obj):
+    """对象在 objects_jp.yaml 里的 tables: 与文字同一核实日期, 改表格不必改代码。"""
+    return "".join((f"<h4>{esc(t['title'])}</h4>" if t.get("title") else "") + table(t["head"], [tuple(r) for r in t["rows"]]) for t in obj.get("tables", []))
+
+
 def v_deficit_authority(obj, ctx):
     ip = ctx.get("issuance_plan") or {}
-    b = ctx.get("budget_jp") or {}
-    rows = [(k, fmt(v, 1)) for k, v in b.get("revenue", []) if "国债" in k]
-    h = "<h4>发行合法性依据 · 按法律依据分类(FY2026当初, ¥T)</h4>"
-    h += table(["依据", "#金额"], [("建设国债(财政法第4条)", fmt(6.7, 1)), ("特例国债(特例国债法授权)", fmt(22.9, 1)),
-                                  ("再融资国债(国债整理基金特别会计法)", fmt(130.0, 1)), ("财投债(财政融资资金法)", fmt(13.0, 1)),
-                                  ("GX经济转型债 / 儿童特例债 / 复兴债", "1.8 / 0.3 / 0.1")])
-    h += table(["约束", "现行状态", "下一节点"], [
-        ("特例国债法(赤字国债授权)", "5年延长案(FY2026-2030)2026年3月国会审议 · 成立待核", "FY2030到期 → 2031年3月前需再立法"),
-        ("60年偿还规则", "维持; 2025年起债务偿还费与规则脱钩之议题被政治化", "预算编成期(12月)"),
-        ("提前发行债限额", "FY2026 ¥50T", "每年度发行计划"),
-    ])
-    return h + _note("日本无法定债务上限; 功能对应物是'发行必须有法律依据'——特例国债法的授权期限是最接近美国债限的硬节点") + qual_card(obj["qual"])
+    amt = {r[0]: (r[1], r[2]) for r in ip.get("table", [])}
+    law = [("其中 建设国债", "建设国债(财政法第4条)"), ("其中 特例国债", "特例国债(特例国债法授权)"), ("再融资国债", "再融资国债(国债整理基金特别会计法)"),
+           ("财投债", "财投债(财政融资资金法)")]
+    used = {k for k, _ in law} | {"新规国债", "发行总额"}
+    law += [(k, k) for k in amt if k not in used and not k.startswith("其中") and "限额" not in k]
+    h = f"<h4>发行的法律依据与金额 (¥T) · {esc(ip.get('as_of', ''))}</h4>"
+    h += table(["依据", f"#{ip.get('cur_label', '本年度')}", f"#{ip.get('prev_label', '上年度')}"], [(n, fmt(amt[k][0], 1), fmt(amt[k][1], 1)) for k, n in law if k in amt])
+    return h + cfg_tables(obj) + _note("日本无法定债务上限; 功能对应物是'发行必须有法律依据'——特例国债法的授权期限是最接近美国债限的硬节点") + qual_card(obj["qual"])
 
 
 def v_spending_rules(obj, ctx):
     ml = ctx.get("mlt_projection") or {}
     mac = ctx.get("macro_jp") or {}
-    h = table(["规则", "内容", "性质"], [
-        ("基本财政收支目标", "中央+地方PB黑字化: 2025-26年度目标 → 经济财政新生计划(2025-2030)期内稳定实现", "软目标(骨太方针)"),
-        ("债务/GDP", "公债等残高/GDP安定地下降", "软目标"),
-        ("社会保障自然增目安", "高龄化相当增(约+0.4-¥0.5T/年)以内", "预算编成目安"),
-        ("非社保支出目安", "+¥0.33T/年 → 2025骨太起弹性化", "预算编成目安"),
-        ("概算请求基准", "8月末各省概算请求上限; 要望枠¥4T", "行政规则"),
-        ("防卫", "5年¥43T(FY2023-27), GDP2%达成FY2027", "计划约束"),
-    ])
+    h = cfg_tables(obj)
     pb = mac.get("pb_gdp") or {}
     if pb:
         ys = sorted(pb)[-15:]
@@ -57,14 +52,7 @@ def v_spending_rules(obj, ctx):
 
 
 def v_tax_legislation_jp(obj, ctx):
-    return table(["议题", "状态", "赤字影响", "节点"], [
-        ("消费税(食品零税率/减税之议)", "在野党主张; 高市政权未纳入FY2026", "食品零税率约-¥5T/年", "2026秋临时国会 / 年末税制改正"),
-        ("所得税'壁'(基础控除等提高至160万円)", "FY2025税改成法, FY2026全年生效", "约-¥1.2T/年", "已生效"),
-        ("防卫财源(防卫特别法人税·所得税附加·烟税)", "防卫特别法人税FY2026起(法人税额4%); 所得税附加时点待定", "+¥1T级/年", "年末税制改正"),
-        ("儿童·育儿支援金", "FY2026起征收(医保附加), FY2028满额¥1T", "+0.6→¥1.0T", "已生效"),
-        ("给付附带税额抵免", "国民民主/立宪主张, 政府检讨", "待定", "2026年末税改"),
-        ("汽油税暂定税率废止", "2025年末决定废止", "-¥1.5T/年(国+地方)", "已生效"),
-    ]) + qual_card(obj["qual"])
+    return cfg_tables(obj) + qual_card(obj["qual"])
 
 
 # ------------------------------------------------------------------ L2
@@ -89,11 +77,7 @@ def v_mlt_matrix(obj, ctx):
 
 def v_budget_cycle_jp(obj, ctx):
     b = ctx.get("budget_jp") or {}
-    h = table(["阶段", "时点", "FY2027周期状态"], [
-        ("概算请求", "8月末", "已提出(8/31) · 总额待核"), ("财务省审查", "9-12月", "进行中"),
-        ("政府预算案阁议决定", "12月下旬", "待"), ("通常国会召集·众院审议", "1月下旬-3月初", "待"),
-        ("参院审议·成立", "3月末", "待(逾期则暂定预算)"), ("补充预算(秋)", "10-12月", "FY2026补充: 待观察"),
-    ])
+    h = cfg_tables(obj)
     if b:
         h += f"<h4>FY{b.get('fy')} 当初预算构成 (¥T) · {esc(b.get('as_of', ''))}</h4>"
         h += table(["岁入", "#¥T", "岁出", "#¥T"],
@@ -110,7 +94,7 @@ def v_supplementary(obj, ctx):
     h += table(["财年", "#补充预算(¥T)", "#次数", "#预备费(¥T)"],
                [(f"FY{r['fy']}", fmt(r.get("amount"), 1), r.get("count", ""),
                  fmt(next((x["t"] for x in s.get("reserve", []) if x["fy"] == r["fy"]), None), 1)) for r in rows])
-    return h + _note("补充预算+预备费是日本财政扩张的主通道: 当初预算守PB形式, 补充预算承载经济对策; 税收超收→决算剩余金是其常规财源") + qual_card(obj["qual"])
+    return h + _note("补充预算+预备费是日本财政扩张的主通道: 当初预算守PB形式, 补充预算承载经济对策; 税收超收→决算剩余金是其常规财源 · " + s.get("note", "")) + qual_card(obj["qual"])
 
 
 # ------------------------------------------------------------------ L3
@@ -162,11 +146,17 @@ def v_local_jp(obj, ctx):
 def v_issuance_plan(obj, ctx):
     ip = ctx.get("issuance_plan") or {}
     h = f"<h4>FY{ip.get('fy')} 国债发行计划 (¥T) · {esc(ip.get('as_of', ''))}</h4>"
-    h += table(["项目", "#FY2026当初", "#FY2025当初", "#增减"],
-               [(r[0], fmt(r[1], 1), fmt(r[2], 1), f"{r[1]-r[2]:+.1f}") for r in ip.get("table", [])])
+    h += table(["项目", f"#{ip.get('cur_label', '本年度')}", f"#{ip.get('prev_label', '上年度')}", f"#{ip.get('rev_label', '上年度修正')}", "#较上年当初"],
+               [(r[0], fmt(r[1], 1), fmt(r[2], 1), fmt((ip.get("revised") or {}).get(r[0]), 1), f"{r[1]-r[2]:+.1f}") for r in ip.get("table", [])])
     h += "<h4>日历基准市中发行额 · 单次规模 × 年度场次</h4>"
     h += table(["期限", "#单次(¥T)", "#场次/年", "#年度合计"],
-               [(r[0], fmt(r[1], 2), r[2], fmt(r[1]*r[2], 1)) for r in ip.get("calendar", [])])
+               [(r[0], fmt(r[1], 2) if r[2] > 1 else "—", r[2] if r[2] > 1 else "—", fmt(r[1]*r[2], 1)) for r in ip.get("calendar", [])])
+    fy = ip.get("calendar_by_fy") or {}
+    if fy:
+        ks = [("割引短期国债", "blue"), ("2年", "green"), ("5年", "amber"), ("10年", "red"), ("20-40年", "ink")]
+        h += "<h4>日历基准市中发行额 · 各财年分期限 (¥T)</h4>" + chart("ch_calfy_jp", "stack", [f"FY{y}" for y in fy["fy"]],
+            [{"label": k, "data": fy[k], "color": c} for k, c in ks if k in fy], "¥T", opts={"h": 300, "unit": "T", "dec": 1})
+        h += _note("柱顶为所列五类之和, 不含流动性供给、物价联动与GX债; FY2026为二次补正后, FY2027为政府案")
     th = ctx.get("tenor_history") or {}
     ms = th.get("months", []); T = th.get("tenors", {})
     if ms:
@@ -174,7 +164,7 @@ def v_issuance_plan(obj, ctx):
         h += chart("ch_tenor_jp", "line", [m[2:] for m in ms],
                    [{"label": t, "data": T[t], "color": cols[i], "w": 1.5} for i, t in enumerate(["2y", "5y", "10y", "20y", "30y", "40y"]) if t in T],
                    "", opts={"tall": True, "zoom": True})
-    return h + _note(ip.get("note", "") + " · 再融资国债占发行总额约3/4: 净供给=新规财源债, 总供给看日历基准") + qual_card(obj["qual"])
+    return h + _note(ip.get("note", "") + (lambda d: f" · 再融资国债占发行总额{d['再融资国债'][1]/d['发行总额'][1]*100:.0f}%: 净供给看新规国债, 总供给看日历基准" if d.get("发行总额") and d.get("再融资国债") else "")({r[0]: r for r in ip.get("table", [])})) + qual_card(obj["qual"])
 
 
 def v_boj_view(obj, ctx):
@@ -182,6 +172,8 @@ def v_boj_view(obj, ctx):
     p = bp.get("path", [])
     h = chart("ch_boj_jp", "line", [x[0] for x in p],
               [{"label": "月度长期国债购入预定额(¥T)", "data": [x[1] for x in p], "color": "blue", "w": 2.2}], "", opts={"h": 240})
+    if bp.get("holdings_outlook"):
+        h += "<h4>日银对自身长期国债持有额的估计 (¥T)</h4>" + table(["时点", "#下限", "#上限"], [(m, fmt(a, 0), fmt(b, 0)) for m, a, b in bp["holdings_outlook"]])
     mac = ctx.get("macro_jp") or {}
     ba = (mac.get("boj_assets") or [])[-120:]
     if ba:
@@ -235,7 +227,7 @@ def v_holders_jp(obj, ctx):
         i13 = next((i for i, q in enumerate(qs) if q.startswith("2013")), 0); ip = max(range(len(bj)), key=lambda i: bj[i] or 0)
         arc = f" · 日银份额{qs[i13][:4]}年初{bj[i13]}% → {qs[ip]}峰值{bj[ip]}% → {qs[-1]} {bj[-1]}%"
     else:
-        arc = " · 日银份额从2013年11%升至2024年53%后进入减持段"
+        arc = ""
     return h + _note(hd.get("note", "") + arc + "——供给侧对手方消失是日本国债市场结构变化的主线") + qual_card(obj["qual"])
 
 
@@ -272,7 +264,7 @@ VIEWS_JP = {"deficit_authority": v_deficit_authority, "spending_rules": v_spendi
             "tax_legislation_jp": v_tax_legislation_jp, "mlt_matrix": v_mlt_matrix,
             "budget_cycle_jp": v_budget_cycle_jp, "supplementary": v_supplementary,
             "tax_progress": v_tax_progress, "treasury_flows": v_treasury_flows, "local_jp": v_local_jp,
-            "issuance_plan": v_issuance_plan, "boj_view": v_boj_view, "auctions_jp": v_auctions_jp,
+            "issuance_plan": v_issuance_plan, "boj_view": v_boj_view, "auctions_jp": v_auctions_jp, "issuance_forward_jp": lambda o, c: view_issuance_jp.render(bs, c),
             "debt_long_jp": v_debt_long_jp, "holders_jp": v_holders_jp, "interest_jp": v_interest_jp,
             "yields_jp": v_yields_jp}
 

@@ -1,11 +1,11 @@
 # 日本财政追踪看板 · 对象注册表 (术语: 标准中文优先, 无对应概念保留日文并注)
 country: JP
-updated: "2026-09-08"
+updated: "2026-12-30"
 anchors:
   fy_current: 2026
-  budget_total_t: 122.3
-  new_bond_t: 29.6
-  assumed_rate: 2.6
+  budget_total_t: 122.3      # FY2026当初; 二次补正后139.5(第2号未成立)
+  new_bond_t: 29.6           # FY2026当初; 二次补正后32.7
+  assumed_rate: 3.0          # FY2026预算假定利率; FY2027为3.9(报道)
 
 layers:
   - id: L1
@@ -15,12 +15,25 @@ layers:
         name: 立法 · 税制与财源
         view: tax_legislation_jp
         status_line: text
-        text_status: "消费税减税之议 · 防卫财源 · 育儿支援金 · 年末税制改正为年度决胜点"
-        verified: "2026-09-08"
+        text_status: "食品消费税2027年4月起由8%降至1%, 为期两年, 已成法 · FY2027税制改正大纲12/25阁议决定 · 汽油税与防卫财源的剩余缺口留待以后年度"
+        verified: "2026-12-30"
+        sources_checked:
+          - {what: "FY2027税制改正大纲概要(12/25阁议决定)", url: "https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2027/09taikou_gaiyou.pdf", level: 原件}
+          - {what: "FY2027税收预算概算", url: "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/24.pdf", level: 原件}
+          - {what: "食品消费税减税法成立(12/14)", url: "https://www.jiji.com/jc/article?k=2026121400701&g=pol", level: 报道}
         qual:
-          state: 高市政权'负责任的积极财政'; FY2026税制改正已生效项(所得税壁·汽油暂定税率废止), 消费税减税未纳入
-          base_case: 2026年末税制改正聚焦防卫财源所得税附加时点与给付附带税额抵免设计; 消费税率不动
-          watch: 在野党消费税减税法案; 税收超收规模(决算剩余金去向); 防卫特别法人税首年入库
+          state: "食品消费税减税法12/14成立: 2027-04-01至2029-03-31税率由8%降至1%, 作为就业者负担轻减支援金全面实施前的过渡。FY2027税制改正大纲12/25由内阁决定。汽油税暂定税率废止的替代财源已落实约¥1.2T(平年度), 不足部分留待FY2028及以后的税制改正。防卫方面FY2031需追加约¥4.6T, 其中约¥0.9T由税制措施承担, 内容尚未确定。防卫特别所得税已计入FY2027岁入(¥0.3T), 防卫特别法人税计入¥1.3T"
+          base_case: "FY2027税制改正法案随预算在2027年通常国会审议。食品减税预计如期实施, 到期前的延长或恢复之争将在FY2028税制改正中出现(推断)"
+          watch: "税制改正法案的国会审议; 2027年末FY2028大纲对汽油税替代财源与防卫税制(含法人税)的决定; 就业者负担轻减支援金的先行实施"
+        tables:
+          - head: [议题, 状态, 财政影响, 下一节点]
+            rows:
+              - [食品消费税减税, "已成法(12/14): 2027-04至2029-03由8%降至1%", "减收额未核实", "2029年3月到期"]
+              - [给付附带税额抵免, "由就业者负担轻减支援金承接, FY2027-28先行", "未核实", "FY2029全面实施"]
+              - [防卫财源, "特别法人税与特别所得税已计入FY2027岁入", "特别法人税¥1.3T, 特别所得税¥0.3T; FY2031另需约¥4.6T, 其中税制约¥0.9T", "2027年末税制改正"]
+              - [汽油税暂定税率废止, "已废止", "替代财源已落实约¥1.2T, 不足部分未定", "FY2028及以后税制改正"]
+              - ["所得税“壁”(基础控除等提高至160万円)", "FY2025税制改正已生效(沿用旧录入, 2026-12-30未复核)", "约-¥1.2T/年", "—"]
+              - ["儿童·育儿支援金", "FY2026起随医保征收(沿用旧录入, 2026-12-30未复核)", "FY2026约+¥0.6T, FY2028约+¥1.0T", "FY2028达到全额"]
         sources:
           - {name: 财务省税制改正大纲, freq: 年(12月), kind: 人工锚}
           - {name: 国会审议(众参财政金融委), freq: 会期, kind: 人工锚}
@@ -28,12 +41,23 @@ layers:
         name: 发行合法性约束 · 特例国债法
         view: deficit_authority
         status_line: text
-        text_status: "特例国债法5年延长(FY2026-30)审议中→授权到期FY2030是硬节点; 60年偿还规则维持"
-        verified: "2026-09-08"
+        text_status: "特例国债法已延长五年(FY2026-30), 2026年3月31日公布 · 授权在FY2030到期 · 60年偿还规则维持"
+        verified: "2026-12-30"
+        sources_checked:
+          - {what: "参议院议案情报: 特例国债法(法律第13号)", url: "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/221/meisai/m221080221001.htm", level: 原件}
+          - {what: "FY2027国债发行计划要点", url: "https://www.mof.go.jp/jgbs/issuance_plan/fy2027/highlight261225.pdf", level: 原件}
         qual:
-          state: 特例国债连续第33年发行; 授权立法从逐年审议变为5年一次, 财政民主主义之争在野党提起
-          watch: 特例国债法成立确认; 60年规则脱钩讨论; 前倒债限额¥50T使用
-          mechanism: 财政法第4条禁止赤字国债, 特例法是例外授权; 授权期是日本唯一的'发行硬约束'节点, 对应美国债限的功能位置但无额度上限
+          state: "特例国债法修正案经众院3/13、参院3月底通过, 3/31公布(令和8年法律第13号), 4/1施行, 授权FY2026至FY2030发行特例国债; 每年发行额以当年预算的国会议决额为上限。FY2027政府案安排特例国债¥27.2T、建设国债¥12.3T。另计划新设由税外收入偿还的危机管理投资·成长投资促进债(暂称)¥1.9T"
+          base_case: "FY2030之前授权不构成发行约束, 实际上限是每年的预算总则"
+          watch: "促进债的法律依据能否在2027年通常国会成立; 60年偿还规则的讨论; 提前发行债限额¥50T的使用"
+          mechanism: "财政法第4条禁止赤字国债, 特例国债法是例外授权; 授权期是日本唯一的发行硬约束节点, 功能上对应美国债限, 但法律本身不设金额上限"
+        tables:
+          - title: 约束与期限
+            head: [约束, 现行状态, 下一节点]
+            rows:
+              - ["特例国债法(赤字国债授权)", "已成立, 2026-03-31公布(法律第13号), 授权FY2026-30", "FY2030到期, 2031年3月前需再立法"]
+              - ["60年偿还规则", "维持", "每年12月预算编成"]
+              - [提前发行债限额, "FY2027 ¥50T", "每年度发行计划"]
         sources:
           - {name: 财务省国债发行计划, freq: 年+改定, kind: 人工锚}
           - {name: 国会法案数据库, freq: 会期, kind: 人工锚}
@@ -41,13 +65,26 @@ layers:
         name: 支出约束 · 骨太目安与基本财政收支目标
         view: spending_rules
         status_line: text
-        text_status: "软约束体系: PB目标(骨太方针) · 社保/非社保目安 · 概算请求基准 · 防卫¥43T计划"
-        verified: "2026-09-08"
+        text_status: "骨太方针2026把债务/GDP稳定下降定为核心目标, 基本财政收支改为多年度管理的确认指标 · 支出目安不再是统一压缩的上限"
+        verified: "2026-12-30"
+        sources_checked:
+          - {what: "骨太方针2026全文(7/21)", url: "https://www5.cao.go.jp/keizai-shimon/kaigi/cabinet/honebuto/2026/2026_basicpolicies_ja.pdf", level: 原件}
+          - {what: "FY2027预算政府案要点(防卫力整备计划)", url: "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/01.pdf", level: 原件}
         qual:
-          state: 当初预算口径一般会计PB转正(FY2026); 骨太方针2026于7/21决定(PB目标表述待核); ¥140T请求若大幅保留将逆转PB
-          watch: 6月骨太方针的目标年份措辞; 补充预算规模对PB实绩的侵蚀; 中长期测算7月版
+          state: "骨太方针2026(7/21阁议决定)以中央与地方总债务残高/GDP的稳定下降为核心目标; 基本财政收支为确认指标, 与债务比率目标相一致地多年度管理, 不再机械追求单年度转正, 允许一时恶化。歳出目安不再作统一压缩的上限。有偿还财源的过桥国债在债务与基本财政收支指标中另行管理。新防卫力整备计划FY2027-31共¥66.3T, 取代原¥43T计划"
+          base_case: "规则放松后, 约束主要来自债券市场与每年的国债发行额, 而非基本财政收支年份目标(推断)"
+          watch: "内阁府1月测算能否在纳入FY2027预算后仍显示债务/GDP下降; 骨太方针2027的措辞; 过桥国债的规模与口径"
+        tables:
+          - head: [规则, 内容, 性质]
+            rows:
+              - ["债务/GDP", "中央与地方总债务残高/GDP稳定下降", "核心目标(骨太方针2026)"]
+              - [基本财政收支, "多年度管理, 不再要求单年度转正, 允许一时恶化", "确认指标(骨太方针2026)"]
+              - [社会保障支出目安, "高龄化带来的增加额, 另加物价与经济应对部分", "预算编成目安, 不再是统一压缩的上限"]
+              - [非社会保障支出目安, "不再作统一压缩的上限", "预算编成目安"]
+              - [概算请求基准, "FY2027取消上限, 设投资框架(沿用旧录入, 2026-12-30未复核)", "行政规则"]
+              - [防卫, "FY2027-31共¥66.3T, 取代原¥43T计划", "计划约束"]
         sources:
-          - {name: 经济财政运营与改革基本方针(骨太方针), freq: 年(6月), kind: 人工锚}
+          - {name: 经济财政运营与改革基本方针(骨太方针), freq: 年(6-7月), kind: 人工锚}
           - {name: IMF WEO(一般政府PB), freq: 年2次, kind: API}
 
   - id: L2
@@ -57,33 +94,57 @@ layers:
         name: 中长期经济财政测算 · 版本矩阵
         view: mlt_matrix
         status_line: text
-        text_status: "内阁府1月/7月两版; 成长实现与基线两场景的PB与债务/GDP路径"
-        verified: "2026-09-08"
+        text_status: "现行版为2026年7月版(7/30): 各情形FY2026基本财政收支/GDP为-0.2%, FY2027转正 · 下一版预计2027年1月"
+        verified: "2026-12-30"
+        sources_checked:
+          - {what: "内阁府中长期测算7月版(7/30)", url: "https://www5.cao.go.jp/keizai2/keizai-syakai/shisan/2607hontai.pdf", level: 原件}
+          - {what: "内阁府中长期测算1月版(1/22)", url: "https://www5.cao.go.jp/keizai3/econome/r8chuuchouki2601.pdf", level: 原件}
         qual:
-          state: 对应美国CBO基线; 版本间移动看成长假设与税收弹性
-          watch: 7月版对1月版的PB路径修正方向; 基线场景是否重回赤字
+          state: "7月版改设三种情形(成长战略实现①、②与现状投影), 并假设FY2027起每年追加实质¥10T支出。成长战略实现①下债务/GDP由FY2026的187.6%降至FY2035的172.4%; 现状投影下在FY2030-31的180.1%见底, FY2035回升至182.9%。该版早于FY2027预算案"
+          base_case: "FY2027预算案的一般会计基本财政收支为-¥5.2T, 1月版的FY2027中央与地方合计预计低于7月版的+0.2%(推断)"
+          watch: "1月版的FY2027基本财政收支; 长期利率假设; 现状投影下债务/GDP回升的年份是否提前"
         sources:
           - {name: 内阁府中长期经济财政测算, freq: 年2次(1月/7月), kind: 人工锚·对话转换}
       - id: budget_cycle_jp
         name: 预算周期与当初预算构成
         view: budget_cycle_jp
         status_line: text
-        text_status: "FY2027概算请求¥140T创纪录(8/31, 无上限+投资枠) → 12月下旬政府案 → 3月末成立"
-        verified: "2026-09-08"
+        text_status: "FY2027政府案¥151.7T(12/25阁议决定), 比FY2026当初增¥29.4T · 新规国债¥39.5T · 待2027年通常国会审议"
+        verified: "2026-12-30"
+        sources_checked:
+          - {what: "FY2027预算政府案要点", url: "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/01.pdf", level: 原件}
+          - {what: "FY2027预算框架", url: "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/02.pdf", level: 原件}
+          - {what: "我国财政状况(FY2027政府案)", url: "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/04.pdf", level: 原件}
+          - {what: "FY2027概算请求额(9/4)", url: "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/sy20260904.pdf", level: 原件}
         qual:
-          state: "FY2026当初¥122.3T(4/7成立, 11年来首次拖过3月); FY2027概算请求约¥140T: 取消请求上限, 新设投资枠, '脱补充预算依赖'把原补充项目前移至当初"
-          watch: 12月政府案的新规国债是否守住¥30T以下; 国债费对预算假定利率的敏感度
+          state: "FY2027政府案总额¥151.7T(+24.0%), 税收¥99.8T, 新规国债¥39.5T(FY2026当初¥29.6T), 公债依存度26.1%, 一般会计基本财政收支-¥5.2T(FY2026当初+¥1.3T)。增量主要在「强く豊かな日本」投资框架¥7.9T、防卫¥13.3T(+¥4.4T)、国债费¥34.7T(+¥3.4T)、地方交付税等¥25.8T(+¥4.9T)与国际情势等应对预备费¥3.0T。概算请求为¥143.1T。与FY2026第2号补充预算合计约¥166T"
+          base_case: "预算案预计1月提交通常国会; FY2026当初曾拖至4/7成立, FY2027能否在3月底前成立须看审议日程"
+          watch: "通常国会召集日与预算提交日(截至12/30未查到召集日的官方决定); 审议中的修正额; 是否需要暂定预算"
+        tables:
+          - head: [阶段, 通常时点, FY2027周期状态]
+            rows:
+              - [概算请求, 8月末, "已提出, 总额¥143.1T"]
+              - [财务省审查, 9-12月, 已完成]
+              - [政府预算案阁议决定, 12月下旬, "已决定(12/25), 总额¥151.7T"]
+              - [通常国会召集与众院审议, 1月下旬-3月初, 待审议]
+              - [参院审议与成立, 3月末, "待审议, 逾期则编制暂定预算"]
+              - [FY2026第2号补充预算, —, "12/25阁议决定¥14.1T, 国会未通过"]
         sources:
           - {name: 财务省预算政府案, freq: 年(12月), kind: 人工锚}
       - id: supplementary
         name: 补充预算与预备费 · 年度财政扩张
         view: supplementary
         status_line: text
-        text_status: "FY2025补充¥18.3T(12/16) · FY2026第1号¥3.1T(6/5, 中东应对预备费) · 高市宣示脱补充依赖"
-        verified: "2026-09-08"
+        text_status: "FY2026第2号补充预算¥14.1T(12/25阁议决定, 国会未通过) · 第1号¥3.1T(6/5成立) · 两次合计¥17.2T"
+        verified: "2026-12-30"
+        sources_checked:
+          - {what: "FY2026第2号补充预算概要(12/25)", url: "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2026/hosei261225a.pdf", level: 原件}
+          - {what: "第2号补充预算框架", url: "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2026/hosei261225b.pdf", level: 原件}
+          - {what: "FY2025补充预算说明(¥18.3T)", url: "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2025/yosetu07.pdf", level: 原件}
         qual:
-          state: FY2026第1号补充¥3.1T全额赤字国债(中东局势预备费¥2.5T); 高市宣示'脱补充预算依赖', 扩张主通道向当初预算转移
-          watch: 秋季是否仍有第2号补充; 脱补充依赖是否兑现(当初预算¥140T请求的最终砍幅); 中东预备费使用
+          state: "第2号总额¥14.1T, 其中追加财政需要¥6.1T(灾害¥1.2T、燃料油¥1.7T、中东情势等应对预备费¥2.0T等), 另有地方交付税¥4.3T、转入防卫力强化资金¥3.7T、转入国债整理基金¥1.3T。财源为税收上调¥10.3T与前年度剩余金¥3.6T, 新规国债总额不变(建设+¥0.8T, 特例-¥0.8T)。补充后总额¥139.5T, 新规国债¥32.7T"
+          base_case: "第2号不增加新规国债, 日历基准发行随之下调, 不构成额外供给压力; 预计在通常国会初期审议"
+          watch: "第2号的提交与成立日期; 中东预备费的使用; FY2027大额当初预算之后是否仍编制补充预算"
         sources:
           - {name: 财务省补充预算概要, freq: 不定期, kind: 人工锚}
 
@@ -94,32 +155,47 @@ layers:
         name: 税收进度 · 当初/决算三口径
         view: tax_progress
         status_line: text
-        text_status: "月度税收累计 vs 当初预算与历年决算; 税收超收是年内核心动态"
-        verified: "2026-09-08"
+        text_status: "月度税收累计对照当初预算与历年决算 · FY2026预算额在第2号补充预算中上调¥10.3T至¥94.1T"
+        verified: "2026-12-30"
+        sources_checked:
+          - {what: "FY2025决算概要(见込, 7/3)", url: "https://www.mof.go.jp/policy/budget/budger_workflow/account/fy2025/07kessangaiyoumikomi.pdf", level: 原件}
+          - {what: "FY2026第2号补充预算税收", url: "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2026/hosei261225b.pdf", level: 原件}
+          - {what: "FY2027税收预算", url: "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/24.pdf", level: 原件}
+          - {what: "FY2025税收决算¥84.2T", url: "https://shirube.zaikyo.or.jp/article/2026/07/13/10350932.html", level: 报道}
         qual:
-          state: FY2025决算见込约¥80T超当初; FY2026当初¥83.7T, 4-7月实绩进度与去年同期比较
-          watch: 法人税5月/11月集中缴纳月的超收幅度; 消费税对名义增长的弹性; 决算剩余金去向
+          state: "FY2025决算税收¥84.2T, 高于补正后预算¥3.5T, 财政法第6条纯剩余金¥2.6T。FY2026当初预算¥83.7T, 第2号补充预算案上调至¥94.1T; FY2027政府案¥99.8T。上调后全年需比FY2025决算增约12%"
+          base_case: "FY2026最终税收取决于11月与次年5月的法人税缴纳; 上调后的预算已吸收大部分超收, 年末决算超收空间小于前几年(推断)"
+          watch: "11月税收(2027年1月初公布)中的法人税; 食品消费税下调对FY2027消费税的影响; FY2026决算剩余金"
         sources:
           - {name: 财务省租税及印花收入收入额调, freq: 月(滞后约1.5月), kind: Excel·自动}
       - id: treasury_flows
         name: 国库对民间收支
         view: treasury_flows
         status_line: text
-        text_status: "月度国库受入/支付(DTS的日本对应物), 缴税月集中特征"
-        verified: "2026-09-08"
+        text_status: "月度国库受入与支付, 不含国债与国库短期证券 · 每月初公布上月实绩与当月见込"
+        verified: "2026-12-30"
+        sources_checked:
+          - {what: "2026年11月中实绩(12/2)", url: "https://www.mof.go.jp/policy/exchequer/reference/receipts_payments/202611.pdf", level: 原件}
+          - {what: "2026年12月中见込(12/2)", url: "https://www.mof.go.jp/policy/exchequer/reference/receipts_payments/202612a.pdf", level: 原件}
+          - {what: "统计表一览(逐月Excel)", url: "https://www.mof.go.jp/policy/exchequer/reference/receipts_payments/data.htm", level: 原件}
         qual:
-          state: 月度国库资金对民间收支; 5月/11月/3月为缴税集中月
+          state: "财务省每月初公布上月实绩, 并给出当月见込。2026年11月受入¥16.5T、支付¥15.0T, 差额为受入超过¥1.5T; 含国债与国库短期证券后为受入超过¥8.9T。12月见込总收支尻为受入超过¥3.8T"
+          watch: "见込表列出国库短期证券当月招标见込额与次月各期限的区间, 是月度短端供给最早的官方金额"
         sources:
-          - {name: 财务省财政资金对民间收支, freq: 月, kind: Excel·尽力解析}
+          - {name: 财务省财政资金对民间收支, freq: 月, kind: 人工锚(Excel待接入)}
       - id: local_jp
         name: 地方财政 · 央地划分
         view: local_jp
         status_line: text
-        text_status: "地方财政计划FY2026 ¥102.4T; 央地转移=地方交付税+国库支出金"
-        verified: "2026-09-08"
+        text_status: "FY2027地方财政计划规模约¥119.3T(FY2026为¥102.4T) · 地方交付税¥24.7T · 临时财政对策债继续零发行"
+        verified: "2026-12-30"
+        sources_checked:
+          - {what: "FY2027地方财政对策(12/25)", url: "https://www.soumu.go.jp/main_content/001109335.pdf", level: 原件}
+          - {what: "FY2026地方财政计划岁入岁出一览", url: "https://www.soumu.go.jp/main_content/001007078.pdf", level: 原件}
         qual:
-          state: 地方税与交付税双升; 央地转移占地方计划规模约37%
-          watch: 交付税总额对法人税上振的联动; 临时财政对策债零发行延续
+          state: "12/25地方财政对策: FY2027计划规模约¥119.3T(+16.5%), 地方税¥52.4T, 地方交付税¥24.7T(+¥4.5T), 国库支出金约¥21.5T, 地方债¥8.7T。央地转移(交付税+国库支出金)约占计划规模的39%, FY2026为37%。临时财政对策债不新发, 财源对策债取消"
+          base_case: "正式的地方财政计划预计2027年2月随国会审议公布, 数字与对策阶段的概数略有差异"
+          watch: "2027年2月正式计划; 国税上调带来的交付税增额; 地方债增发的用途"
         sources:
           - {name: 总务省地方财政计划, freq: 年(12月), kind: 人工锚}
 
@@ -130,12 +206,18 @@ layers:
         name: 国债发行计划 · 日历基准结构
         view: issuance_plan
         status_line: text
-        text_status: "FY2026发行总额约¥175T(新规29.6+再融资130+财投13); 日历基准¥172T; 超长端缩减延续"
-        verified: "2026-09-08"
+        text_status: "FY2027发行总额¥189.0T(FY2026当初¥180.7T, 二次补正后¥181.9T) · 日历基准¥168.5T · 增量落在一年以内短债, 超长端不变"
+        verified: "2026-12-30"
+        sources_checked:
+          - {what: "FY2027国债发行计划要点(12/25)", url: "https://www.mof.go.jp/jgbs/issuance_plan/fy2027/highlight261225.pdf", level: 原件}
+          - {what: "FY2027日历基准发行额", url: "https://www.mof.go.jp/jgbs/issuance_plan/fy2027/calendar261225.pdf", level: 原件}
+          - {what: "FY2027国债发行计划", url: "https://www.mof.go.jp/jgbs/issuance_plan/fy2027/issuanceplan261225.pdf", level: 原件}
+          - {what: "FY2026二次补正后发行计划", url: "https://www.mof.go.jp/jgbs/issuance_plan/fy2026/issuanceplan261225.pdf", level: 原件}
+          - {what: "第122次一级交易商会议纪要(12/14)", url: "https://www.mof.go.jp/about_mof/councils/meeting_of_jgbsp/proceedings/261214pd.html", level: 原件}
         qual:
-          state: 对应美国QRA; 12月随预算公布, 补充预算时改定; 一级交易商会议为TBAC对应物
-          base_case: 补充预算改定时增发以短中期为主; 超长端维持2025年6月缩减后水平
-          watch: 补充预算的增发期限分布; 超长端(30/40年)需求; 一级交易商会议纪要
+          state: "FY2027计划(12/25)发行总额¥189.0T: 新规国债¥39.5T、再融资国债¥135.5T、财投债¥10.0T、其他¥4.0T。日历基准¥168.5T, 比FY2026二次补正后增¥1.9T: 割引短期国债¥40.2T增至¥44.8T, 2年债¥33.2T降至¥31.2T, 5年至40年单场规模不变。个人向国债由¥10.6T增至¥15.5T, 增加额相当于新规国债增量的约七成。发行额以上年度提前发行债与非价格竞标等调节, 总额增幅与日历基准增幅不等"
+          base_case: "6月一级交易商会议按惯例复核年度计划, 浮息国债规模届时确定。12/14会议上多数意见支持由2年债转向短期国债, 超长端再度增发的可能性低(推断)"
+          watch: "2027年1月起浮息国债首次发行; 6月年中复核; 个人向国债能否达到¥15.5T, 不足部分须由市场发行补足; 审议中的预算修正"
         sources:
           - {name: 财务省国债发行计划(PDF), freq: 年+改定, kind: 人工锚}
           - {name: 国债市场特别参与者会议纪要, freq: 季度, kind: 人工锚}
@@ -143,22 +225,40 @@ layers:
         name: 日银国债购入 · 供给侧对手方
         view: boj_view
         status_line: text
-        text_status: "减购路径: 2026Q2起每季-¥0.2T, 2027Q1约¥2T/月; 6月中期评估维持(待核)"
-        verified: "2026-09-08"
+        text_status: "购债额每季减¥0.2T, 2027年1-3月¥2.1T/月, 4月起约¥2.0T/月并保持 · 政策利率12/18升至1.5%"
+        verified: "2026-12-30"
+        sources_checked:
+          - {what: "日银国债购入减额计划(6/16)", url: "https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k260616b.pdf", level: 原件}
+          - {what: "日银政策利率决定(12/18)", url: "https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261218a.pdf", level: 原件}
+          - {what: "日银决定会合日程", url: "https://www.boj.or.jp/mopo/mpmsche_minu/index.htm", level: 原件}
         qual:
-          state: 日银持有约48%且减持中; 私人部门须吸收的净供给逐季上升
-          watch: 2027年4月后的购入下限; 超长端急升时的机动购入; 持有份额季度变化
+          state: "6/16决定: 月度长期国债购入额2026年10-12月¥2.3T、2027年1-3月¥2.1T, 4月起约¥2.0T; 不再安排中期评估, 但必要时可在决定会合上调整。日银估计长期国债持有额2027年3月末约¥480T, 2030年3月末¥350-370T。政策利率6/16升至1.0%, 9/18升至1.25%, 12/18升至1.5%(7比2)"
+          base_case: "购入额降至¥2.0T后持有额仍因到期大于购入而逐年下降, 私人部门须承接的净供给继续上升"
+          watch: "决定会合1/21-22、3/17-18、4/27-28、6/10-11; 超长端利率急升时的临时购入; 持有份额的季度变化"
         sources:
           - {name: 日银金融政策决定会合, freq: 年8次, kind: 人工锚}
           - {name: FRED JPNASSETS(日银总资产), freq: 月, kind: API}
+      - id: issuance_forward_jp
+        name: 月度发行总量与前瞻
+        view: issuance_forward_jp
+        status_line: issuance_fwd_jp
+        node_from: auctions_jp
+        text: static
+        sources:
+          - {name: 财务省入札カレンダー(提前约3个月), freq: 月, kind: HTML·自动}
+          - {name: 国库短期证券发行预定额与逐场结果, freq: 逐场, kind: HTML·自动}
       - id: auctions_jp
         name: 招标监控
         view: auctions_jp
         status_line: text
         text_status: "近期招标结果(倍数·尾差)与未来日程"
-        verified: "2026-09-08"
+        verified: "2026-12-30"
+        sources_checked:
+          - {what: "财务省2027年1月入札日历", url: "https://www.mof.go.jp/jgbs/auction/calendar/2701.htm", level: 原件}
+          - {what: "财务省2027年3月入札日历", url: "https://www.mof.go.jp/jgbs/auction/calendar/2703.htm", level: 原件}
         qual:
-          state: 超长端招标倍数与尾差是2025年以来的市场压力表
+          state: "超长端招标的倍数与尾差反映市场承接能力。财务省日历提前约三个月给出日期与期限, 发行预定额约提前一周公布"
+          watch: "1月招标: 10年1/5、30年1/7、5年1/13、20年1/19、40年1/26、2年1/28; 40年与30年的倍数和尾差"
         sources:
           - {name: 财务省入札カレンダー+逐场结果, freq: 逐场, kind: HTML·自动}
 
@@ -169,10 +269,15 @@ layers:
         name: 国债残高 · 长周期与/GDP
         view: debt_long_jp
         status_line: text
-        text_status: "普通国债残高约1,¥112T(FY2026末见込), 约174%名目GDP; 一般政府债务/GDP约232%"
-        verified: "2026-09-08"
+        text_status: "普通国债残高FY2026末见込¥1,144T、FY2027末¥1,177T · 相对名义GDP由162.6%降至160.9%"
+        verified: "2026-12-30"
+        sources_checked:
+          - {what: "我国财政状况(FY2027政府案)", url: "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/04.pdf", level: 原件}
+          - {what: "FY2027国债发行计划要点(残高)", url: "https://www.mof.go.jp/jgbs/issuance_plan/fy2027/highlight261225.pdf", level: 原件}
         qual:
-          state: 残高增速放缓但利率上行使国债费成为增长最快的支出项
+          state: "财务省见込: 普通国债残高FY2025末¥1,104T(实绩), FY2026末¥1,144T, FY2027末¥1,177T; 相对GDP为162.5%、162.6%、160.9%。中央与地方长期债务FY2027末¥1,372T(188%)。IMF口径的一般政府债务/GDP 2026年为199.4%(2026年10月版)"
+          base_case: "名义增长高于存量利率时比率继续缓降; 利率上行经再融资逐步传导, 对比率的支撑随时间减弱(推断)"
+          watch: "名义增长率与存量利率之差; 内阁府1月测算的债务路径; 过桥国债的口径处理"
         sources:
           - {name: 财务省国债及借入金现在高, freq: 季, kind: 人工锚}
           - {name: IMF WEO / FRED, freq: 年, kind: API}
@@ -180,41 +285,55 @@ layers:
         name: 持有者结构
         view: holders_jp
         status_line: text
-        text_status: "日银~48%减持中 · 银行~12% · 保险年金~20% · 海外~13%"
-        verified: "2026-09-08"
+        text_status: "日银份额自2024年起下降 · 银行份额回升 · 份额见图, 每季自动更新"
+        verified: "2026-12-30"
+        sources_checked:
+          - {what: "日银资金循环统计(时系列统计API, 2026-12-17更新)", url: "https://www.stat-search.boj.or.jp/", level: 原件}
         qual:
-          state: 日银退出后的边际买家是银行与海外; 生保受资本规制约束减持超长端
+          state: "口径为国债、财投债与国库短期证券合计, 按市价。日银份额在2024年一季度为47.4%, 2026年三季度为40.9%; 同期银行等由12.4%升至16.1%, 公的年金由5.0%升至7.1%, 保险·年金由18.9%降至16.5%, 海外由13.1%降至12.3%"
+          base_case: "日银继续减持, 银行、公的年金与个人是目前份额上升的承接方; 保险与海外份额未见回升"
+          watch: "下一次资金循环统计(2027年3月, 覆盖2026年四季度); 个人向国债扩大发行后家庭份额的变化"
         sources:
           - {name: 日银资金循环统计(stat-search API), freq: 季, kind: API·自动}
       - id: interest_jp
         name: 利息成本 · 预算假定利率
         view: interest_jp
         status_line: text
-        text_status: "利息支付等FY2026 ¥13.1T; 加权利率1.2% vs 预算假定利率2.6%; 平均剩余期限约9.3年"
-        verified: "2026-09-08"
+        text_status: "FY2027利息支付¥15.9T(FY2025决算¥9.1T) · 预算假定利率3.9%(报道), FY2026为3.0% · 平均剩余期限缓慢缩短"
+        verified: "2026-12-30"
+        sources_checked:
+          - {what: "我国财政状况(利息与利率)", url: "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/04.pdf", level: 原件}
+          - {what: "FY2027国债发行计划要点(平均剩余期限)", url: "https://www.mof.go.jp/jgbs/issuance_plan/fy2027/highlight261225.pdf", level: 原件}
+          - {what: "FY2026假定利率3.0%(财务省后年度影响试算)", url: "https://www.mof.go.jp/policy/budget/topics/outlook/sy2026a.htm", level: 原件}
+          - {what: "FY2027假定利率3.9%", url: "https://www.newsweekjapan.jp/articles/-/344463", level: 报道}
         qual:
-          state: 假定利率2.0→2.6%推动国债费+¥3.1T; 存量置换缓慢使实际利息滞后于市场利率
+          state: "利息支付FY2025决算¥9.1T, FY2026二次补正后¥11.8T, FY2027政府案¥15.9T; 国债费¥34.7T。存量加权利率FY2025为1.0%。预算假定利率据报道为3.9%, FY2026为3.0%; 财务省记载3.9%的原件截至12/30未查到。平均剩余期限FY2025末9年5个月, FY2027末见込9年1个月"
+          base_case: "假定利率高于市场10年期利率, 年内利息预算预计有结余, 可成为补充预算的财源(依据: FY2026第2号补充预算下调了利息支付)"
+          watch: "10年期利率与假定利率之差; 短期国债占比上升对利息敏感度的影响; 日银加息对短端再融资成本的传导"
         sources:
           - {name: 财务省预算国债费·国债整理基金, freq: 年, kind: 人工锚}
       - id: yields_jp
         name: 国债利率曲线
         view: yields_jp
         status_line: text
-        text_status: "财务省日频利率(1974年起), 2/5/10/20/30/40年"
-        verified: "2026-09-08"
+        text_status: "财务省日频利率(1974年起), 1年至40年"
+        verified: "2026-12-30"
+        sources_checked:
+          - {what: "财务省国债金利情报CSV", url: "https://www.mof.go.jp/jgbs/reference/interest_rate/index.htm", level: 原件}
         qual:
-          state: 全自动日频源; 超长端利率是财政可持续性的市场定价
+          state: "每日自动更新。截至2026-12-25, 10年期2.765%, 30年期4.032%; 日银12/18将政策利率升至1.5%"
+          watch: "10年期与预算假定利率之差; 30年与40年招标前后的利差变化"
         sources:
           - {name: 财务省国债金利情报CSV, freq: 日, kind: API}
 
 framework_laws:
   - {id: fl, name: 财政法(1947), note: 第4条禁止赤字国债(建设国债例外); 第5条禁止日银直接承购, status: 现行, last_change: —}
-  - {id: sbl, name: 特例国债法, note: 赤字国债发行的例外授权; 2021年法覆盖FY2021-25, 2026年3月审议5年延长, status: 延长案审议(成立待核), last_change: 2026-03}
+  - {id: sbl, name: 特例国债法, note: 赤字国债发行的例外授权; 现行授权覆盖FY2026-30(令和8年法律第13号), status: 现行(授权至FY2030), last_change: 2026-03-31}
   - {id: gx, name: GX推进法/儿童支援金法, note: GX经济转型债(¥20T规模)与儿童特例债的发行依据, status: 现行, last_change: 2024}
   - {id: r60, name: 60年偿还规则, note: 国债整理基金对普通国债的定率(1.6%)转入与60年偿还, status: 现行(政治讨论中), last_change: —}
 
 reference:
   pipeline_notes:
     - "自动: 日频利率(财务省CSV) · 名目GDP/债务·PB(IMF WEO+FRED) · 日银总资产(FRED) · 招标日程与结果(财务省HTML) · 税收月度(収入額調Excel) · 持有者(日银资金循环API)"
-    - "尽力解析(待接入): 国库对民间收支Excel"
-    - "人工锚(对话更新): 发行计划 · 当初/补充预算 · 中长期测算 · 骨太目安 · 假定利率 · 平均剩余期限"
+    - "人工录入、待接入自动抓取: 国库对民间收支(财务省逐月Excel)"
+    - "人工锚(对话更新): 发行计划 · 当初/补充预算 · 中长期测算 · 骨太方针 · 地方财政计划 · 国债残高 · 日银购债路径 · 假定利率 · 平均剩余期限; 内容与核实日登记在 fetch_jp.py 的 SEED_VERSION, 版本更新后自动覆盖"

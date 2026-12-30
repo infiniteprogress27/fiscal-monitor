@@ -95,6 +95,9 @@ US = [
 JP = [
     ("jgb_yields", "国债利率", lambda d: max(d["dates"]) if d.get("dates") else None, 10, ["yields_jp"]),
     ("auctions_jp", "招标日历与结果", last("records", "date"), 0, ["auctions_jp"]),
+    ("tbill_jp", "国库短期证券日历末日(须在20天以后)", last("records", "date"), -20, ["issuance_forward_jp"]),
+    ("treasury_flows", "对民间收支实绩与发行见込", lambda d: None if d.get("sample") else last("series", "month")(d), 45, ["issuance_forward_jp"]),
+    ("tbill_jp", "国库短期证券结果", lambda d: max([r["date"] for r in d.get("records", []) if r.get("done")] or [None]), 25, ["issuance_forward_jp"]),
     ("tax_progress", "税收累计", _tax, 68, ["tax_progress"]),
     ("holders_jp", "持有者份额", lambda d: max(d["quarters"]) if d.get("quarters") else None, 185, ["holders_jp"]),
     ("macro_jp", "日银总资产", last("boj_assets", "month"), 50, ["boj_view"]),
