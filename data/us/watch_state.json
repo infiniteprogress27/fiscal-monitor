@@ -99,6 +99,31 @@
    "date": "2026-05-22",
    "text": "Placed on the Union Calendar, Calendar No. 580.",
    "cbo": null
+  },
+  "119-hr-11270": {
+   "date": "2026-12-23",
+   "text": "Signed by President.",
+   "cbo": null
+  },
+  "119-s-5985": {
+   "date": "2026-12-18",
+   "text": "Presented to President.",
+   "cbo": null
+  },
+  "119-hr-1520": {
+   "date": "2026-12-12",
+   "text": "Became Public Law No: 119-163.",
+   "cbo": "2026-12-10T16:10:00Z"
+  },
+  "119-hr-11244": {
+   "date": "2026-12-16",
+   "text": "On motion to suspend the rules and pass the bill Failed by the Yeas and Nays: (2/3 required): 205 - 216 (Roll no. 366).",
+   "cbo": null
+  },
+  "119-s-4784": {
+   "date": "2026-12-20",
+   "text": "Motion by Senator Thune to reconsider the vote (Record Vote No. 195) by which cloture was not invoked on the motion to proceed to the measure agreed to in Senate by Voice Vote. (CR S6814)",
+   "cbo": "2026-09-28T18:40:00Z"
   }
  },
  "pages": {
@@ -111,7 +136,7 @@
    "ok": false
   },
   "apportionment-db": {
-   "hash": "11dd902e17e3d5c0",
+   "hash": "0db6c957ac5cb164",
    "ok": true
   },
   "cbo-data-page": {
@@ -120,12 +145,12 @@
   }
  },
  "obj_last_change": {
-  "mandatory_legislation": "2026-08-06",
+  "mandatory_legislation": "2026-12-23",
   "caps_sequestration": "2026-08-10",
-  "impoundment": "2026-12-28",
+  "impoundment": "2026-12-30",
   "cbo_baseline": "2026-08-10",
   "tax_legislation": "2026-02-10",
-  "appropriations": "2026-11-20",
-  "fiscal_expansion": "2026-07-23"
+  "appropriations": "2026-12-12",
+  "fiscal_expansion": "2026-12-20"
  }
 }

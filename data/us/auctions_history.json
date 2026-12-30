@@ -4518,41 +4518,737 @@
    "type": "Bill",
    "term": "13-Week",
    "offering_bn": 95.0,
-   "high_yield": null,
-   "btc": null
+   "high_yield": 4.195,
+   "btc": 2.77
   },
   {
    "auction_date": "2026-10-19",
    "type": "Bill",
    "term": "26-Week",
    "offering_bn": 82.0,
-   "high_yield": null,
-   "btc": null
+   "high_yield": 4.372,
+   "btc": 2.84
   },
   {
    "auction_date": "2026-10-20",
    "type": "Bill",
    "term": "6-Week",
    "offering_bn": 95.0,
-   "high_yield": null,
-   "btc": null
+   "high_yield": 4.049,
+   "btc": 2.74
   },
   {
    "auction_date": "2026-10-21",
    "type": "Bond",
    "term": "19-Year 10-Month",
    "offering_bn": 13.0,
-   "high_yield": null,
-   "btc": null
+   "high_yield": 5.469,
+   "btc": 2.73
+  },
+  {
+   "auction_date": "2026-10-21",
+   "type": "Bill",
+   "term": "17-Week",
+   "offering_bn": 75.0,
+   "high_yield": 4.271,
+   "btc": 2.76
   },
   {
    "auction_date": "2026-10-22",
    "type": "Note",
    "term": "5-Year",
    "offering_bn": 26.0,
+   "high_yield": 2.367,
+   "btc": 2.41
+  },
+  {
+   "auction_date": "2026-10-22",
+   "type": "Bill",
+   "term": "4-Week",
+   "offering_bn": 110.0,
+   "high_yield": 4.012,
+   "btc": 2.82
+  },
+  {
+   "auction_date": "2026-10-22",
+   "type": "Bill",
+   "term": "8-Week",
+   "offering_bn": 105.0,
+   "high_yield": 4.096,
+   "btc": 2.57
+  },
+  {
+   "auction_date": "2026-10-22",
+   "type": "Bill",
+   "term": "10-Day",
+   "offering_bn": 25.0,
+   "high_yield": 3.984,
+   "btc": 3.87
+  },
+  {
+   "auction_date": "2026-10-26",
+   "type": "Note",
+   "term": "2-Year",
+   "offering_bn": 69.0,
+   "high_yield": 4.708,
+   "btc": 2.59
+  },
+  {
+   "auction_date": "2026-10-26",
+   "type": "Bill",
+   "term": "13-Week",
+   "offering_bn": 95.0,
+   "high_yield": 4.149,
+   "btc": 3.07
+  },
+  {
+   "auction_date": "2026-10-26",
+   "type": "Bill",
+   "term": "26-Week",
+   "offering_bn": 82.0,
+   "high_yield": 4.361,
+   "btc": 2.63
+  },
+  {
+   "auction_date": "2026-10-27",
+   "type": "Note",
+   "term": "5-Year",
+   "offering_bn": 70.0,
+   "high_yield": 4.845,
+   "btc": 2.33
+  },
+  {
+   "auction_date": "2026-10-27",
+   "type": "Bill",
+   "term": "6-Week",
+   "offering_bn": 95.0,
+   "high_yield": 4.023,
+   "btc": 2.83
+  },
+  {
+   "auction_date": "2026-10-27",
+   "type": "Bill",
+   "term": "52-Week",
+   "offering_bn": 54.0,
+   "high_yield": 4.496,
+   "btc": 3.15
+  },
+  {
+   "auction_date": "2026-10-28",
+   "type": "Bill",
+   "term": "17-Week",
+   "offering_bn": 75.0,
+   "high_yield": 4.256,
+   "btc": 3.08
+  },
+  {
+   "auction_date": "2026-10-28",
+   "type": "Note",
+   "term": "2-Year",
+   "offering_bn": 30.0,
    "high_yield": null,
-   "btc": null
+   "btc": 3.05
+  },
+  {
+   "auction_date": "2026-10-29",
+   "type": "Bill",
+   "term": "4-Week",
+   "offering_bn": 115.0,
+   "high_yield": 3.976,
+   "btc": 3.1
+  },
+  {
+   "auction_date": "2026-10-29",
+   "type": "Bill",
+   "term": "8-Week",
+   "offering_bn": 110.0,
+   "high_yield": 4.101,
+   "btc": 2.63
+  },
+  {
+   "auction_date": "2026-10-29",
+   "type": "Note",
+   "term": "7-Year",
+   "offering_bn": 44.0,
+   "high_yield": 4.894,
+   "btc": 2.46
+  },
+  {
+   "auction_date": "2026-11-02",
+   "type": "Bill",
+   "term": "13-Week",
+   "offering_bn": 95.0,
+   "high_yield": 4.138,
+   "btc": 2.88
+  },
+  {
+   "auction_date": "2026-11-02",
+   "type": "Bill",
+   "term": "26-Week",
+   "offering_bn": 82.0,
+   "high_yield": 4.298,
+   "btc": 2.89
+  },
+  {
+   "auction_date": "2026-11-03",
+   "type": "Bill",
+   "term": "6-Week",
+   "offering_bn": 100.0,
+   "high_yield": 4.013,
+   "btc": 2.88
+  },
+  {
+   "auction_date": "2026-11-04",
+   "type": "Bill",
+   "term": "17-Week",
+   "offering_bn": 75.0,
+   "high_yield": 4.204,
+   "btc": 3.26
+  },
+  {
+   "auction_date": "2026-11-05",
+   "type": "Bill",
+   "term": "4-Week",
+   "offering_bn": 115.0,
+   "high_yield": 3.956,
+   "btc": 2.46
+  },
+  {
+   "auction_date": "2026-11-05",
+   "type": "Bill",
+   "term": "8-Week",
+   "offering_bn": 110.0,
+   "high_yield": 4.055,
+   "btc": 2.68
+  },
+  {
+   "auction_date": "2026-11-09",
+   "type": "Note",
+   "term": "3-Year",
+   "offering_bn": 58.0,
+   "high_yield": 4.627,
+   "btc": 2.53
+  },
+  {
+   "auction_date": "2026-11-09",
+   "type": "Bill",
+   "term": "6-Week",
+   "offering_bn": 100.0,
+   "high_yield": 4.064,
+   "btc": 2.59
+  },
+  {
+   "auction_date": "2026-11-09",
+   "type": "Bill",
+   "term": "13-Week",
+   "offering_bn": 95.0,
+   "high_yield": 4.159,
+   "btc": 2.67
+  },
+  {
+   "auction_date": "2026-11-09",
+   "type": "Bill",
+   "term": "26-Week",
+   "offering_bn": 82.0,
+   "high_yield": 4.293,
+   "btc": 2.92
+  },
+  {
+   "auction_date": "2026-11-10",
+   "type": "Note",
+   "term": "10-Year",
+   "offering_bn": 42.0,
+   "high_yield": 5.02,
+   "btc": 2.46
+  },
+  {
+   "auction_date": "2026-11-12",
+   "type": "Bill",
+   "term": "4-Week",
+   "offering_bn": 115.0,
+   "high_yield": 4.022,
+   "btc": 2.94
+  },
+  {
+   "auction_date": "2026-11-12",
+   "type": "Bill",
+   "term": "8-Week",
+   "offering_bn": 110.0,
+   "high_yield": 4.163,
+   "btc": 2.5
+  },
+  {
+   "auction_date": "2026-11-12",
+   "type": "Bill",
+   "term": "17-Week",
+   "offering_bn": 75.0,
+   "high_yield": 4.344,
+   "btc": 2.78
+  },
+  {
+   "auction_date": "2026-11-12",
+   "type": "Bond",
+   "term": "30-Year",
+   "offering_bn": 25.0,
+   "high_yield": 5.441,
+   "btc": 2.36
+  },
+  {
+   "auction_date": "2026-11-16",
+   "type": "Bill",
+   "term": "13-Week",
+   "offering_bn": 95.0,
+   "high_yield": 4.257,
+   "btc": 2.76
+  },
+  {
+   "auction_date": "2026-11-16",
+   "type": "Bill",
+   "term": "26-Week",
+   "offering_bn": 82.0,
+   "high_yield": 4.467,
+   "btc": 2.83
+  },
+  {
+   "auction_date": "2026-11-17",
+   "type": "Bill",
+   "term": "6-Week",
+   "offering_bn": 100.0,
+   "high_yield": 4.131,
+   "btc": 2.82
+  },
+  {
+   "auction_date": "2026-11-18",
+   "type": "Bond",
+   "term": "20-Year",
+   "offering_bn": 16.0,
+   "high_yield": 5.459,
+   "btc": 2.63
+  },
+  {
+   "auction_date": "2026-11-18",
+   "type": "Bill",
+   "term": "17-Week",
+   "offering_bn": 75.0,
+   "high_yield": 4.35,
+   "btc": 3.05
+  },
+  {
+   "auction_date": "2026-11-19",
+   "type": "Note",
+   "term": "9-Year 8-Month",
+   "offering_bn": 19.0,
+   "high_yield": 2.903,
+   "btc": 2.43
+  },
+  {
+   "auction_date": "2026-11-19",
+   "type": "Bill",
+   "term": "9-Day",
+   "offering_bn": 15.0,
+   "high_yield": 3.968,
+   "btc": 3.97
+  },
+  {
+   "auction_date": "2026-11-19",
+   "type": "Bill",
+   "term": "4-Week",
+   "offering_bn": 115.0,
+   "high_yield": 4.119,
+   "btc": 2.55
+  },
+  {
+   "auction_date": "2026-11-19",
+   "type": "Bill",
+   "term": "8-Week",
+   "offering_bn": 110.0,
+   "high_yield": 4.194,
+   "btc": 2.72
+  },
+  {
+   "auction_date": "2026-11-23",
+   "type": "Note",
+   "term": "2-Year",
+   "offering_bn": 69.0,
+   "high_yield": 4.7,
+   "btc": 2.65
+  },
+  {
+   "auction_date": "2026-11-23",
+   "type": "Bill",
+   "term": "13-Week",
+   "offering_bn": 95.0,
+   "high_yield": 4.283,
+   "btc": 2.74
+  },
+  {
+   "auction_date": "2026-11-23",
+   "type": "Bill",
+   "term": "26-Week",
+   "offering_bn": 82.0,
+   "high_yield": 4.498,
+   "btc": 2.6
+  },
+  {
+   "auction_date": "2026-11-24",
+   "type": "Note",
+   "term": "5-Year",
+   "offering_bn": 70.0,
+   "high_yield": 4.719,
+   "btc": 2.37
+  },
+  {
+   "auction_date": "2026-11-24",
+   "type": "Bill",
+   "term": "6-Week",
+   "offering_bn": 90.0,
+   "high_yield": 4.161,
+   "btc": 2.88
+  },
+  {
+   "auction_date": "2026-11-24",
+   "type": "Bill",
+   "term": "52-Week",
+   "offering_bn": 54.0,
+   "high_yield": 4.578,
+   "btc": 3.04
+  },
+  {
+   "auction_date": "2026-11-24",
+   "type": "Note",
+   "term": "1-Year 11-Month",
+   "offering_bn": 28.0,
+   "high_yield": null,
+   "btc": 2.87
+  },
+  {
+   "auction_date": "2026-11-25",
+   "type": "Bill",
+   "term": "4-Week",
+   "offering_bn": 105.0,
+   "high_yield": 4.186,
+   "btc": 2.64
+  },
+  {
+   "auction_date": "2026-11-25",
+   "type": "Bill",
+   "term": "8-Week",
+   "offering_bn": 100.0,
+   "high_yield": 4.204,
+   "btc": 2.86
+  },
+  {
+   "auction_date": "2026-11-25",
+   "type": "Bill",
+   "term": "17-Week",
+   "offering_bn": 75.0,
+   "high_yield": 4.37,
+   "btc": 3.01
+  },
+  {
+   "auction_date": "2026-11-25",
+   "type": "Note",
+   "term": "7-Year",
+   "offering_bn": 44.0,
+   "high_yield": 4.708,
+   "btc": 2.43
+  },
+  {
+   "auction_date": "2026-11-30",
+   "type": "Bill",
+   "term": "13-Week",
+   "offering_bn": 95.0,
+   "high_yield": 4.325,
+   "btc": 2.7
+  },
+  {
+   "auction_date": "2026-11-30",
+   "type": "Bill",
+   "term": "26-Week",
+   "offering_bn": 82.0,
+   "high_yield": 4.531,
+   "btc": 2.97
+  },
+  {
+   "auction_date": "2026-12-01",
+   "type": "Bill",
+   "term": "6-Week",
+   "offering_bn": 90.0,
+   "high_yield": 4.218,
+   "btc": 2.79
+  },
+  {
+   "auction_date": "2026-12-02",
+   "type": "Bill",
+   "term": "17-Week",
+   "offering_bn": 75.0,
+   "high_yield": 4.438,
+   "btc": 2.9
+  },
+  {
+   "auction_date": "2026-12-03",
+   "type": "Bill",
+   "term": "4-Week",
+   "offering_bn": 100.0,
+   "high_yield": 4.17,
+   "btc": 2.96
+  },
+  {
+   "auction_date": "2026-12-03",
+   "type": "Bill",
+   "term": "8-Week",
+   "offering_bn": 95.0,
+   "high_yield": 4.245,
+   "btc": 2.79
+  },
+  {
+   "auction_date": "2026-12-07",
+   "type": "Note",
+   "term": "3-Year",
+   "offering_bn": 58.0,
+   "high_yield": 4.819,
+   "btc": 2.74
+  },
+  {
+   "auction_date": "2026-12-07",
+   "type": "Bill",
+   "term": "13-Week",
+   "offering_bn": 95.0,
+   "high_yield": 4.361,
+   "btc": 2.61
+  },
+  {
+   "auction_date": "2026-12-07",
+   "type": "Bill",
+   "term": "26-Week",
+   "offering_bn": 82.0,
+   "high_yield": 4.552,
+   "btc": 2.83
+  },
+  {
+   "auction_date": "2026-12-08",
+   "type": "Note",
+   "term": "9-Year 11-Month",
+   "offering_bn": 39.0,
+   "high_yield": 4.977,
+   "btc": 2.64
+  },
+  {
+   "auction_date": "2026-12-08",
+   "type": "Bill",
+   "term": "6-Week",
+   "offering_bn": 90.0,
+   "high_yield": 4.208,
+   "btc": 2.78
+  },
+  {
+   "auction_date": "2026-12-09",
+   "type": "Bill",
+   "term": "17-Week",
+   "offering_bn": 75.0,
+   "high_yield": 4.459,
+   "btc": 2.83
+  },
+  {
+   "auction_date": "2026-12-10",
+   "type": "Bill",
+   "term": "4-Week",
+   "offering_bn": 100.0,
+   "high_yield": 4.175,
+   "btc": 2.92
+  },
+  {
+   "auction_date": "2026-12-10",
+   "type": "Bill",
+   "term": "8-Week",
+   "offering_bn": 95.0,
+   "high_yield": 4.286,
+   "btc": 2.53
+  },
+  {
+   "auction_date": "2026-12-10",
+   "type": "Bond",
+   "term": "29-Year 11-Month",
+   "offering_bn": 22.0,
+   "high_yield": 5.3,
+   "btc": 2.57
+  },
+  {
+   "auction_date": "2026-12-14",
+   "type": "Bill",
+   "term": "13-Week",
+   "offering_bn": 95.0,
+   "high_yield": 4.387,
+   "btc": 2.72
+  },
+  {
+   "auction_date": "2026-12-14",
+   "type": "Bill",
+   "term": "26-Week",
+   "offering_bn": 82.0,
+   "high_yield": 4.6,
+   "btc": 2.76
+  },
+  {
+   "auction_date": "2026-12-15",
+   "type": "Bill",
+   "term": "6-Week",
+   "offering_bn": 90.0,
+   "high_yield": 4.213,
+   "btc": 2.88
+  },
+  {
+   "auction_date": "2026-12-16",
+   "type": "Bill",
+   "term": "17-Week",
+   "offering_bn": 75.0,
+   "high_yield": 4.49,
+   "btc": 3.14
+  },
+  {
+   "auction_date": "2026-12-17",
+   "type": "Bill",
+   "term": "4-Week",
+   "offering_bn": 100.0,
+   "high_yield": 4.206,
+   "btc": 2.94
+  },
+  {
+   "auction_date": "2026-12-17",
+   "type": "Bill",
+   "term": "8-Week",
+   "offering_bn": 95.0,
+   "high_yield": 4.333,
+   "btc": 2.81
+  },
+  {
+   "auction_date": "2026-12-21",
+   "type": "Bill",
+   "term": "13-Week",
+   "offering_bn": 95.0,
+   "high_yield": 4.454,
+   "btc": 2.82
+  },
+  {
+   "auction_date": "2026-12-21",
+   "type": "Bill",
+   "term": "26-Week",
+   "offering_bn": 82.0,
+   "high_yield": 4.669,
+   "btc": 2.69
+  },
+  {
+   "auction_date": "2026-12-22",
+   "type": "Bond",
+   "term": "19-Year 11-Month",
+   "offering_bn": 13.0,
+   "high_yield": 5.44,
+   "btc": 2.8
+  },
+  {
+   "auction_date": "2026-12-22",
+   "type": "Bill",
+   "term": "6-Week",
+   "offering_bn": 90.0,
+   "high_yield": 4.3,
+   "btc": 2.76
+  },
+  {
+   "auction_date": "2026-12-22",
+   "type": "Bill",
+   "term": "52-Week",
+   "offering_bn": 54.0,
+   "high_yield": 4.741,
+   "btc": 3.25
+  },
+  {
+   "auction_date": "2026-12-23",
+   "type": "Note",
+   "term": "4-Year 10-Month",
+   "offering_bn": 24.0,
+   "high_yield": 2.712,
+   "btc": 2.62
+  },
+  {
+   "auction_date": "2026-12-23",
+   "type": "Bill",
+   "term": "17-Week",
+   "offering_bn": 75.0,
+   "high_yield": 4.563,
+   "btc": 2.96
+  },
+  {
+   "auction_date": "2026-12-23",
+   "type": "Note",
+   "term": "1-Year 10-Month",
+   "offering_bn": 28.0,
+   "high_yield": null,
+   "btc": 2.84
+  },
+  {
+   "auction_date": "2026-12-24",
+   "type": "Bill",
+   "term": "4-Week",
+   "offering_bn": 90.0,
+   "high_yield": 4.237,
+   "btc": 2.89
+  },
+  {
+   "auction_date": "2026-12-24",
+   "type": "Bill",
+   "term": "8-Week",
+   "offering_bn": 95.0,
+   "high_yield": 4.384,
+   "btc": 3.07
+  },
+  {
+   "auction_date": "2026-12-28",
+   "type": "Bill",
+   "term": "13-Week",
+   "offering_bn": 95.0,
+   "high_yield": 4.475,
+   "btc": 2.92
+  },
+  {
+   "auction_date": "2026-12-28",
+   "type": "Bill",
+   "term": "26-Week",
+   "offering_bn": 82.0,
+   "high_yield": 4.679,
+   "btc": 3.02
+  },
+  {
+   "auction_date": "2026-12-28",
+   "type": "Note",
+   "term": "2-Year",
+   "offering_bn": 69.0,
+   "high_yield": 4.864,
+   "btc": 2.47
+  },
+  {
+   "auction_date": "2026-12-28",
+   "type": "Note",
+   "term": "5-Year",
+   "offering_bn": 70.0,
+   "high_yield": 4.888,
+   "btc": 2.26
+  },
+  {
+   "auction_date": "2026-12-29",
+   "type": "Bill",
+   "term": "6-Week",
+   "offering_bn": 90.0,
+   "high_yield": 4.32,
+   "btc": 2.84
+  },
+  {
+   "auction_date": "2026-12-29",
+   "type": "Note",
+   "term": "7-Year",
+   "offering_bn": 44.0,
+   "high_yield": 4.985,
+   "btc": 2.3
   }
  ],
- "fetched_at": "2026-12-28T21:52:41.060282Z"
+ "fetched_at": "2026-12-30T09:15:25.095452Z"
 }

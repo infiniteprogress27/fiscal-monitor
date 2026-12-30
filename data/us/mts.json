@@ -2,6 +2,84 @@
  "sample": false,
  "series": [
   {
+   "month": "2017-10",
+   "receipts": 235.3,
+   "outlays": 298.6,
+   "balance": -63.2
+  },
+  {
+   "month": "2017-11",
+   "receipts": 208.4,
+   "outlays": 346.9,
+   "balance": -138.5
+  },
+  {
+   "month": "2017-12",
+   "receipts": 325.8,
+   "outlays": 349.0,
+   "balance": -23.2
+  },
+  {
+   "month": "2018-01",
+   "receipts": 361.0,
+   "outlays": 311.8,
+   "balance": 49.2
+  },
+  {
+   "month": "2018-02",
+   "receipts": 155.6,
+   "outlays": 370.9,
+   "balance": -215.2
+  },
+  {
+   "month": "2018-03",
+   "receipts": 210.8,
+   "outlays": 419.6,
+   "balance": -208.7
+  },
+  {
+   "month": "2018-04",
+   "receipts": 510.4,
+   "outlays": 296.2,
+   "balance": 214.3
+  },
+  {
+   "month": "2018-05",
+   "receipts": 217.1,
+   "outlays": 363.9,
+   "balance": -146.8
+  },
+  {
+   "month": "2018-06",
+   "receipts": 316.3,
+   "outlays": 391.1,
+   "balance": -74.9
+  },
+  {
+   "month": "2018-07",
+   "receipts": 225.3,
+   "outlays": 302.1,
+   "balance": -76.9
+  },
+  {
+   "month": "2018-08",
+   "receipts": 219.1,
+   "outlays": 433.3,
+   "balance": -214.1
+  },
+  {
+   "month": "2018-09",
+   "receipts": 343.6,
+   "outlays": 224.4,
+   "balance": 119.1
+  },
+  {
+   "month": "2018-10",
+   "receipts": 252.7,
+   "outlays": 353.2,
+   "balance": -100.5
+  },
+  {
    "month": "2018-11",
    "receipts": 206.0,
    "outlays": 410.9,
@@ -21,51 +99,51 @@
   },
   {
    "month": "2019-02",
-   "receipts": 210.8,
-   "outlays": 419.6,
-   "balance": -208.7
+   "receipts": 167.3,
+   "outlays": 401.2,
+   "balance": -234.0
   },
   {
    "month": "2019-03",
-   "receipts": 155.6,
-   "outlays": 370.9,
-   "balance": -215.2
+   "receipts": 228.8,
+   "outlays": 375.8,
+   "balance": -146.9
   },
   {
    "month": "2019-04",
-   "receipts": 206.0,
-   "outlays": 410.9,
-   "balance": -204.9
+   "receipts": 535.5,
+   "outlays": 375.2,
+   "balance": 160.3
   },
   {
    "month": "2019-05",
-   "receipts": 316.3,
-   "outlays": 391.1,
-   "balance": -74.9
+   "receipts": 232.1,
+   "outlays": 439.8,
+   "balance": -207.8
   },
   {
    "month": "2019-06",
-   "receipts": 340.0,
-   "outlays": 331.3,
-   "balance": 8.7
+   "receipts": 334.0,
+   "outlays": 342.4,
+   "balance": -8.5
   },
   {
    "month": "2019-07",
-   "receipts": 219.1,
-   "outlays": 433.3,
-   "balance": -214.1
+   "receipts": 251.3,
+   "outlays": 371.0,
+   "balance": -119.7
   },
   {
    "month": "2019-08",
-   "receipts": 312.6,
-   "outlays": 326.1,
-   "balance": -13.5
+   "receipts": 228.0,
+   "outlays": 428.3,
+   "balance": -200.3
   },
   {
    "month": "2019-09",
-   "receipts": 208.4,
-   "outlays": 346.9,
-   "balance": -138.5
+   "receipts": 374.1,
+   "outlays": 291.3,
+   "balance": 82.8
   },
   {
    "month": "2019-10",
@@ -75,9 +153,9 @@
   },
   {
    "month": "2019-11",
-   "receipts": 232.1,
-   "outlays": 439.8,
-   "balance": -207.8
+   "receipts": 225.2,
+   "outlays": 434.0,
+   "balance": -208.8
   },
   {
    "month": "2019-12",
@@ -87,33 +165,33 @@
   },
   {
    "month": "2020-01",
-   "receipts": 334.0,
-   "outlays": 342.4,
-   "balance": -8.5
+   "receipts": 372.3,
+   "outlays": 404.9,
+   "balance": -32.6
   },
   {
    "month": "2020-02",
    "receipts": 188.0,
-   "outlays": 423.3,
+   "outlays": 423.2,
    "balance": -235.3
   },
   {
    "month": "2020-03",
    "receipts": 236.8,
-   "outlays": 355.9,
-   "balance": -119.1
+   "outlays": 355.8,
+   "balance": -119.0
   },
   {
    "month": "2020-04",
-   "receipts": 334.0,
-   "outlays": 342.4,
-   "balance": -8.5
+   "receipts": 241.9,
+   "outlays": 979.9,
+   "balance": -738.0
   },
   {
    "month": "2020-05",
-   "receipts": 225.2,
-   "outlays": 434.0,
-   "balance": -208.8
+   "receipts": 173.9,
+   "outlays": 572.6,
+   "balance": -398.8
   },
   {
    "month": "2020-06",
@@ -123,21 +201,21 @@
   },
   {
    "month": "2020-07",
-   "receipts": 374.1,
-   "outlays": 291.3,
-   "balance": 82.8
+   "receipts": 563.5,
+   "outlays": 626.5,
+   "balance": -63.0
   },
   {
    "month": "2020-08",
-   "receipts": 228.0,
-   "outlays": 428.3,
-   "balance": -200.3
+   "receipts": 223.2,
+   "outlays": 423.2,
+   "balance": -200.0
   },
   {
    "month": "2020-09",
-   "receipts": 372.3,
-   "outlays": 404.9,
-   "balance": -32.6
+   "receipts": 373.2,
+   "outlays": 497.8,
+   "balance": -124.6
   },
   {
    "month": "2020-10",
@@ -147,9 +225,9 @@
   },
   {
    "month": "2020-11",
-   "receipts": 225.2,
-   "outlays": 434.0,
-   "balance": -208.8
+   "receipts": 219.6,
+   "outlays": 364.8,
+   "balance": -145.3
   },
   {
    "month": "2020-12",
@@ -183,9 +261,9 @@
   },
   {
    "month": "2021-05",
-   "receipts": 245.5,
-   "outlays": 380.0,
-   "balance": -134.5
+   "receipts": 463.7,
+   "outlays": 595.7,
+   "balance": -132.0
   },
   {
    "month": "2021-06",
@@ -201,21 +279,21 @@
   },
   {
    "month": "2021-08",
-   "receipts": 225.2,
-   "outlays": 434.0,
-   "balance": -208.8
+   "receipts": 268.4,
+   "outlays": 439.0,
+   "balance": -170.6
   },
   {
    "month": "2021-09",
    "receipts": 459.5,
-   "outlays": 521.1,
-   "balance": -61.5
+   "outlays": 524.5,
+   "balance": -64.9
   },
   {
    "month": "2021-10",
-   "receipts": 248.3,
-   "outlays": 559.2,
-   "balance": -310.9
+   "receipts": 283.9,
+   "outlays": 449.0,
+   "balance": -165.1
   },
   {
    "month": "2021-11",
@@ -225,9 +303,9 @@
   },
   {
    "month": "2021-12",
-   "receipts": 281.2,
-   "outlays": 472.5,
-   "balance": -191.3
+   "receipts": 486.7,
+   "outlays": 508.0,
+   "balance": -21.3
   },
   {
    "month": "2022-01",
@@ -238,14 +316,14 @@
   {
    "month": "2022-02",
    "receipts": 289.9,
-   "outlays": 506.5,
+   "outlays": 506.4,
    "balance": -216.6
   },
   {
    "month": "2022-03",
    "receipts": 315.2,
-   "outlays": 507.9,
-   "balance": -192.7
+   "outlays": 507.8,
+   "balance": -192.6
   },
   {
    "month": "2022-04",
@@ -280,14 +358,14 @@
   {
    "month": "2022-09",
    "receipts": 487.7,
-   "outlays": 917.4,
-   "balance": -429.7
+   "outlays": 917.5,
+   "balance": -429.8
   },
   {
    "month": "2022-10",
-   "receipts": 318.6,
+   "receipts": 318.5,
    "outlays": 406.4,
-   "balance": -87.8
+   "balance": -87.9
   },
   {
    "month": "2022-11",
@@ -316,8 +394,8 @@
   {
    "month": "2023-03",
    "receipts": 313.2,
-   "outlays": 691.3,
-   "balance": -378.1
+   "outlays": 691.7,
+   "balance": -378.4
   },
   {
    "month": "2023-04",
@@ -352,8 +430,8 @@
   {
    "month": "2023-09",
    "receipts": 467.5,
-   "outlays": 638.5,
-   "balance": -171.0
+   "outlays": 638.2,
+   "balance": -170.7
   },
   {
    "month": "2023-10",
@@ -387,51 +465,51 @@
   },
   {
    "month": "2024-03",
-   "receipts": 283.1,
-   "outlays": 193.9,
-   "balance": 89.3
-  },
-  {
-   "month": "2024-04",
-   "receipts": 283.1,
-   "outlays": 193.9,
-   "balance": 89.3
-  },
-  {
-   "month": "2024-05",
-   "receipts": 467.5,
-   "outlays": 638.2,
-   "balance": -170.7
-  },
-  {
-   "month": "2024-06",
    "receipts": 332.1,
    "outlays": 568.6,
    "balance": -236.6
   },
   {
-   "month": "2024-07",
-   "receipts": 276.2,
-   "outlays": 496.9,
-   "balance": -220.8
-  },
-  {
-   "month": "2024-08",
+   "month": "2024-04",
    "receipts": 776.2,
    "outlays": 566.7,
    "balance": 209.5
   },
   {
+   "month": "2024-05",
+   "receipts": 323.6,
+   "outlays": 670.8,
+   "balance": -347.1
+  },
+  {
+   "month": "2024-06",
+   "receipts": 466.3,
+   "outlays": 537.2,
+   "balance": -71.0
+  },
+  {
+   "month": "2024-07",
+   "receipts": 330.4,
+   "outlays": 574.1,
+   "balance": -243.7
+  },
+  {
+   "month": "2024-08",
+   "receipts": 306.5,
+   "outlays": 686.6,
+   "balance": -380.1
+  },
+  {
    "month": "2024-09",
-   "receipts": 276.2,
-   "outlays": 496.9,
-   "balance": -220.8
+   "receipts": 527.0,
+   "outlays": 446.7,
+   "balance": 80.3
   },
   {
    "month": "2024-10",
-   "receipts": 332.1,
-   "outlays": 568.6,
-   "balance": -236.6
+   "receipts": 326.8,
+   "outlays": 584.2,
+   "balance": -257.5
   },
   {
    "month": "2024-11",
@@ -441,39 +519,39 @@
   },
   {
    "month": "2024-12",
-   "receipts": 527.0,
-   "outlays": 462.3,
-   "balance": 64.7
+   "receipts": 454.4,
+   "outlays": 541.1,
+   "balance": -86.7
   },
   {
    "month": "2025-01",
-   "receipts": 477.3,
-   "outlays": 499.3,
-   "balance": -21.9
+   "receipts": 513.3,
+   "outlays": 641.9,
+   "balance": -128.6
   },
   {
    "month": "2025-02",
-   "receipts": 332.1,
-   "outlays": 568.6,
-   "balance": -236.6
+   "receipts": 296.4,
+   "outlays": 603.4,
+   "balance": -307.0
   },
   {
    "month": "2025-03",
-   "receipts": 326.8,
-   "outlays": 584.2,
-   "balance": -257.5
-  },
-  {
-   "month": "2025-04",
    "receipts": 367.6,
    "outlays": 528.2,
    "balance": -160.5
   },
   {
+   "month": "2025-04",
+   "receipts": 850.2,
+   "outlays": 591.8,
+   "balance": 258.4
+  },
+  {
    "month": "2025-05",
    "receipts": 371.2,
-   "outlays": 687.2,
-   "balance": -316.0
+   "outlays": 686.9,
+   "balance": -315.7
   },
   {
    "month": "2025-06",
@@ -483,51 +561,51 @@
   },
   {
    "month": "2025-07",
-   "receipts": 776.2,
-   "outlays": 566.7,
-   "balance": 209.5
+   "receipts": 338.5,
+   "outlays": 629.6,
+   "balance": -291.1
   },
   {
    "month": "2025-08",
-   "receipts": 429.3,
-   "outlays": 558.7,
-   "balance": -129.4
-  },
-  {
-   "month": "2025-09",
-   "receipts": 306.5,
-   "outlays": 686.6,
-   "balance": -380.1
-  },
-  {
-   "month": "2025-10",
    "receipts": 344.3,
    "outlays": 689.1,
    "balance": -344.8
   },
   {
-   "month": "2025-11",
+   "month": "2025-09",
+   "receipts": 543.7,
+   "outlays": 345.7,
+   "balance": 197.9
+  },
+  {
+   "month": "2025-10",
    "receipts": 404.4,
    "outlays": 688.7,
-   "balance": -284.4
+   "balance": -284.3
+  },
+  {
+   "month": "2025-11",
+   "receipts": 336.0,
+   "outlays": 509.3,
+   "balance": -173.3
   },
   {
    "month": "2025-12",
    "receipts": 484.4,
    "outlays": 629.1,
-   "balance": -144.7
+   "balance": -144.8
   },
   {
    "month": "2026-01",
-   "receipts": 559.9,
-   "outlays": 654.6,
+   "receipts": 560.1,
+   "outlays": 654.7,
    "balance": -94.6
   },
   {
    "month": "2026-02",
-   "receipts": 850.2,
-   "outlays": 591.8,
-   "balance": 258.4
+   "receipts": 313.1,
+   "outlays": 620.6,
+   "balance": -307.5
   },
   {
    "month": "2026-03",
@@ -537,52 +615,64 @@
   },
   {
    "month": "2026-04",
-   "receipts": 560.1,
-   "outlays": 654.7,
-   "balance": -94.6
-  },
-  {
-   "month": "2026-05",
-   "receipts": 371.2,
-   "outlays": 686.9,
-   "balance": -315.7
-  },
-  {
-   "month": "2026-06",
-   "receipts": 344.3,
-   "outlays": 689.1,
-   "balance": -344.8
-  },
-  {
-   "month": "2026-07",
    "receipts": 837.3,
    "outlays": 622.3,
    "balance": 215.0
   },
   {
-   "month": "2026-08",
-   "receipts": 296.4,
-   "outlays": 603.4,
-   "balance": -307.0
+   "month": "2026-05",
+   "receipts": 335.5,
+   "outlays": 628.2,
+   "balance": -292.6
   },
   {
-   "month": "2026-09",
-   "receipts": 371.2,
-   "outlays": 686.9,
-   "balance": -315.7
+   "month": "2026-06",
+   "receipts": 495.8,
+   "outlays": 616.1,
+   "balance": -120.3
   },
   {
-   "month": "2026-10",
+   "month": "2026-07",
    "receipts": 334.0,
    "outlays": 766.3,
    "balance": -432.3
   },
   {
-   "month": "2026-11",
+   "month": "2026-08",
+   "receipts": 360.0,
+   "outlays": 526.8,
+   "balance": -166.8
+  },
+  {
+   "month": "2026-09",
    "receipts": 557.9,
    "outlays": 580.6,
    "balance": -22.8
+  },
+  {
+   "month": "2026-10",
+   "receipts": 368.9,
+   "outlays": 773.0,
+   "balance": -404.1
+  },
+  {
+   "month": "2026-11",
+   "receipts": 357.1,
+   "outlays": 539.7,
+   "balance": -182.6
   }
  ],
- "fetched_at": "2026-12-28T21:52:23.639513Z"
+ "ytd_check": {
+  "2018": -779.0,
+  "2019": -984.4,
+  "2020": -3131.9,
+  "2021": -2775.6,
+  "2022": -1375.5,
+  "2023": -1695.2,
+  "2024": -1816.8,
+  "2025": -1775.4,
+  "2026": -1988.3,
+  "2027": -586.6
+ },
+ "fetched_at": "2026-12-30T09:15:16.895020Z"
 }

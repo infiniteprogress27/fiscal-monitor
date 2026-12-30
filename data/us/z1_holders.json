@@ -1,0 +1,33 @@
+{
+ "sample": false,
+ "as_of": "2026Q3",
+ "rows": [
+  {
+   "holder": "货币市场基金",
+   "bn": 3484,
+   "yoy_bn": 252
+  },
+  {
+   "holder": "存款类银行机构",
+   "bn": 2083,
+   "yoy_bn": 143
+  },
+  {
+   "holder": "家庭与非营利机构(含境内对冲基金)",
+   "bn": 2735,
+   "yoy_bn": 33
+  },
+  {
+   "holder": "保险公司",
+   "bn": 625,
+   "yoy_bn": 30
+  },
+  {
+   "holder": "私人与州地方养老金",
+   "bn": 1120,
+   "yoy_bn": 55
+  }
+ ],
+ "source": "Federal Reserve Z.1 via FRED",
+ "fetched_at": "2026-12-30T09:15:14.828033Z"
+}

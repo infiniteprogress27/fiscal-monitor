@@ -1,0 +1,3010 @@
+{
+ "today": "2026-12-30",
+ "calendar": {
+  "name": "Nov26_Refunding_Auction_Calendar_Official_v2",
+  "start": "2026-11-04",
+  "end": "2027-05-01"
+ },
+ "calendar_rows": [
+  {
+   "auction": "2026-11-09",
+   "settle": "2026-11-16",
+   "maturity": "2029-11-15",
+   "term": "3-Year",
+   "kind": "Note",
+   "reopen": false
+  },
+  {
+   "auction": "2026-11-10",
+   "settle": "2026-11-16",
+   "maturity": "2036-11-15",
+   "term": "10-Year",
+   "kind": "Note",
+   "reopen": false
+  },
+  {
+   "auction": "2026-11-12",
+   "settle": "2026-11-16",
+   "maturity": "2056-11-15",
+   "term": "30-Year",
+   "kind": "Bond",
+   "reopen": false
+  },
+  {
+   "auction": "2026-11-09",
+   "settle": "2026-11-12",
+   "maturity": "2026-12-24",
+   "term": "6-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-11-09",
+   "settle": "2026-11-12",
+   "maturity": "2027-02-11",
+   "term": "13-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-11-09",
+   "settle": "2026-11-12",
+   "maturity": "2027-05-13",
+   "term": "26-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-11-12",
+   "settle": "2026-11-17",
+   "maturity": "2026-12-15",
+   "term": "4-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-11-12",
+   "settle": "2026-11-17",
+   "maturity": "2027-01-12",
+   "term": "8-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-11-12",
+   "settle": "2026-11-17",
+   "maturity": "2027-03-16",
+   "term": "17-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-11-16",
+   "settle": "2026-11-19",
+   "maturity": "2027-02-18",
+   "term": "13-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-11-16",
+   "settle": "2026-11-19",
+   "maturity": "2027-05-20",
+   "term": "26-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-11-17",
+   "settle": "2026-11-19",
+   "maturity": "2026-12-31",
+   "term": "6-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-11-18",
+   "settle": "2026-11-30",
+   "maturity": "2046-11-15",
+   "term": "20-Year",
+   "kind": "Bond",
+   "reopen": false
+  },
+  {
+   "auction": "2026-11-19",
+   "settle": "2026-11-30",
+   "maturity": "2036-07-15",
+   "term": "10-Year",
+   "kind": "TIPS",
+   "reopen": true
+  },
+  {
+   "auction": "2026-11-18",
+   "settle": "2026-11-24",
+   "maturity": "2027-03-23",
+   "term": "17-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-11-19",
+   "settle": "2026-11-24",
+   "maturity": "2026-12-22",
+   "term": "4-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-11-19",
+   "settle": "2026-11-24",
+   "maturity": "2027-01-19",
+   "term": "8-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-11-23",
+   "settle": "2026-11-27",
+   "maturity": "2027-02-25",
+   "term": "13-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-11-23",
+   "settle": "2026-11-27",
+   "maturity": "2027-05-27",
+   "term": "26-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-11-24",
+   "settle": "2026-11-27",
+   "maturity": "2027-01-07",
+   "term": "6-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-11-24",
+   "settle": "2026-11-27",
+   "maturity": "2027-11-26",
+   "term": "52-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-11-24",
+   "settle": "2026-11-27",
+   "maturity": "2028-10-31",
+   "term": "2-Year",
+   "kind": "FRN",
+   "reopen": true
+  },
+  {
+   "auction": "2026-11-23",
+   "settle": "2026-11-30",
+   "maturity": "2028-11-30",
+   "term": "2-Year",
+   "kind": "Note",
+   "reopen": false
+  },
+  {
+   "auction": "2026-11-24",
+   "settle": "2026-11-30",
+   "maturity": "2031-11-30",
+   "term": "5-Year",
+   "kind": "Note",
+   "reopen": false
+  },
+  {
+   "auction": "2026-11-25",
+   "settle": "2026-11-30",
+   "maturity": "2033-11-30",
+   "term": "7-Year",
+   "kind": "Note",
+   "reopen": false
+  },
+  {
+   "auction": "2026-11-25",
+   "settle": "2026-12-01",
+   "maturity": "2026-12-29",
+   "term": "4-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-11-25",
+   "settle": "2026-12-01",
+   "maturity": "2027-01-26",
+   "term": "8-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-11-25",
+   "settle": "2026-12-01",
+   "maturity": "2027-03-30",
+   "term": "17-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-11-30",
+   "settle": "2026-12-03",
+   "maturity": "2027-03-04",
+   "term": "13-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-11-30",
+   "settle": "2026-12-03",
+   "maturity": "2027-06-03",
+   "term": "26-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-01",
+   "settle": "2026-12-03",
+   "maturity": "2027-01-14",
+   "term": "6-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-02",
+   "settle": "2026-12-08",
+   "maturity": "2027-04-06",
+   "term": "17-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-03",
+   "settle": "2026-12-08",
+   "maturity": "2027-01-05",
+   "term": "4-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-03",
+   "settle": "2026-12-08",
+   "maturity": "2027-02-02",
+   "term": "8-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-07",
+   "settle": "2026-12-10",
+   "maturity": "2027-03-11",
+   "term": "13-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-07",
+   "settle": "2026-12-10",
+   "maturity": "2027-06-10",
+   "term": "26-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-08",
+   "settle": "2026-12-10",
+   "maturity": "2027-01-21",
+   "term": "6-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-07",
+   "settle": "2026-12-15",
+   "maturity": "2029-12-15",
+   "term": "3-Year",
+   "kind": "Note",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-08",
+   "settle": "2026-12-15",
+   "maturity": "2036-11-15",
+   "term": "10-Year",
+   "kind": "Note",
+   "reopen": true
+  },
+  {
+   "auction": "2026-12-10",
+   "settle": "2026-12-15",
+   "maturity": "2056-11-15",
+   "term": "30-Year",
+   "kind": "Bond",
+   "reopen": true
+  },
+  {
+   "auction": "2026-12-09",
+   "settle": "2026-12-15",
+   "maturity": "2027-04-13",
+   "term": "17-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-10",
+   "settle": "2026-12-15",
+   "maturity": "2027-01-12",
+   "term": "4-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-10",
+   "settle": "2026-12-15",
+   "maturity": "2027-02-09",
+   "term": "8-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-14",
+   "settle": "2026-12-17",
+   "maturity": "2027-03-18",
+   "term": "13-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-14",
+   "settle": "2026-12-17",
+   "maturity": "2027-06-17",
+   "term": "26-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-15",
+   "settle": "2026-12-17",
+   "maturity": "2027-01-28",
+   "term": "6-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-16",
+   "settle": "2026-12-22",
+   "maturity": "2027-04-20",
+   "term": "17-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-17",
+   "settle": "2026-12-22",
+   "maturity": "2027-01-19",
+   "term": "4-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-17",
+   "settle": "2026-12-22",
+   "maturity": "2027-02-16",
+   "term": "8-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-21",
+   "settle": "2026-12-24",
+   "maturity": "2027-03-25",
+   "term": "13-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-21",
+   "settle": "2026-12-24",
+   "maturity": "2027-06-24",
+   "term": "26-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-22",
+   "settle": "2026-12-24",
+   "maturity": "2027-02-04",
+   "term": "6-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-22",
+   "settle": "2026-12-24",
+   "maturity": "2027-12-23",
+   "term": "52-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-22",
+   "settle": "2026-12-28",
+   "maturity": "2046-11-15",
+   "term": "20-Year",
+   "kind": "Bond",
+   "reopen": true
+  },
+  {
+   "auction": "2026-12-23",
+   "settle": "2026-12-28",
+   "maturity": "2028-10-31",
+   "term": "2-Year",
+   "kind": "FRN",
+   "reopen": true
+  },
+  {
+   "auction": "2026-12-23",
+   "settle": "2026-12-31",
+   "maturity": "2031-10-15",
+   "term": "5-Year",
+   "kind": "TIPS",
+   "reopen": true
+  },
+  {
+   "auction": "2026-12-23",
+   "settle": "2026-12-29",
+   "maturity": "2027-04-27",
+   "term": "17-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-24",
+   "settle": "2026-12-29",
+   "maturity": "2027-01-26",
+   "term": "4-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-24",
+   "settle": "2026-12-29",
+   "maturity": "2027-02-23",
+   "term": "8-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-28",
+   "settle": "2026-12-31",
+   "maturity": "2027-04-01",
+   "term": "13-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-28",
+   "settle": "2026-12-31",
+   "maturity": "2027-07-01",
+   "term": "26-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-28",
+   "settle": "2026-12-31",
+   "maturity": "2028-12-31",
+   "term": "2-Year",
+   "kind": "Note",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-28",
+   "settle": "2026-12-31",
+   "maturity": "2031-12-31",
+   "term": "5-Year",
+   "kind": "Note",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-29",
+   "settle": "2026-12-31",
+   "maturity": "2027-02-11",
+   "term": "6-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-29",
+   "settle": "2026-12-31",
+   "maturity": "2033-12-31",
+   "term": "7-Year",
+   "kind": "Note",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-30",
+   "settle": "2027-01-05",
+   "maturity": "2027-05-04",
+   "term": "17-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-31",
+   "settle": "2027-01-05",
+   "maturity": "2027-02-02",
+   "term": "4-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2026-12-31",
+   "settle": "2027-01-05",
+   "maturity": "2027-03-02",
+   "term": "8-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-04",
+   "settle": "2027-01-07",
+   "maturity": "2027-04-08",
+   "term": "13-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-04",
+   "settle": "2027-01-07",
+   "maturity": "2027-07-08",
+   "term": "26-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-05",
+   "settle": "2027-01-07",
+   "maturity": "2027-02-18",
+   "term": "6-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-06",
+   "settle": "2027-01-12",
+   "maturity": "2027-05-11",
+   "term": "17-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-07",
+   "settle": "2027-01-12",
+   "maturity": "2027-02-09",
+   "term": "4-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-07",
+   "settle": "2027-01-12",
+   "maturity": "2027-03-09",
+   "term": "8-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-11",
+   "settle": "2027-01-14",
+   "maturity": "2027-04-15",
+   "term": "13-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-11",
+   "settle": "2027-01-14",
+   "maturity": "2027-07-15",
+   "term": "26-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-12",
+   "settle": "2027-01-14",
+   "maturity": "2027-02-25",
+   "term": "6-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-11",
+   "settle": "2027-01-15",
+   "maturity": "2030-01-15",
+   "term": "3-Year",
+   "kind": "Note",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-12",
+   "settle": "2027-01-15",
+   "maturity": "2036-11-15",
+   "term": "10-Year",
+   "kind": "Note",
+   "reopen": true
+  },
+  {
+   "auction": "2027-01-13",
+   "settle": "2027-01-15",
+   "maturity": "2056-11-15",
+   "term": "30-Year",
+   "kind": "Bond",
+   "reopen": true
+  },
+  {
+   "auction": "2027-01-13",
+   "settle": "2027-01-19",
+   "maturity": "2027-05-18",
+   "term": "17-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-14",
+   "settle": "2027-01-19",
+   "maturity": "2027-02-16",
+   "term": "4-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-14",
+   "settle": "2027-01-19",
+   "maturity": "2027-03-16",
+   "term": "8-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-19",
+   "settle": "2027-01-21",
+   "maturity": "2027-03-04",
+   "term": "6-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-19",
+   "settle": "2027-01-21",
+   "maturity": "2027-04-22",
+   "term": "13-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-19",
+   "settle": "2027-01-21",
+   "maturity": "2027-07-22",
+   "term": "26-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-19",
+   "settle": "2027-01-21",
+   "maturity": "2028-01-20",
+   "term": "52-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-20",
+   "settle": "2027-01-22",
+   "maturity": "2046-11-15",
+   "term": "20-Year",
+   "kind": "Bond",
+   "reopen": true
+  },
+  {
+   "auction": "2027-01-21",
+   "settle": "2027-01-29",
+   "maturity": "2037-01-15",
+   "term": "10-Year",
+   "kind": "TIPS",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-20",
+   "settle": "2027-01-26",
+   "maturity": "2027-05-25",
+   "term": "17-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-21",
+   "settle": "2027-01-26",
+   "maturity": "2027-02-23",
+   "term": "4-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-21",
+   "settle": "2027-01-26",
+   "maturity": "2027-03-23",
+   "term": "8-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-25",
+   "settle": "2027-01-28",
+   "maturity": "2027-04-29",
+   "term": "13-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-25",
+   "settle": "2027-01-28",
+   "maturity": "2027-07-29",
+   "term": "26-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-26",
+   "settle": "2027-01-28",
+   "maturity": "2027-03-11",
+   "term": "6-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-25",
+   "settle": "2027-02-01",
+   "maturity": "2029-01-31",
+   "term": "2-Year",
+   "kind": "Note",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-26",
+   "settle": "2027-02-01",
+   "maturity": "2032-01-31",
+   "term": "5-Year",
+   "kind": "Note",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-27",
+   "settle": "2027-02-01",
+   "maturity": "2029-01-31",
+   "term": "2-Year",
+   "kind": "FRN",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-28",
+   "settle": "2027-02-01",
+   "maturity": "2034-01-31",
+   "term": "7-Year",
+   "kind": "Note",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-27",
+   "settle": "2027-02-02",
+   "maturity": "2027-06-01",
+   "term": "17-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-28",
+   "settle": "2027-02-02",
+   "maturity": "2027-03-02",
+   "term": "4-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-01-28",
+   "settle": "2027-02-02",
+   "maturity": "2027-03-30",
+   "term": "8-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-01",
+   "settle": "2027-02-04",
+   "maturity": "2027-05-06",
+   "term": "13-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-01",
+   "settle": "2027-02-04",
+   "maturity": "2027-08-05",
+   "term": "26-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-02",
+   "settle": "2027-02-04",
+   "maturity": "2027-03-18",
+   "term": "6-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-03",
+   "settle": "2027-02-09",
+   "maturity": "2027-06-08",
+   "term": "17-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-04",
+   "settle": "2027-02-09",
+   "maturity": "2027-03-09",
+   "term": "4-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-04",
+   "settle": "2027-02-09",
+   "maturity": "2027-04-06",
+   "term": "8-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-09",
+   "settle": "2027-02-16",
+   "maturity": "2030-02-15",
+   "term": "3-Year",
+   "kind": "Note",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-10",
+   "settle": "2027-02-16",
+   "maturity": "2037-02-15",
+   "term": "10-Year",
+   "kind": "Note",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-11",
+   "settle": "2027-02-16",
+   "maturity": "2057-02-15",
+   "term": "30-Year",
+   "kind": "Bond",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-08",
+   "settle": "2027-02-11",
+   "maturity": "2027-05-13",
+   "term": "13-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-08",
+   "settle": "2027-02-11",
+   "maturity": "2027-08-12",
+   "term": "26-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-09",
+   "settle": "2027-02-11",
+   "maturity": "2027-03-25",
+   "term": "6-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-10",
+   "settle": "2027-02-16",
+   "maturity": "2027-06-15",
+   "term": "17-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-11",
+   "settle": "2027-02-16",
+   "maturity": "2027-03-16",
+   "term": "4-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-11",
+   "settle": "2027-02-16",
+   "maturity": "2027-04-13",
+   "term": "8-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-16",
+   "settle": "2027-02-18",
+   "maturity": "2027-04-01",
+   "term": "6-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-16",
+   "settle": "2027-02-18",
+   "maturity": "2027-05-20",
+   "term": "13-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-16",
+   "settle": "2027-02-18",
+   "maturity": "2027-08-19",
+   "term": "26-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-16",
+   "settle": "2027-02-18",
+   "maturity": "2028-02-17",
+   "term": "52-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-18",
+   "settle": "2027-02-26",
+   "maturity": "2057-02-15",
+   "term": "30-Year",
+   "kind": "TIPS",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-17",
+   "settle": "2027-03-01",
+   "maturity": "2047-02-15",
+   "term": "20-Year",
+   "kind": "Bond",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-17",
+   "settle": "2027-02-23",
+   "maturity": "2027-06-22",
+   "term": "17-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-18",
+   "settle": "2027-02-23",
+   "maturity": "2027-03-23",
+   "term": "4-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-18",
+   "settle": "2027-02-23",
+   "maturity": "2027-04-20",
+   "term": "8-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-22",
+   "settle": "2027-02-25",
+   "maturity": "2027-05-27",
+   "term": "13-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-22",
+   "settle": "2027-02-25",
+   "maturity": "2027-08-26",
+   "term": "26-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-23",
+   "settle": "2027-02-25",
+   "maturity": "2027-04-08",
+   "term": "6-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-24",
+   "settle": "2027-02-26",
+   "maturity": "2029-01-31",
+   "term": "2-Year",
+   "kind": "FRN",
+   "reopen": true
+  },
+  {
+   "auction": "2027-02-23",
+   "settle": "2027-03-01",
+   "maturity": "2029-02-28",
+   "term": "2-Year",
+   "kind": "Note",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-24",
+   "settle": "2027-03-01",
+   "maturity": "2032-02-29",
+   "term": "5-Year",
+   "kind": "Note",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-25",
+   "settle": "2027-03-01",
+   "maturity": "2034-02-28",
+   "term": "7-Year",
+   "kind": "Note",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-24",
+   "settle": "2027-03-02",
+   "maturity": "2027-06-29",
+   "term": "17-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-25",
+   "settle": "2027-03-02",
+   "maturity": "2027-03-30",
+   "term": "4-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-02-25",
+   "settle": "2027-03-02",
+   "maturity": "2027-04-27",
+   "term": "8-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-01",
+   "settle": "2027-03-04",
+   "maturity": "2027-06-03",
+   "term": "13-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-01",
+   "settle": "2027-03-04",
+   "maturity": "2027-09-02",
+   "term": "26-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-02",
+   "settle": "2027-03-04",
+   "maturity": "2027-04-15",
+   "term": "6-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-03",
+   "settle": "2027-03-09",
+   "maturity": "2027-07-06",
+   "term": "17-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-04",
+   "settle": "2027-03-09",
+   "maturity": "2027-04-06",
+   "term": "4-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-04",
+   "settle": "2027-03-09",
+   "maturity": "2027-05-04",
+   "term": "8-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-08",
+   "settle": "2027-03-11",
+   "maturity": "2027-06-10",
+   "term": "13-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-08",
+   "settle": "2027-03-11",
+   "maturity": "2027-09-09",
+   "term": "26-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-09",
+   "settle": "2027-03-11",
+   "maturity": "2027-04-22",
+   "term": "6-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-09",
+   "settle": "2027-03-15",
+   "maturity": "2030-03-15",
+   "term": "3-Year",
+   "kind": "Note",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-10",
+   "settle": "2027-03-15",
+   "maturity": "2037-02-15",
+   "term": "10-Year",
+   "kind": "Note",
+   "reopen": true
+  },
+  {
+   "auction": "2027-03-11",
+   "settle": "2027-03-15",
+   "maturity": "2057-02-15",
+   "term": "30-Year",
+   "kind": "Bond",
+   "reopen": true
+  },
+  {
+   "auction": "2027-03-10",
+   "settle": "2027-03-16",
+   "maturity": "2027-07-13",
+   "term": "17-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-11",
+   "settle": "2027-03-16",
+   "maturity": "2027-04-13",
+   "term": "4-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-11",
+   "settle": "2027-03-16",
+   "maturity": "2027-05-11",
+   "term": "8-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-15",
+   "settle": "2027-03-18",
+   "maturity": "2027-06-17",
+   "term": "13-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-15",
+   "settle": "2027-03-18",
+   "maturity": "2027-09-16",
+   "term": "26-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-16",
+   "settle": "2027-03-18",
+   "maturity": "2027-04-29",
+   "term": "6-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-16",
+   "settle": "2027-03-18",
+   "maturity": "2028-03-16",
+   "term": "52-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-16",
+   "settle": "2027-03-19",
+   "maturity": "2047-02-15",
+   "term": "20-Year",
+   "kind": "Bond",
+   "reopen": true
+  },
+  {
+   "auction": "2027-03-18",
+   "settle": "2027-03-31",
+   "maturity": "2037-01-15",
+   "term": "10-Year",
+   "kind": "TIPS",
+   "reopen": true
+  },
+  {
+   "auction": "2027-03-17",
+   "settle": "2027-03-23",
+   "maturity": "2027-07-20",
+   "term": "17-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-18",
+   "settle": "2027-03-23",
+   "maturity": "2027-04-20",
+   "term": "4-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-18",
+   "settle": "2027-03-23",
+   "maturity": "2027-05-18",
+   "term": "8-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-22",
+   "settle": "2027-03-25",
+   "maturity": "2027-06-24",
+   "term": "13-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-22",
+   "settle": "2027-03-25",
+   "maturity": "2027-09-23",
+   "term": "26-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-23",
+   "settle": "2027-03-25",
+   "maturity": "2027-05-06",
+   "term": "6-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-24",
+   "settle": "2027-03-29",
+   "maturity": "2029-01-31",
+   "term": "2-Year",
+   "kind": "FRN",
+   "reopen": true
+  },
+  {
+   "auction": "2027-03-23",
+   "settle": "2027-03-31",
+   "maturity": "2029-03-31",
+   "term": "2-Year",
+   "kind": "Note",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-24",
+   "settle": "2027-03-31",
+   "maturity": "2032-03-31",
+   "term": "5-Year",
+   "kind": "Note",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-25",
+   "settle": "2027-03-31",
+   "maturity": "2034-03-31",
+   "term": "7-Year",
+   "kind": "Note",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-24",
+   "settle": "2027-03-30",
+   "maturity": "2027-07-27",
+   "term": "17-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-25",
+   "settle": "2027-03-30",
+   "maturity": "2027-04-27",
+   "term": "4-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-25",
+   "settle": "2027-03-30",
+   "maturity": "2027-05-25",
+   "term": "8-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-29",
+   "settle": "2027-04-01",
+   "maturity": "2027-07-01",
+   "term": "13-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-29",
+   "settle": "2027-04-01",
+   "maturity": "2027-09-30",
+   "term": "26-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-30",
+   "settle": "2027-04-01",
+   "maturity": "2027-05-13",
+   "term": "6-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-03-31",
+   "settle": "2027-04-06",
+   "maturity": "2027-08-03",
+   "term": "17-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-01",
+   "settle": "2027-04-06",
+   "maturity": "2027-05-04",
+   "term": "4-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-01",
+   "settle": "2027-04-06",
+   "maturity": "2027-06-01",
+   "term": "8-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-05",
+   "settle": "2027-04-08",
+   "maturity": "2027-07-08",
+   "term": "13-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-05",
+   "settle": "2027-04-08",
+   "maturity": "2027-10-07",
+   "term": "26-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-06",
+   "settle": "2027-04-08",
+   "maturity": "2027-05-20",
+   "term": "6-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-07",
+   "settle": "2027-04-13",
+   "maturity": "2027-08-10",
+   "term": "17-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-08",
+   "settle": "2027-04-13",
+   "maturity": "2027-05-11",
+   "term": "4-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-08",
+   "settle": "2027-04-13",
+   "maturity": "2027-06-08",
+   "term": "8-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-12",
+   "settle": "2027-04-15",
+   "maturity": "2027-07-15",
+   "term": "13-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-12",
+   "settle": "2027-04-15",
+   "maturity": "2027-10-14",
+   "term": "26-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-12",
+   "settle": "2027-04-15",
+   "maturity": "2030-04-15",
+   "term": "3-Year",
+   "kind": "Note",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-12",
+   "settle": "2027-04-15",
+   "maturity": "2037-02-15",
+   "term": "10-Year",
+   "kind": "Note",
+   "reopen": true
+  },
+  {
+   "auction": "2027-04-13",
+   "settle": "2027-04-15",
+   "maturity": "2027-05-27",
+   "term": "6-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-13",
+   "settle": "2027-04-15",
+   "maturity": "2028-04-13",
+   "term": "52-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-13",
+   "settle": "2027-04-15",
+   "maturity": "2057-02-15",
+   "term": "30-Year",
+   "kind": "Bond",
+   "reopen": true
+  },
+  {
+   "auction": "2027-04-14",
+   "settle": "2027-04-20",
+   "maturity": "2027-08-17",
+   "term": "17-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-15",
+   "settle": "2027-04-20",
+   "maturity": "2027-05-18",
+   "term": "4-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-15",
+   "settle": "2027-04-20",
+   "maturity": "2027-06-15",
+   "term": "8-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-19",
+   "settle": "2027-04-22",
+   "maturity": "2027-07-22",
+   "term": "13-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-19",
+   "settle": "2027-04-22",
+   "maturity": "2027-10-21",
+   "term": "26-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-20",
+   "settle": "2027-04-22",
+   "maturity": "2027-06-03",
+   "term": "6-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-21",
+   "settle": "2027-04-23",
+   "maturity": "2047-02-15",
+   "term": "20-Year",
+   "kind": "Bond",
+   "reopen": true
+  },
+  {
+   "auction": "2027-04-22",
+   "settle": "2027-04-30",
+   "maturity": "2032-04-15",
+   "term": "5-Year",
+   "kind": "TIPS",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-21",
+   "settle": "2027-04-27",
+   "maturity": "2027-08-24",
+   "term": "17-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-22",
+   "settle": "2027-04-27",
+   "maturity": "2027-05-25",
+   "term": "4-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-22",
+   "settle": "2027-04-27",
+   "maturity": "2027-06-22",
+   "term": "8-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-26",
+   "settle": "2027-04-29",
+   "maturity": "2027-07-29",
+   "term": "13-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-26",
+   "settle": "2027-04-29",
+   "maturity": "2027-10-28",
+   "term": "26-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-27",
+   "settle": "2027-04-29",
+   "maturity": "2027-06-10",
+   "term": "6-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-26",
+   "settle": "2027-04-30",
+   "maturity": "2029-04-30",
+   "term": "2-Year",
+   "kind": "Note",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-26",
+   "settle": "2027-04-30",
+   "maturity": "2032-04-30",
+   "term": "5-Year",
+   "kind": "Note",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-27",
+   "settle": "2027-04-30",
+   "maturity": "2029-04-30",
+   "term": "2-Year",
+   "kind": "FRN",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-27",
+   "settle": "2027-04-30",
+   "maturity": "2034-03-31",
+   "term": "7-Year",
+   "kind": "Note",
+   "reopen": true
+  },
+  {
+   "auction": "2027-04-28",
+   "settle": "2027-05-04",
+   "maturity": "2027-08-31",
+   "term": "17-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-29",
+   "settle": "2027-05-04",
+   "maturity": "2027-06-01",
+   "term": "4-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-04-29",
+   "settle": "2027-05-04",
+   "maturity": "2027-06-29",
+   "term": "8-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-05-03",
+   "settle": "2027-05-06",
+   "maturity": "2027-08-05",
+   "term": "13-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-05-03",
+   "settle": "2027-05-06",
+   "maturity": "2027-11-04",
+   "term": "26-Week",
+   "kind": "Bill",
+   "reopen": false
+  },
+  {
+   "auction": "2027-05-04",
+   "settle": "2027-05-06",
+   "maturity": "2027-06-17",
+   "term": "6-Week",
+   "kind": "Bill",
+   "reopen": false
+  }
+ ],
+ "months": [
+  {
+   "month": "2025-01",
+   "status": "实际",
+   "coupon": 365.0,
+   "coupon_mat": 284.4,
+   "bills": 2284.0,
+   "bills_mat": 1630.9,
+   "bills_known": 2284.0,
+   "coupon_auc": 365.0,
+   "bills_auc": 2302.0
+  },
+  {
+   "month": "2025-02",
+   "status": "实际",
+   "coupon": 361.0,
+   "coupon_mat": 206.3,
+   "bills": 1939.0,
+   "bills_mat": 1950.9,
+   "bills_known": 1939.0,
+   "coupon_auc": 361.0,
+   "bills_auc": 1905.0
+  },
+  {
+   "month": "2025-03",
+   "status": "实际",
+   "coupon": 361.0,
+   "coupon_mat": 145.3,
+   "bills": 1789.0,
+   "bills_mat": 2000.9,
+   "bills_known": 1789.0,
+   "coupon_auc": 361.0,
+   "bills_auc": 1928.0
+  },
+  {
+   "month": "2025-04",
+   "status": "实际",
+   "coupon": 370.0,
+   "coupon_mat": 254.0,
+   "bills": 2089.0,
+   "bills_mat": 2184.9,
+   "bills_known": 2089.0,
+   "coupon_auc": 370.0,
+   "bills_auc": 2009.0
+  },
+  {
+   "month": "2025-05",
+   "status": "实际",
+   "coupon": 171.0,
+   "coupon_mat": 198.7,
+   "bills": 2023.0,
+   "bills_mat": 2079.9,
+   "bills_known": 2023.0,
+   "coupon_auc": 370.0,
+   "bills_auc": 1949.0
+  },
+  {
+   "month": "2025-06",
+   "status": "实际",
+   "coupon": 565.0,
+   "coupon_mat": 146.8,
+   "bills": 1589.0,
+   "bills_mat": 1807.9,
+   "bills_known": 1589.0,
+   "coupon_auc": 366.0,
+   "bills_auc": 1772.0
+  },
+  {
+   "month": "2025-07",
+   "status": "实际",
+   "coupon": 366.0,
+   "coupon_mat": 256.7,
+   "bills": 2303.0,
+   "bills_mat": 2090.9,
+   "bills_known": 2303.0,
+   "coupon_auc": 366.0,
+   "bills_auc": 2165.0
+  },
+  {
+   "month": "2025-08",
+   "status": "实际",
+   "coupon": 161.0,
+   "coupon_mat": 198.5,
+   "bills": 2005.0,
+   "bills_mat": 1631.9,
+   "bills_known": 2005.0,
+   "coupon_auc": 360.0,
+   "bills_auc": 2010.0
+  },
+  {
+   "month": "2025-09",
+   "status": "实际",
+   "coupon": 561.0,
+   "coupon_mat": 162.7,
+   "bills": 2260.0,
+   "bills_mat": 2231.9,
+   "bills_known": 2260.0,
+   "coupon_auc": 362.0,
+   "bills_auc": 2300.0
+  },
+  {
+   "month": "2025-10",
+   "status": "实际",
+   "coupon": 371.0,
+   "coupon_mat": 273.2,
+   "bills": 2447.0,
+   "bills_mat": 2250.8,
+   "bills_known": 2447.0,
+   "coupon_auc": 371.0,
+   "bills_auc": 2431.0
+  },
+  {
+   "month": "2025-11",
+   "status": "实际",
+   "coupon": 172.0,
+   "coupon_mat": 213.3,
+   "bills": 2168.0,
+   "bills_mat": 2037.9,
+   "bills_known": 2168.0,
+   "coupon_auc": 371.0,
+   "bills_auc": 2148.0
+  },
+  {
+   "month": "2025-12",
+   "status": "实际",
+   "coupon": 566.0,
+   "coupon_mat": 171.7,
+   "bills": 2187.0,
+   "bills_mat": 2362.9,
+   "bills_known": 2187.0,
+   "coupon_auc": 367.0,
+   "bills_auc": 2400.0
+  },
+  {
+   "month": "2026-01",
+   "status": "实际",
+   "coupon": 140.0,
+   "coupon_mat": 321.5,
+   "bills": 2252.0,
+   "bills_mat": 2203.5,
+   "bills_known": 2252.0,
+   "coupon_auc": 366.0,
+   "bills_auc": 2054.0
+  },
+  {
+   "month": "2026-02",
+   "status": "实际",
+   "coupon": 388.0,
+   "coupon_mat": 230.3,
+   "bills": 2150.0,
+   "bills_mat": 1937.5,
+   "bills_known": 2150.0,
+   "coupon_auc": 361.0,
+   "bills_auc": 2150.0
+  },
+  {
+   "month": "2026-03",
+   "status": "实际",
+   "coupon": 561.0,
+   "coupon_mat": 173.2,
+   "bills": 2334.0,
+   "bills_mat": 2322.5,
+   "bills_known": 2334.0,
+   "coupon_auc": 362.0,
+   "bills_auc": 2306.0
+  },
+  {
+   "month": "2026-04",
+   "status": "实际",
+   "coupon": 371.0,
+   "coupon_mat": 300.9,
+   "bills": 2131.0,
+   "bills_mat": 2328.5,
+   "bills_known": 2131.0,
+   "coupon_auc": 371.0,
+   "bills_auc": 2114.0
+  },
+  {
+   "month": "2026-05",
+   "status": "实际",
+   "coupon": 172.0,
+   "coupon_mat": 214.2,
+   "bills": 2060.0,
+   "bills_mat": 1923.1,
+   "bills_known": 2060.0,
+   "coupon_auc": 371.0,
+   "bills_auc": 2070.0
+  },
+  {
+   "month": "2026-06",
+   "status": "实际",
+   "coupon": 566.0,
+   "coupon_mat": 182.8,
+   "bills": 2079.0,
+   "bills_mat": 2147.1,
+   "bills_known": 2079.0,
+   "coupon_auc": 367.0,
+   "bills_auc": 2096.0
+  },
+  {
+   "month": "2026-07",
+   "status": "实际",
+   "coupon": 366.0,
+   "coupon_mat": 297.9,
+   "bills": 2435.0,
+   "bills_mat": 2136.7,
+   "bills_known": 2435.0,
+   "coupon_auc": 366.0,
+   "bills_auc": 2466.0
+  },
+  {
+   "month": "2026-08",
+   "status": "实际",
+   "coupon": 360.0,
+   "coupon_mat": 228.6,
+   "bills": 2244.0,
+   "bills_mat": 1984.7,
+   "bills_known": 2244.0,
+   "coupon_auc": 360.0,
+   "bills_auc": 2395.0
+  },
+  {
+   "month": "2026-09",
+   "status": "实际",
+   "coupon": 362.0,
+   "coupon_mat": 186.7,
+   "bills": 2296.0,
+   "bills_mat": 2425.8,
+   "bills_known": 2296.0,
+   "coupon_auc": 362.0,
+   "bills_auc": 2254.0
+  },
+  {
+   "month": "2026-10",
+   "status": "实际",
+   "coupon": 158.0,
+   "coupon_mat": 316.8,
+   "bills": 2623.0,
+   "bills_mat": 2359.4,
+   "bills_known": 2623.0,
+   "coupon_auc": 371.0,
+   "bills_auc": 2532.0
+  },
+  {
+   "month": "2026-11",
+   "status": "实际",
+   "coupon": 584.0,
+   "coupon_mat": 233.5,
+   "bills": 2367.0,
+   "bills_mat": 2140.1,
+   "bills_known": 2367.0,
+   "coupon_auc": 371.0,
+   "bills_auc": 2524.0
+  },
+  {
+   "month": "2026-12",
+   "status": "实际",
+   "coupon": 367.0,
+   "coupon_mat": 197.8,
+   "bills": 2739.0,
+   "bills_mat": 2817.1,
+   "bills_known": 2739.0,
+   "coupon_auc": 367.0,
+   "bills_auc": 2542.0
+  },
+  {
+   "month": "2027-01",
+   "status": "预期",
+   "coupon": 153.0,
+   "coupon_mat": 113.4,
+   "bills": 2162.0,
+   "bills_mat": 2209.5,
+   "bills_known": 260.0,
+   "bills_t": 2373.6,
+   "bills_mat_t": 2209.5,
+   "coupon_auc": 366,
+   "bills_auc": 2162.0
+  },
+  {
+   "month": "2027-02",
+   "status": "预期",
+   "coupon": 375.0,
+   "coupon_mat": 312.2,
+   "bills": 2162.0,
+   "bills_mat": 2146.9,
+   "bills_known": 0,
+   "bills_t": 2402.5,
+   "bills_mat_t": 2197.0,
+   "coupon_auc": 361,
+   "bills_auc": 2162.0
+  },
+  {
+   "month": "2027-03",
+   "status": "预期",
+   "coupon": 561.0,
+   "coupon_mat": 324.8,
+   "bills": 2422.0,
+   "bills_mat": 2396.6,
+   "bills_known": 0,
+   "bills_t": 2691.4,
+   "bills_mat_t": 2528.9,
+   "coupon_auc": 362,
+   "bills_auc": 2504.0
+  },
+  {
+   "month": "2027-04",
+   "status": "预期",
+   "coupon": 371.0,
+   "coupon_mat": 337.2,
+   "bills": 2429.0,
+   "bills_mat": 2423.2,
+   "bills_known": 0,
+   "coupon_auc": 371,
+   "bills_auc": 2347.0
+  }
+ ],
+ "quarters": {
+  "2026Q4": {
+   "flat_net_bills": 412.0,
+   "off_borrowing": 618,
+   "off_net_coupon": 361,
+   "off_buybacks": 75,
+   "off_net_bills": 332,
+   "open_bill_auctions": 0
+  },
+  "2027Q1": {
+   "flat_net_bills": -7.0,
+   "off_borrowing": 800,
+   "off_net_coupon": 348,
+   "off_buybacks": 80,
+   "off_net_bills": 532,
+   "open_bill_auctions": 75,
+   "scale": 1.1112250486999575
+  }
+ },
+ "weeks": [
+  {
+   "week": "2026-11-02",
+   "terms": {
+    "13-Week": 95.0,
+    "26-Week": 82.0,
+    "6-Week": 100.0
+   },
+   "known": [
+    "13-Week",
+    "26-Week",
+    "6-Week"
+   ],
+   "gross": 277.0,
+   "mat": 523.6,
+   "net": -246.6
+  },
+  {
+   "week": "2026-11-09",
+   "terms": {
+    "17-Week": 75.0,
+    "4-Week": 115.0,
+    "8-Week": 110.0,
+    "6-Week": 100.0,
+    "13-Week": 95.0,
+    "26-Week": 82.0
+   },
+   "known": [
+    "17-Week",
+    "4-Week",
+    "8-Week",
+    "6-Week",
+    "13-Week",
+    "26-Week"
+   ],
+   "gross": 577.0,
+   "mat": 519.8,
+   "net": 57.2
+  },
+  {
+   "week": "2026-11-16",
+   "terms": {
+    "4-Week": 115.0,
+    "8-Week": 110.0,
+    "17-Week": 75.0,
+    "13-Week": 95.0,
+    "26-Week": 82.0,
+    "6-Week": 100.0
+   },
+   "known": [
+    "4-Week",
+    "8-Week",
+    "17-Week",
+    "13-Week",
+    "26-Week",
+    "6-Week"
+   ],
+   "gross": 577.0,
+   "mat": 528.6,
+   "net": 48.4
+  },
+  {
+   "week": "2026-11-23",
+   "terms": {
+    "17-Week": 75.0,
+    "CMB": 15.0,
+    "4-Week": 115.0,
+    "8-Week": 110.0,
+    "13-Week": 95.0,
+    "26-Week": 82.0,
+    "6-Week": 90.0,
+    "52-Week": 54.0
+   },
+   "known": [
+    "17-Week",
+    "CMB",
+    "4-Week",
+    "8-Week",
+    "13-Week",
+    "26-Week",
+    "6-Week",
+    "52-Week"
+   ],
+   "gross": 636.0,
+   "mat": 568.1,
+   "net": 67.9
+  },
+  {
+   "week": "2026-11-30",
+   "terms": {
+    "4-Week": 105.0,
+    "8-Week": 100.0,
+    "17-Week": 75.0,
+    "13-Week": 95.0,
+    "26-Week": 82.0,
+    "6-Week": 90.0
+   },
+   "known": [
+    "4-Week",
+    "8-Week",
+    "17-Week",
+    "13-Week",
+    "26-Week",
+    "6-Week"
+   ],
+   "gross": 547.0,
+   "mat": 554.0,
+   "net": -7.0
+  },
+  {
+   "week": "2026-12-07",
+   "terms": {
+    "17-Week": 75.0,
+    "4-Week": 100.0,
+    "8-Week": 95.0,
+    "13-Week": 95.0,
+    "26-Week": 82.0,
+    "6-Week": 90.0
+   },
+   "known": [
+    "17-Week",
+    "4-Week",
+    "8-Week",
+    "13-Week",
+    "26-Week",
+    "6-Week"
+   ],
+   "gross": 537.0,
+   "mat": 548.8,
+   "net": -11.8
+  },
+  {
+   "week": "2026-12-14",
+   "terms": {
+    "17-Week": 75.0,
+    "4-Week": 100.0,
+    "8-Week": 95.0,
+    "13-Week": 95.0,
+    "26-Week": 82.0,
+    "6-Week": 90.0
+   },
+   "known": [
+    "17-Week",
+    "4-Week",
+    "8-Week",
+    "13-Week",
+    "26-Week",
+    "6-Week"
+   ],
+   "gross": 537.0,
+   "mat": 554.5,
+   "net": -17.5
+  },
+  {
+   "week": "2026-12-21",
+   "terms": {
+    "17-Week": 75.0,
+    "4-Week": 100.0,
+    "8-Week": 95.0,
+    "13-Week": 95.0,
+    "26-Week": 82.0,
+    "6-Week": 90.0,
+    "52-Week": 54.0
+   },
+   "known": [
+    "17-Week",
+    "4-Week",
+    "8-Week",
+    "13-Week",
+    "26-Week",
+    "6-Week",
+    "52-Week"
+   ],
+   "gross": 591.0,
+   "mat": 602.4,
+   "net": -11.4
+  },
+  {
+   "week": "2026-12-28",
+   "terms": {
+    "17-Week": 75.0,
+    "4-Week": 90.0,
+    "8-Week": 95.0,
+    "13-Week": 95.0,
+    "26-Week": 82.0,
+    "6-Week": 90.0
+   },
+   "known": [
+    "17-Week",
+    "4-Week",
+    "8-Week",
+    "13-Week",
+    "26-Week",
+    "6-Week"
+   ],
+   "gross": 527.0,
+   "mat": 557.4,
+   "net": -30.4
+  },
+  {
+   "week": "2027-01-04",
+   "terms": {
+    "17-Week": 75.0,
+    "4-Week": 90.0,
+    "8-Week": 95.0,
+    "13-Week": 95.0,
+    "26-Week": 82.0,
+    "6-Week": 90.0
+   },
+   "known": [
+    "17-Week",
+    "4-Week",
+    "8-Week"
+   ],
+   "gross": 527.0,
+   "mat": 546.0,
+   "net": -19.0
+  },
+  {
+   "week": "2027-01-11",
+   "terms": {
+    "17-Week": 75.0,
+    "4-Week": 90.0,
+    "8-Week": 95.0,
+    "13-Week": 95.0,
+    "26-Week": 82.0,
+    "6-Week": 90.0
+   },
+   "known": [],
+   "gross": 527.0,
+   "mat": 542.1,
+   "net": -15.1
+  },
+  {
+   "week": "2027-01-18",
+   "terms": {
+    "17-Week": 75.0,
+    "4-Week": 90.0,
+    "8-Week": 95.0,
+    "6-Week": 90.0,
+    "13-Week": 95.0,
+    "26-Week": 82.0,
+    "52-Week": 54.0
+   },
+   "known": [],
+   "gross": 581.0,
+   "mat": 589.3,
+   "net": -8.3
+  },
+  {
+   "week": "2027-01-25",
+   "terms": {
+    "17-Week": 75.0,
+    "4-Week": 90.0,
+    "8-Week": 95.0,
+    "13-Week": 95.0,
+    "26-Week": 82.0,
+    "6-Week": 90.0
+   },
+   "known": [],
+   "gross": 527.0,
+   "mat": 532.0,
+   "net": -5.0
+  },
+  {
+   "week": "2027-02-01",
+   "terms": {
+    "17-Week": 75.0,
+    "4-Week": 90.0,
+    "8-Week": 95.0,
+    "13-Week": 95.0,
+    "26-Week": 82.0,
+    "6-Week": 90.0
+   },
+   "known": [],
+   "gross": 527.0,
+   "mat": 523.7,
+   "net": 3.3
+  },
+  {
+   "week": "2027-02-08",
+   "terms": {
+    "17-Week": 75.0,
+    "4-Week": 90.0,
+    "8-Week": 95.0,
+    "13-Week": 95.0,
+    "26-Week": 82.0,
+    "6-Week": 90.0
+   },
+   "known": [],
+   "gross": 527.0,
+   "mat": 528.8,
+   "net": -1.8
+  },
+  {
+   "week": "2027-02-15",
+   "terms": {
+    "17-Week": 75.0,
+    "4-Week": 90.0,
+    "8-Week": 95.0,
+    "6-Week": 90.0,
+    "13-Week": 95.0,
+    "26-Week": 82.0,
+    "52-Week": 54.0
+   },
+   "known": [],
+   "gross": 581.0,
+   "mat": 563.8,
+   "net": 17.2
+  },
+  {
+   "week": "2027-02-22",
+   "terms": {
+    "17-Week": 75.0,
+    "4-Week": 90.0,
+    "8-Week": 95.0,
+    "13-Week": 95.0,
+    "26-Week": 82.0,
+    "6-Week": 90.0
+   },
+   "known": [],
+   "gross": 527.0,
+   "mat": 530.7,
+   "net": -3.7
+  },
+  {
+   "week": "2027-03-01",
+   "terms": {
+    "17-Week": 75.0,
+    "4-Week": 90.0,
+    "8-Week": 95.0,
+    "13-Week": 95.0,
+    "26-Week": 82.0,
+    "6-Week": 90.0
+   },
+   "known": [],
+   "gross": 527.0,
+   "mat": 516.5,
+   "net": 10.5
+  },
+  {
+   "week": "2027-03-08",
+   "terms": {
+    "17-Week": 75.0,
+    "4-Week": 90.0,
+    "8-Week": 95.0,
+    "13-Week": 95.0,
+    "26-Week": 82.0,
+    "6-Week": 90.0
+   },
+   "known": [],
+   "gross": 527.0,
+   "mat": 521.5,
+   "net": 5.5
+  },
+  {
+   "week": "2027-03-15",
+   "terms": {
+    "17-Week": 75.0,
+    "4-Week": 90.0,
+    "8-Week": 95.0,
+    "13-Week": 95.0,
+    "26-Week": 82.0,
+    "6-Week": 90.0,
+    "52-Week": 54.0
+   },
+   "known": [],
+   "gross": 581.0,
+   "mat": 569.5,
+   "net": 11.5
+  },
+  {
+   "week": "2027-03-22",
+   "terms": {
+    "17-Week": 75.0,
+    "4-Week": 90.0,
+    "8-Week": 95.0,
+    "13-Week": 95.0,
+    "26-Week": 82.0,
+    "6-Week": 90.0
+   },
+   "known": [],
+   "gross": 527.0,
+   "mat": 529.9,
+   "net": -2.9
+  },
+  {
+   "week": "2027-03-29",
+   "terms": {
+    "17-Week": 75.0,
+    "4-Week": 90.0,
+    "8-Week": 95.0,
+    "13-Week": 95.0,
+    "26-Week": 82.0,
+    "6-Week": 90.0
+   },
+   "known": [],
+   "gross": 527.0,
+   "mat": 532.0,
+   "net": -5.0
+  },
+  {
+   "week": "2027-04-05",
+   "terms": {
+    "17-Week": 75.0,
+    "4-Week": 90.0,
+    "8-Week": 95.0,
+    "13-Week": 95.0,
+    "26-Week": 82.0,
+    "6-Week": 90.0
+   },
+   "known": [],
+   "gross": 527.0,
+   "mat": 524.9,
+   "net": 2.1
+  },
+  {
+   "week": "2027-04-12",
+   "terms": {
+    "17-Week": 75.0,
+    "4-Week": 90.0,
+    "8-Week": 95.0,
+    "13-Week": 95.0,
+    "26-Week": 82.0,
+    "6-Week": 90.0,
+    "52-Week": 54.0
+   },
+   "known": [],
+   "gross": 581.0,
+   "mat": 566.1,
+   "net": 14.9
+  },
+  {
+   "week": "2027-04-19",
+   "terms": {
+    "17-Week": 75.0,
+    "4-Week": 90.0,
+    "8-Week": 95.0,
+    "13-Week": 95.0,
+    "26-Week": 82.0,
+    "6-Week": 90.0
+   },
+   "known": [],
+   "gross": 527.0,
+   "mat": 527.0,
+   "net": -0.0
+  },
+  {
+   "week": "2027-04-26",
+   "terms": {
+    "17-Week": 75.0,
+    "4-Week": 90.0,
+    "8-Week": 95.0,
+    "13-Week": 95.0,
+    "26-Week": 82.0,
+    "6-Week": 90.0
+   },
+   "known": [],
+   "gross": 527.0,
+   "mat": 532.4,
+   "net": -5.4
+  }
+ ],
+ "first_open": "2027-01-07",
+ "bill_sizes": {
+  "4-Week": 90.0,
+  "6-Week": 90.0,
+  "8-Week": 95.0,
+  "13-Week": 95.0,
+  "17-Week": 75.0,
+  "26-Week": 82.0,
+  "52-Week": 54.0
+ },
+ "missing_size": [],
+ "check": {
+  "mspd_date": "2026-11-30",
+  "bills_from_auctions": 7608.8
+ },
+ "coupons_ahead": [
+  {
+   "auction": "2027-01-11",
+   "settle": "2027-01-15",
+   "term": "3-Year",
+   "kind": "Note",
+   "reopen": false,
+   "offer": 58,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-01-12",
+   "settle": "2027-01-15",
+   "term": "10-Year",
+   "kind": "Note",
+   "reopen": true,
+   "offer": 39,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-01-13",
+   "settle": "2027-01-15",
+   "term": "30-Year",
+   "kind": "Bond",
+   "reopen": true,
+   "offer": 22,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-01-20",
+   "settle": "2027-01-22",
+   "term": "20-Year",
+   "kind": "Bond",
+   "reopen": true,
+   "offer": 13,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-01-21",
+   "settle": "2027-01-29",
+   "term": "10-Year",
+   "kind": "TIPS",
+   "reopen": false,
+   "offer": 21,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-01-25",
+   "settle": "2027-02-01",
+   "term": "2-Year",
+   "kind": "Note",
+   "reopen": false,
+   "offer": 69,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-01-26",
+   "settle": "2027-02-01",
+   "term": "5-Year",
+   "kind": "Note",
+   "reopen": false,
+   "offer": 70,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-01-27",
+   "settle": "2027-02-01",
+   "term": "2-Year",
+   "kind": "FRN",
+   "reopen": false,
+   "offer": 30,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-01-28",
+   "settle": "2027-02-01",
+   "term": "7-Year",
+   "kind": "Note",
+   "reopen": false,
+   "offer": 44,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-02-09",
+   "settle": "2027-02-16",
+   "term": "3-Year",
+   "kind": "Note",
+   "reopen": false,
+   "offer": 58,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-02-10",
+   "settle": "2027-02-16",
+   "term": "10-Year",
+   "kind": "Note",
+   "reopen": false,
+   "offer": 42,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-02-11",
+   "settle": "2027-02-16",
+   "term": "30-Year",
+   "kind": "Bond",
+   "reopen": false,
+   "offer": 25,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-02-18",
+   "settle": "2027-02-26",
+   "term": "30-Year",
+   "kind": "TIPS",
+   "reopen": false,
+   "offer": 9,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-02-17",
+   "settle": "2027-03-01",
+   "term": "20-Year",
+   "kind": "Bond",
+   "reopen": false,
+   "offer": 16,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-02-24",
+   "settle": "2027-02-26",
+   "term": "2-Year",
+   "kind": "FRN",
+   "reopen": true,
+   "offer": 28,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-02-23",
+   "settle": "2027-03-01",
+   "term": "2-Year",
+   "kind": "Note",
+   "reopen": false,
+   "offer": 69,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-02-24",
+   "settle": "2027-03-01",
+   "term": "5-Year",
+   "kind": "Note",
+   "reopen": false,
+   "offer": 70,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-02-25",
+   "settle": "2027-03-01",
+   "term": "7-Year",
+   "kind": "Note",
+   "reopen": false,
+   "offer": 44,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-03-09",
+   "settle": "2027-03-15",
+   "term": "3-Year",
+   "kind": "Note",
+   "reopen": false,
+   "offer": 58,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-03-10",
+   "settle": "2027-03-15",
+   "term": "10-Year",
+   "kind": "Note",
+   "reopen": true,
+   "offer": 39,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-03-11",
+   "settle": "2027-03-15",
+   "term": "30-Year",
+   "kind": "Bond",
+   "reopen": true,
+   "offer": 22,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-03-16",
+   "settle": "2027-03-19",
+   "term": "20-Year",
+   "kind": "Bond",
+   "reopen": true,
+   "offer": 13,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-03-18",
+   "settle": "2027-03-31",
+   "term": "10-Year",
+   "kind": "TIPS",
+   "reopen": true,
+   "offer": 19,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-03-24",
+   "settle": "2027-03-29",
+   "term": "2-Year",
+   "kind": "FRN",
+   "reopen": true,
+   "offer": 28,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-03-23",
+   "settle": "2027-03-31",
+   "term": "2-Year",
+   "kind": "Note",
+   "reopen": false,
+   "offer": 69,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-03-24",
+   "settle": "2027-03-31",
+   "term": "5-Year",
+   "kind": "Note",
+   "reopen": false,
+   "offer": 70,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-03-25",
+   "settle": "2027-03-31",
+   "term": "7-Year",
+   "kind": "Note",
+   "reopen": false,
+   "offer": 44,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-04-12",
+   "settle": "2027-04-15",
+   "term": "3-Year",
+   "kind": "Note",
+   "reopen": false,
+   "offer": 58,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-04-12",
+   "settle": "2027-04-15",
+   "term": "10-Year",
+   "kind": "Note",
+   "reopen": true,
+   "offer": 39,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-04-13",
+   "settle": "2027-04-15",
+   "term": "30-Year",
+   "kind": "Bond",
+   "reopen": true,
+   "offer": 22,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-04-21",
+   "settle": "2027-04-23",
+   "term": "20-Year",
+   "kind": "Bond",
+   "reopen": true,
+   "offer": 13,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-04-22",
+   "settle": "2027-04-30",
+   "term": "5-Year",
+   "kind": "TIPS",
+   "reopen": false,
+   "offer": 26,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-04-26",
+   "settle": "2027-04-30",
+   "term": "2-Year",
+   "kind": "Note",
+   "reopen": false,
+   "offer": 69,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-04-26",
+   "settle": "2027-04-30",
+   "term": "5-Year",
+   "kind": "Note",
+   "reopen": false,
+   "offer": 70,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-04-27",
+   "settle": "2027-04-30",
+   "term": "2-Year",
+   "kind": "FRN",
+   "reopen": false,
+   "offer": 30,
+   "src": "TBAC推荐表"
+  },
+  {
+   "auction": "2027-04-27",
+   "settle": "2027-04-30",
+   "term": "7-Year",
+   "kind": "Note",
+   "reopen": true,
+   "offer": 44,
+   "src": "TBAC推荐表"
+  }
+ ],
+ "basis": "私人部门(剔除SOMA滚续) · 按交割日归月 · bn",
+ "sample": false,
+ "links": {
+  "calendar": "https://home.treasury.gov/system/files/221/TentativeAuctionScheduleQ42026.xml",
+  "tbac": "https://home.treasury.gov/system/files/221/TBACRecommendedFinancingTableByRefundingQuarter-11042026.pdf",
+  "pres": "https://home.treasury.gov/system/files/221/TreasuryPresentationToTBACQ42026.pdf"
+ },
+ "soma_as_of": "2026-12-23",
+ "official": {
+  "2026Q4": {
+   "borrowing": 618,
+   "net_coupon": 361,
+   "buybacks": 75,
+   "net_bills": 332
+  },
+  "2027Q1": {
+   "borrowing": 800,
+   "net_coupon": 348,
+   "buybacks": 80,
+   "net_bills": 532
+  }
+ },
+ "tbac": {
+  "2026-05": {
+   "2-Year": 69,
+   "3-Year": 58,
+   "5-Year": 70,
+   "7-Year": 44,
+   "10-Year": 42,
+   "20-Year": 16,
+   "30-Year": 25,
+   "TIPS": 19,
+   "FRN": 28
+  },
+  "2026-06": {
+   "2-Year": 69,
+   "3-Year": 58,
+   "5-Year": 70,
+   "7-Year": 44,
+   "10-Year": 39,
+   "20-Year": 13,
+   "30-Year": 22,
+   "TIPS": 24,
+   "FRN": 28
+  },
+  "2026-07": {
+   "2-Year": 69,
+   "3-Year": 58,
+   "5-Year": 70,
+   "7-Year": 44,
+   "10-Year": 39,
+   "20-Year": 13,
+   "30-Year": 22,
+   "TIPS": 21,
+   "FRN": 30
+  },
+  "2026-08": {
+   "2-Year": 69,
+   "3-Year": 58,
+   "5-Year": 70,
+   "7-Year": 44,
+   "10-Year": 42,
+   "20-Year": 16,
+   "30-Year": 25,
+   "TIPS": 8,
+   "FRN": 28
+  },
+  "2026-09": {
+   "2-Year": 69,
+   "3-Year": 58,
+   "5-Year": 70,
+   "7-Year": 44,
+   "10-Year": 39,
+   "20-Year": 13,
+   "30-Year": 22,
+   "TIPS": 19,
+   "FRN": 28
+  },
+  "2026-10": {
+   "2-Year": 69,
+   "3-Year": 58,
+   "5-Year": 70,
+   "7-Year": 44,
+   "10-Year": 39,
+   "20-Year": 13,
+   "30-Year": 22,
+   "TIPS": 26,
+   "FRN": 30
+  },
+  "2026-11": {
+   "2-Year": 69,
+   "3-Year": 58,
+   "5-Year": 70,
+   "7-Year": 44,
+   "10-Year": 42,
+   "20-Year": 16,
+   "30-Year": 25,
+   "TIPS": 19,
+   "FRN": 28
+  },
+  "2026-12": {
+   "2-Year": 69,
+   "3-Year": 58,
+   "5-Year": 70,
+   "7-Year": 44,
+   "10-Year": 39,
+   "20-Year": 13,
+   "30-Year": 22,
+   "TIPS": 24,
+   "FRN": 28
+  },
+  "2027-01": {
+   "2-Year": 69,
+   "3-Year": 58,
+   "5-Year": 70,
+   "7-Year": 44,
+   "10-Year": 39,
+   "20-Year": 13,
+   "30-Year": 22,
+   "TIPS": 21,
+   "FRN": 30
+  },
+  "2027-02": {
+   "2-Year": 69,
+   "3-Year": 58,
+   "5-Year": 70,
+   "7-Year": 44,
+   "10-Year": 42,
+   "20-Year": 16,
+   "30-Year": 25,
+   "TIPS": 9,
+   "FRN": 28
+  },
+  "2027-03": {
+   "2-Year": 69,
+   "3-Year": 58,
+   "5-Year": 70,
+   "7-Year": 44,
+   "10-Year": 39,
+   "20-Year": 13,
+   "30-Year": 22,
+   "TIPS": 19,
+   "FRN": 28
+  },
+  "2027-04": {
+   "2-Year": 69,
+   "3-Year": 58,
+   "5-Year": 70,
+   "7-Year": 44,
+   "10-Year": 39,
+   "20-Year": 13,
+   "30-Year": 22,
+   "TIPS": 26,
+   "FRN": 30
+  }
+ },
+ "fetched_at": "2026-12-30T09:17:56.196087Z"
+}

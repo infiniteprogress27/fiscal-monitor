@@ -1,0 +1,581 @@
+{
+ "as_of": "2026-12-30T09:19Z",
+ "data": [
+  {
+   "ds": "debt",
+   "name": "联邦债务日报",
+   "last": "2026-12-28",
+   "age": 2,
+   "max": 7,
+   "late": false,
+   "objs": [
+    "debt_structure",
+    "debt_stock"
+   ]
+  },
+  {
+   "ds": "debt_limit",
+   "name": "限额内债务",
+   "last": "2026-12-28",
+   "age": 2,
+   "max": 7,
+   "late": false,
+   "objs": [
+    "debt_limit"
+   ]
+  },
+  {
+   "ds": "tga",
+   "name": "TGA余额",
+   "last": "2026-12-28",
+   "age": 2,
+   "max": 7,
+   "late": false,
+   "objs": [
+    "cash_buyback"
+   ]
+  },
+  {
+   "ds": "dts_flows",
+   "name": "DTS收支",
+   "last": "2026-12-28",
+   "age": 2,
+   "max": 7,
+   "late": false,
+   "objs": [
+    "mts_progress"
+   ]
+  },
+  {
+   "ds": "auctions",
+   "name": "拍卖结果",
+   "last": "2026-12-29",
+   "age": 1,
+   "max": 8,
+   "late": false,
+   "objs": [
+    "qra_cycle"
+   ]
+  },
+  {
+   "ds": "auctions_history",
+   "name": "拍卖历史",
+   "last": "2026-12-29",
+   "age": 1,
+   "max": 14,
+   "late": false,
+   "objs": [
+    "qra_cycle"
+   ]
+  },
+  {
+   "ds": "upcoming",
+   "name": "即将拍卖",
+   "last": "2026-10-29",
+   "age": 62,
+   "max": 2,
+   "late": true,
+   "objs": [
+    "qra_cycle",
+    "issuance_forward"
+   ],
+   "since": "2026-12-30"
+  },
+  {
+   "ds": "issuance_fwd",
+   "name": "月度发行前瞻(算出日)",
+   "last": "2026-12-30",
+   "age": 0,
+   "max": 4,
+   "late": false,
+   "objs": [
+    "issuance_forward"
+   ]
+  },
+  {
+   "ds": "issuance_fwd",
+   "name": "财政部拍卖日历末日(须在80天以后)",
+   "last": "2027-05-01",
+   "age": -122,
+   "max": -80,
+   "late": false,
+   "objs": [
+    "issuance_forward"
+   ]
+  },
+  {
+   "ds": "buybacks",
+   "name": "回购结果",
+   "last": "2026-12-22",
+   "age": 8,
+   "max": 21,
+   "late": false,
+   "objs": [
+    "cash_buyback"
+   ]
+  },
+  {
+   "ds": "buyback_calendar",
+   "name": "回购日历末日",
+   "last": "2027-02-09",
+   "age": -41,
+   "max": 1,
+   "late": false,
+   "objs": [
+    "cash_buyback"
+   ]
+  },
+  {
+   "ds": "qra_history",
+   "name": "QRFE(须含当季)",
+   "last": "2027Q1",
+   "age": -91,
+   "max": 0,
+   "late": false,
+   "objs": [
+    "qra_cycle"
+   ]
+  },
+  {
+   "ds": "gross_issuance",
+   "name": "月度总发行",
+   "last": "2026-12",
+   "age": -1,
+   "max": 14,
+   "late": false,
+   "objs": [
+    "gross_issuance"
+   ]
+  },
+  {
+   "ds": "coupon_sizes",
+   "name": "附息券规模",
+   "last": "2026-12",
+   "age": -1,
+   "max": 20,
+   "late": false,
+   "objs": [
+    "qra_cycle"
+   ]
+  },
+  {
+   "ds": "corp_issuance",
+   "name": "企业债发行",
+   "last": "2026-11",
+   "age": 30,
+   "max": 62,
+   "late": false,
+   "objs": [
+    "gross_issuance"
+   ]
+  },
+  {
+   "ds": "allotments",
+   "name": "投资者类别配售",
+   "last": "2026-12",
+   "age": -1,
+   "max": 45,
+   "late": false,
+   "objs": [
+    "auction_demand"
+   ]
+  },
+  {
+   "ds": "mts",
+   "name": "MTS月度收支",
+   "last": "2026-11",
+   "age": 30,
+   "max": 48,
+   "late": false,
+   "objs": [
+    "mts_progress",
+    "annual_progress"
+   ]
+  },
+  {
+   "ds": "mts_receipts",
+   "name": "MTS收入分科目",
+   "last": "2026-11",
+   "age": 30,
+   "max": 48,
+   "late": false,
+   "objs": [
+    "annual_progress"
+   ]
+  },
+  {
+   "ds": "mts_outlays",
+   "name": "MTS支出分科目",
+   "last": "2026-11",
+   "age": 30,
+   "max": 48,
+   "late": false,
+   "objs": [
+    "annual_progress"
+   ]
+  },
+  {
+   "ds": "mspd_structure",
+   "name": "MSPD存量结构",
+   "last": "2026-11-30",
+   "age": 30,
+   "max": 45,
+   "late": false,
+   "objs": [
+    "structure_maturity"
+   ]
+  },
+  {
+   "ds": "wam",
+   "name": "WAM",
+   "last": "2026-11",
+   "age": 30,
+   "max": 45,
+   "late": false,
+   "objs": [
+    "structure_maturity"
+   ]
+  },
+  {
+   "ds": "supply",
+   "name": "国库券份额",
+   "last": "2026-11",
+   "age": 30,
+   "max": 45,
+   "late": false,
+   "objs": [
+    "supply_structure"
+   ]
+  },
+  {
+   "ds": "soma",
+   "name": "SOMA持仓",
+   "last": "2026-12",
+   "age": -1,
+   "max": 14,
+   "late": false,
+   "objs": [
+    "supply_structure",
+    "holders"
+   ]
+  },
+  {
+   "ds": "tic_series",
+   "name": "TIC国别",
+   "last": "2026-10",
+   "age": 60,
+   "max": 82,
+   "late": false,
+   "objs": [
+    "holders"
+   ]
+  },
+  {
+   "ds": "z1_holders",
+   "name": "Z.1部门持有",
+   "last": "2026Q3",
+   "age": 91,
+   "max": 175,
+   "late": false,
+   "objs": [
+    "holders"
+   ]
+  },
+  {
+   "ds": "avg_rates",
+   "name": "加权利率",
+   "last": "2026-11",
+   "age": 30,
+   "max": 45,
+   "late": false,
+   "objs": [
+    "interest_cost"
+   ]
+  },
+  {
+   "ds": "interest",
+   "name": "利息支出",
+   "last": "2026-11",
+   "age": 30,
+   "max": 48,
+   "late": false,
+   "objs": [
+    "interest_cost"
+   ]
+  },
+  {
+   "ds": "bill1y",
+   "name": "52周国库券利率",
+   "last": "2026-12",
+   "age": -1,
+   "max": 35,
+   "late": false,
+   "objs": [
+    "interest_cost"
+   ]
+  },
+  {
+   "ds": "market",
+   "name": "标普500与10年期",
+   "last": "2026-12-28",
+   "age": 2,
+   "max": 14,
+   "late": false,
+   "objs": [
+    "debt_limit"
+   ]
+  }
+ ],
+ "text": [
+  {
+   "id": "tax_legislation",
+   "name": "税收与收入立法",
+   "layer": "L1",
+   "verified": "2026-12-30",
+   "age": 0,
+   "events": [],
+   "due": false,
+   "limit": 14
+  },
+  {
+   "id": "mandatory_legislation",
+   "name": "强制性支出立法",
+   "layer": "L1",
+   "verified": "2026-12-30",
+   "age": 0,
+   "events": [],
+   "due": false,
+   "limit": 14
+  },
+  {
+   "id": "debt_structure",
+   "name": "总债务结构",
+   "layer": "L1",
+   "verified": "2026-12-30",
+   "age": 0,
+   "events": [],
+   "due": false,
+   "limit": 14
+  },
+  {
+   "id": "debt_limit",
+   "name": "债务上限",
+   "layer": "L1",
+   "verified": "2026-12-30",
+   "age": 0,
+   "events": [],
+   "due": false,
+   "limit": 14
+  },
+  {
+   "id": "caps_sequestration",
+   "name": "支出上限与Sequestration",
+   "layer": "L1",
+   "verified": "2026-12-30",
+   "age": 0,
+   "events": [],
+   "due": false,
+   "limit": 14
+  },
+  {
+   "id": "paygo",
+   "name": "PAYGO记分卡",
+   "layer": "L1",
+   "verified": "2026-12-30",
+   "age": 0,
+   "events": [],
+   "due": false,
+   "limit": 14
+  },
+  {
+   "id": "impoundment",
+   "name": "行政扣款与ICA",
+   "layer": "L1",
+   "verified": "2026-12-30",
+   "age": 0,
+   "events": [],
+   "due": false,
+   "limit": 14
+  },
+  {
+   "id": "cbo_baseline",
+   "name": "CBO基线与评分中枢",
+   "layer": "L2",
+   "verified": "2026-12-30",
+   "age": 0,
+   "events": [],
+   "due": false,
+   "limit": 14
+  },
+  {
+   "id": "budget_cycle",
+   "name": "预算周期",
+   "layer": "L2",
+   "verified": "2026-12-30",
+   "age": 0,
+   "events": [],
+   "due": false,
+   "limit": 14
+  },
+  {
+   "id": "appropriations",
+   "name": "拨款(年度)",
+   "layer": "L2",
+   "verified": "2026-12-30",
+   "age": 0,
+   "events": [],
+   "due": false,
+   "limit": 14
+  },
+  {
+   "id": "fiscal_expansion",
+   "name": "年度财政扩张",
+   "layer": "L2",
+   "verified": "2026-12-30",
+   "age": 0,
+   "events": [],
+   "due": false,
+   "limit": 14
+  },
+  {
+   "id": "annual_progress",
+   "name": "年度收支进度",
+   "layer": "L3",
+   "verified": "2026-12-30",
+   "age": 0,
+   "events": [],
+   "due": false,
+   "static": true
+  },
+  {
+   "id": "mts_progress",
+   "name": "月度收支进度",
+   "layer": "L3",
+   "verified": "2026-12-30",
+   "age": 0,
+   "events": [],
+   "due": false,
+   "limit": 45
+  },
+  {
+   "id": "local_fiscal",
+   "name": "地方收支",
+   "layer": "L3",
+   "verified": "2026-12-30",
+   "age": 0,
+   "events": [],
+   "due": false,
+   "static": true
+  },
+  {
+   "id": "qra_cycle",
+   "name": "QRA周期",
+   "layer": "L4",
+   "verified": "2026-12-30",
+   "age": 0,
+   "events": [],
+   "due": false,
+   "limit": 45
+  },
+  {
+   "id": "issuance_forward",
+   "name": "月度发行总量与前瞻",
+   "layer": "L4",
+   "verified": "2000-01-01",
+   "age": 9860,
+   "events": [],
+   "due": false,
+   "static": true
+  },
+  {
+   "id": "gross_issuance",
+   "name": "总发行对照",
+   "layer": "L4",
+   "verified": "2026-12-30",
+   "age": 0,
+   "events": [],
+   "due": false,
+   "static": true
+  },
+  {
+   "id": "auction_demand",
+   "name": "拍卖需求结构",
+   "layer": "L4",
+   "verified": "2026-12-30",
+   "age": 0,
+   "events": [],
+   "due": false,
+   "static": true
+  },
+  {
+   "id": "funding_forecast",
+   "name": "财年融资预测",
+   "layer": "L4",
+   "verified": "2026-12-30",
+   "age": 0,
+   "events": [],
+   "due": false,
+   "static": true
+  },
+  {
+   "id": "cash_buyback",
+   "name": "TGA与回购管理",
+   "layer": "L4",
+   "verified": "2026-12-30",
+   "age": 0,
+   "events": [],
+   "due": false,
+   "limit": 45
+  },
+  {
+   "id": "debt_stock",
+   "name": "债务存量",
+   "layer": "L5",
+   "verified": "2026-12-30",
+   "age": 0,
+   "events": [],
+   "due": false,
+   "static": true
+  },
+  {
+   "id": "structure_maturity",
+   "name": "存量结构·到期墙·WAM",
+   "layer": "L5",
+   "verified": "2026-12-30",
+   "age": 0,
+   "events": [],
+   "due": false,
+   "static": true
+  },
+  {
+   "id": "supply_structure",
+   "name": "供给结构",
+   "layer": "L5",
+   "verified": "2026-12-30",
+   "age": 0,
+   "events": [],
+   "due": false,
+   "limit": 45
+  },
+  {
+   "id": "holders",
+   "name": "持有人结构",
+   "layer": "L5",
+   "verified": "2026-12-30",
+   "age": 0,
+   "events": [],
+   "due": false,
+   "static": true
+  },
+  {
+   "id": "interest_cost",
+   "name": "利息成本",
+   "layer": "L5",
+   "verified": "2026-12-30",
+   "age": 0,
+   "events": [],
+   "due": false,
+   "static": true
+  }
+ ]
+}

@@ -3,242 +3,313 @@
  "records": [
   {
    "op_date": "2026-12-22",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "名义券 10-20y",
+   "type": "流动性支持",
+   "max_bn": 6.0,
+   "offered_bn": 74.1,
    "accepted_bn": 6.0,
-   "offer_to_max": null
+   "offer_to_max": 12.4
   },
   {
    "op_date": "2026-12-17",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "名义券 5-7y",
+   "type": "流动性支持",
+   "max_bn": 4.0,
+   "offered_bn": 4.89,
    "accepted_bn": 0.9,
-   "offer_to_max": null
+   "offer_to_max": 1.2
   },
   {
    "op_date": "2026-12-16",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "名义券 1Mo-2y",
+   "type": "现金管理",
+   "max_bn": 12.5,
+   "offered_bn": 28.86,
    "accepted_bn": 12.5,
-   "offer_to_max": null
+   "offer_to_max": 2.3
   },
   {
    "op_date": "2026-12-08",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "名义券 20-30y",
+   "type": "流动性支持",
+   "max_bn": 6.0,
+   "offered_bn": 15.97,
    "accepted_bn": 0.91,
-   "offer_to_max": null
+   "offer_to_max": 2.7
   },
   {
    "op_date": "2026-12-03",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "名义券 1Mo-2y",
+   "type": "现金管理",
+   "max_bn": 12.5,
+   "offered_bn": 25.65,
    "accepted_bn": 12.5,
-   "offer_to_max": null
+   "offer_to_max": 2.1
   },
   {
    "op_date": "2026-12-02",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "名义券 10-20y",
+   "type": "流动性支持",
+   "max_bn": 6.0,
+   "offered_bn": 75.78,
    "accepted_bn": 6.0,
-   "offer_to_max": null
+   "offer_to_max": 12.6
   },
   {
    "op_date": "2026-11-19",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "名义券 7-10y",
+   "type": "流动性支持",
+   "max_bn": 4.0,
+   "offered_bn": 3.08,
    "accepted_bn": 0.25,
-   "offer_to_max": null
+   "offer_to_max": 0.8
   },
   {
    "op_date": "2026-11-17",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "名义券 20-30y",
+   "type": "流动性支持",
+   "max_bn": 6.0,
+   "offered_bn": 4.55,
    "accepted_bn": 1.18,
-   "offer_to_max": null
+   "offer_to_max": 0.8
   },
   {
    "op_date": "2026-11-12",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "TIPS 1-10y",
+   "type": "流动性支持",
+   "max_bn": 0.75,
+   "offered_bn": 3.22,
    "accepted_bn": 0.56,
-   "offer_to_max": null
+   "offer_to_max": 4.3
   },
   {
    "op_date": "2026-11-05",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "名义券 1Mo-2y",
+   "type": "流动性支持",
+   "max_bn": 4.0,
+   "offered_bn": 47.32,
    "accepted_bn": 4.0,
-   "offer_to_max": null
+   "offer_to_max": 11.8
   },
   {
    "op_date": "2026-11-04",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "名义券 10-20y",
+   "type": "流动性支持",
+   "max_bn": 6.0,
+   "offered_bn": 39.64,
    "accepted_bn": 6.0,
-   "offer_to_max": null
+   "offer_to_max": 6.6
   },
   {
    "op_date": "2026-10-27",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "名义券 20-30y",
+   "type": "流动性支持",
+   "max_bn": 6.0,
+   "offered_bn": 10.75,
    "accepted_bn": 6.0,
-   "offer_to_max": null
+   "offer_to_max": 1.8
   },
   {
    "op_date": "2026-10-21",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "TIPS 1-10y",
+   "type": "流动性支持",
+   "max_bn": 0.75,
+   "offered_bn": 4.75,
    "accepted_bn": 0.75,
-   "offer_to_max": null
+   "offer_to_max": 6.3
   },
   {
    "op_date": "2026-10-15",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "名义券 10-20y",
+   "type": "流动性支持",
+   "max_bn": 6.0,
+   "offered_bn": 40.84,
    "accepted_bn": 6.0,
-   "offer_to_max": null
+   "offer_to_max": 6.8
   },
   {
    "op_date": "2026-10-08",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "名义券 20-30y",
+   "type": "流动性支持",
+   "max_bn": 6.0,
+   "offered_bn": 14.89,
    "accepted_bn": 6.0,
-   "offer_to_max": null
+   "offer_to_max": 2.5
   },
   {
    "op_date": "2026-10-06",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "名义券 2-3y",
+   "type": "流动性支持",
+   "max_bn": 4.0,
+   "offered_bn": 14.76,
    "accepted_bn": 1.33,
-   "offer_to_max": null
+   "offer_to_max": 3.7
   },
   {
    "op_date": "2026-10-01",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "名义券 10-20y",
+   "type": "流动性支持",
+   "max_bn": 6.0,
+   "offered_bn": 46.39,
    "accepted_bn": 6.0,
-   "offer_to_max": null
+   "offer_to_max": 7.7
   },
   {
    "op_date": "2026-09-29",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "TIPS 1-10y",
+   "type": "流动性支持",
+   "max_bn": 0.75,
+   "offered_bn": 3.98,
    "accepted_bn": 0.6,
-   "offer_to_max": null
+   "offer_to_max": 5.3
   },
   {
    "op_date": "2026-09-24",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "名义券 20-30y",
+   "type": "流动性支持",
+   "max_bn": 6.0,
+   "offered_bn": 10.47,
    "accepted_bn": 4.08,
-   "offer_to_max": null
+   "offer_to_max": 1.7
   },
   {
    "op_date": "2026-09-17",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "名义券 7-10y",
+   "type": "流动性支持",
+   "max_bn": 4.0,
+   "offered_bn": 9.74,
    "accepted_bn": 2.38,
-   "offer_to_max": null
+   "offer_to_max": 2.4
   },
   {
    "op_date": "2026-09-15",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "TIPS 10-30y",
+   "type": "流动性支持",
+   "max_bn": 0.5,
+   "offered_bn": 2.09,
    "accepted_bn": 0.5,
-   "offer_to_max": null
+   "offer_to_max": 4.2
   },
   {
    "op_date": "2026-09-10",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "名义券 10-20y",
+   "type": "流动性支持",
+   "max_bn": 6.0,
+   "offered_bn": 10.49,
    "accepted_bn": 5.19,
-   "offer_to_max": null
+   "offer_to_max": 1.7
   },
   {
    "op_date": "2026-09-09",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "名义券 1Mo-2y",
+   "type": "现金管理",
+   "max_bn": 12.5,
+   "offered_bn": 28.03,
    "accepted_bn": 12.5,
-   "offer_to_max": null
+   "offer_to_max": 2.2
   },
   {
    "op_date": "2026-09-03",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "名义券 1Mo-2y",
+   "type": "现金管理",
+   "max_bn": 12.5,
+   "offered_bn": 28.27,
    "accepted_bn": 12.5,
-   "offer_to_max": null
+   "offer_to_max": 2.3
   },
   {
    "op_date": "2026-08-25",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "名义券 5-7y",
+   "type": "流动性支持",
+   "max_bn": 4.0,
+   "offered_bn": 8.4,
    "accepted_bn": 1.19,
-   "offer_to_max": null
+   "offer_to_max": 2.1
   },
   {
    "op_date": "2026-08-20",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "名义券 3-5y",
+   "type": "流动性支持",
+   "max_bn": 4.0,
+   "offered_bn": 10.16,
    "accepted_bn": 1.86,
-   "offer_to_max": null
+   "offer_to_max": 2.5
   },
   {
    "op_date": "2026-08-18",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "名义券 20-30y",
+   "type": "流动性支持",
+   "max_bn": 2.0,
+   "offered_bn": 19.87,
    "accepted_bn": 2.0,
-   "offer_to_max": null
+   "offer_to_max": 9.9
   },
   {
    "op_date": "2026-08-11",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "名义券 10-20y",
+   "type": "流动性支持",
+   "max_bn": 2.0,
+   "offered_bn": 7.4,
    "accepted_bn": 2.0,
-   "offer_to_max": null
+   "offer_to_max": 3.7
   },
   {
    "op_date": "2026-08-06",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "名义券 1Mo-2y",
+   "type": "流动性支持",
+   "max_bn": 4.0,
+   "offered_bn": 35.79,
    "accepted_bn": 4.0,
-   "offer_to_max": null
+   "offer_to_max": 8.9
   },
   {
    "op_date": "2026-07-28",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "名义券 20-30y",
+   "type": "流动性支持",
+   "max_bn": 2.0,
+   "offered_bn": 21.93,
    "accepted_bn": 2.0,
-   "offer_to_max": null
+   "offer_to_max": 11.0
   },
   {
    "op_date": "2026-07-23",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "名义券 10-20y",
+   "type": "流动性支持",
+   "max_bn": 2.0,
+   "offered_bn": 16.3,
    "accepted_bn": 2.0,
-   "offer_to_max": null
+   "offer_to_max": 8.2
   },
   {
    "op_date": "2026-07-22",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "TIPS 1-10y",
+   "type": "流动性支持",
+   "max_bn": 0.75,
+   "offered_bn": 3.19,
    "accepted_bn": 0.41,
-   "offer_to_max": null
+   "offer_to_max": 4.3
   },
   {
    "op_date": "2026-07-16",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "名义券 20-30y",
+   "type": "流动性支持",
+   "max_bn": 2.0,
+   "offered_bn": 30.54,
    "accepted_bn": 2.0,
-   "offer_to_max": null
+   "offer_to_max": 15.3
   },
   {
    "op_date": "2026-07-09",
-   "bucket": null,
-   "max_bn": null,
+   "bucket": "名义券 2-3y",
+   "type": "流动性支持",
+   "max_bn": 4.0,
+   "offered_bn": 12.46,
    "accepted_bn": 2.29,
-   "offer_to_max": null
+   "offer_to_max": 3.1
   }
  ],
- "fetched_at": "2026-12-30T01:42:58.646612Z"
+ "cum_bn": 566.8,
+ "cum_from": "2024-04-03",
+ "n_ops": 183,
+ "fetched_at": "2026-12-30T09:15:23.856338Z"
 }

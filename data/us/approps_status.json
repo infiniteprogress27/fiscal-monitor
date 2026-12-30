@@ -19,11 +19,10 @@
    "title": "Making appropriations for military construction, the Department of Veterans Affairs, and related agencies for the fiscal year ending September 30, 2027, and for other purposes.",
    "stages": {
     "House Cmte": "2026-04-23",
-    "House Floor": "2026-05-15",
-    "Senate Cmte": "2026-07-13"
+    "House Floor": "2026-05-15"
    },
-   "latest_col": "Senate Cmte",
-   "latest_val": "2026-07-13"
+   "latest_col": "House Floor",
+   "latest_val": "2026-05-15"
   },
   {
    "bill": "FSGG",
@@ -375,5 +374,5 @@
   "119-sres-921": "A resolution expressing the sense of the Senate that the advertisements promoting President Donald Trump that aired in September 2026, which included the direct language \"paid for by the U.S. Government,\" should not be paid for by the United States Government.",
   "119-hr-11425": "To prioritize funding for an expanded and sustained national investment in agriculture research."
  },
- "fetched_at": "2026-12-30T02:56:39.374205Z"
+ "fetched_at": "2026-12-30T09:17:08.000519Z"
 }
