@@ -238,14 +238,7 @@
    "max_bn": null,
    "accepted_bn": 2.29,
    "offer_to_max": null
-  },
-  {
-   "op_date": "2026-07-01",
-   "bucket": null,
-   "max_bn": null,
-   "accepted_bn": 2.0,
-   "offer_to_max": null
   }
  ],
- "fetched_at": "2026-12-28T21:52:40.133700Z"
+ "fetched_at": "2026-12-30T01:42:58.646612Z"
 }
