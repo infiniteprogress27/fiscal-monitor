@@ -2,28 +2,12 @@
  "sample": false,
  "records": [
   {
-   "announce": "2026-12-29",
-   "auction_date": "2026-12-31",
-   "issue_date": "2027-01-05",
-   "type": "Bill",
-   "term": "4-Week",
-   "offering_bn": 90.0
-  },
-  {
-   "announce": "2026-12-29",
-   "auction_date": "2026-12-31",
-   "issue_date": "2027-01-05",
-   "type": "Bill",
-   "term": "8-Week",
-   "offering_bn": 95.0
-  },
-  {
    "announce": "2026-12-31",
    "auction_date": "2027-01-04",
    "issue_date": "2027-01-07",
    "type": "Bill",
    "term": "13-Week",
-   "offering_bn": null
+   "offering_bn": 98.0
   },
   {
    "announce": "2026-12-31",
@@ -31,7 +15,7 @@
    "issue_date": "2027-01-07",
    "type": "Bill",
    "term": "26-Week",
-   "offering_bn": null
+   "offering_bn": 85.0
   },
   {
    "announce": "2026-12-31",
@@ -39,8 +23,80 @@
    "issue_date": "2027-01-07",
    "type": "Bill",
    "term": "6-Week",
+   "offering_bn": 95.0
+  },
+  {
+   "announce": "2027-01-05",
+   "auction_date": "2027-01-06",
+   "issue_date": "2027-01-12",
+   "type": "Bill",
+   "term": "17-Week",
+   "offering_bn": null
+  },
+  {
+   "announce": "2027-01-05",
+   "auction_date": "2027-01-07",
+   "issue_date": "2027-01-12",
+   "type": "Bill",
+   "term": "4-Week",
+   "offering_bn": null
+  },
+  {
+   "announce": "2027-01-05",
+   "auction_date": "2027-01-07",
+   "issue_date": "2027-01-12",
+   "type": "Bill",
+   "term": "8-Week",
+   "offering_bn": null
+  },
+  {
+   "announce": "2027-01-07",
+   "auction_date": "2027-01-11",
+   "issue_date": "2027-01-14",
+   "type": "Bill",
+   "term": "13-Week",
+   "offering_bn": null
+  },
+  {
+   "announce": "2027-01-07",
+   "auction_date": "2027-01-11",
+   "issue_date": "2027-01-14",
+   "type": "Bill",
+   "term": "26-Week",
+   "offering_bn": null
+  },
+  {
+   "announce": "2027-01-07",
+   "auction_date": "2027-01-11",
+   "issue_date": "2027-01-15",
+   "type": "Note",
+   "term": "3-Year",
+   "offering_bn": null
+  },
+  {
+   "announce": "2027-01-07",
+   "auction_date": "2027-01-12",
+   "issue_date": "2027-01-14",
+   "type": "Bill",
+   "term": "6-Week",
+   "offering_bn": null
+  },
+  {
+   "announce": "2027-01-07",
+   "auction_date": "2027-01-12",
+   "issue_date": "2027-01-15",
+   "type": "Note",
+   "term": "9-Year 10-Month",
+   "offering_bn": null
+  },
+  {
+   "announce": "2027-01-07",
+   "auction_date": "2027-01-13",
+   "issue_date": "2027-01-15",
+   "type": "Bond",
+   "term": "29-Year 10-Month",
    "offering_bn": null
   }
  ],
- "fetched_at": "2026-12-31T02:57:25.222411Z"
+ "fetched_at": "2026-12-31T22:50:39.733215Z"
 }

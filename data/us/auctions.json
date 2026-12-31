@@ -2,6 +2,30 @@
  "sample": false,
  "records": [
   {
+   "auction_date": "2026-12-31",
+   "type": "Bill",
+   "term": "8-Week",
+   "cusip": "912797XB8",
+   "offering_bn": 95.0,
+   "high_yield": 4.379,
+   "btc": 2.73,
+   "pd_pct": null,
+   "indirect_pct": null,
+   "tail_bp": null
+  },
+  {
+   "auction_date": "2026-12-31",
+   "type": "Bill",
+   "term": "4-Week",
+   "cusip": "912797WS2",
+   "offering_bn": 90.0,
+   "high_yield": 4.252,
+   "btc": 2.99,
+   "pd_pct": null,
+   "indirect_pct": null,
+   "tail_bp": null
+  },
+  {
    "auction_date": "2026-12-30",
    "type": "Bill",
    "term": "17-Week",
@@ -1382,5 +1406,5 @@
    "tail_bp": null
   }
  ],
- "fetched_at": "2026-12-31T02:57:17.971854Z"
+ "fetched_at": "2026-12-31T22:50:39.558561Z"
 }

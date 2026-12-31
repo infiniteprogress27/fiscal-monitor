@@ -1981,50 +1981,50 @@
    "status": "预期",
    "coupon": 153.0,
    "coupon_mat": 113.4,
-   "bills": 2162.0,
-   "bills_mat": 2209.5,
-   "bills_known": 260.0,
-   "bills_t": 2373.5,
-   "bills_mat_t": 2209.5,
+   "bills": 2206.0,
+   "bills_mat": 2202.6,
+   "bills_known": 538.0,
+   "bills_t": 2354.0,
+   "bills_mat_t": 2202.6,
    "coupon_auc": 366,
-   "bills_auc": 2162.0
+   "bills_auc": 2206.0
   },
   {
    "month": "2027-02",
    "status": "预期",
    "coupon": 375.0,
    "coupon_mat": 312.2,
-   "bills": 2162.0,
-   "bills_mat": 2146.9,
+   "bills": 2206.0,
+   "bills_mat": 2149.7,
    "bills_known": 0,
-   "bills_t": 2402.5,
-   "bills_mat_t": 2197.0,
+   "bills_t": 2401.8,
+   "bills_mat_t": 2182.1,
    "coupon_auc": 361,
-   "bills_auc": 2162.0
+   "bills_auc": 2206.0
   },
   {
    "month": "2027-03",
    "status": "预期",
    "coupon": 561.0,
    "coupon_mat": 324.8,
-   "bills": 2422.0,
-   "bills_mat": 2396.6,
+   "bills": 2466.0,
+   "bills_mat": 2416.6,
    "bills_known": 0,
-   "bills_t": 2691.4,
-   "bills_mat_t": 2528.9,
+   "bills_t": 2684.9,
+   "bills_mat_t": 2524.0,
    "coupon_auc": 362,
-   "bills_auc": 2504.0
+   "bills_auc": 2559.0
   },
   {
    "month": "2027-04",
    "status": "预期",
    "coupon": 371.0,
    "coupon_mat": 337.2,
-   "bills": 2429.0,
-   "bills_mat": 2423.2,
+   "bills": 2484.0,
+   "bills_mat": 2454.5,
    "bills_known": 0,
    "coupon_auc": 371,
-   "bills_auc": 2347.0
+   "bills_auc": 2391.0
   }
  ],
  "quarters": {
@@ -2037,13 +2037,13 @@
    "open_bill_auctions": 0
   },
   "2027Q1": {
-   "flat_net_bills": -7.0,
+   "flat_net_bills": 109.0,
    "off_borrowing": 800,
    "off_net_coupon": 348,
    "off_buybacks": 80,
    "off_net_bills": 532,
-   "open_bill_auctions": 75,
-   "scale": 1.111222181654972
+   "open_bill_auctions": 72,
+   "scale": 1.088757205267576
   }
  },
  "weeks": [
@@ -2251,18 +2251,21 @@
     "17-Week": 75.0,
     "4-Week": 90.0,
     "8-Week": 95.0,
-    "13-Week": 95.0,
-    "26-Week": 82.0,
-    "6-Week": 90.0
+    "13-Week": 98.0,
+    "26-Week": 85.0,
+    "6-Week": 95.0
    },
    "known": [
     "17-Week",
     "4-Week",
-    "8-Week"
+    "8-Week",
+    "13-Week",
+    "26-Week",
+    "6-Week"
    ],
-   "gross": 527.0,
+   "gross": 538.0,
    "mat": 546.0,
-   "net": -19.0
+   "net": -8.0
   },
   {
    "week": "2027-01-11",
@@ -2270,14 +2273,14 @@
     "17-Week": 75.0,
     "4-Week": 90.0,
     "8-Week": 95.0,
-    "13-Week": 95.0,
-    "26-Week": 82.0,
-    "6-Week": 90.0
+    "13-Week": 98.0,
+    "26-Week": 85.0,
+    "6-Week": 95.0
    },
    "known": [],
-   "gross": 527.0,
+   "gross": 538.0,
    "mat": 542.1,
-   "net": -15.1
+   "net": -4.1
   },
   {
    "week": "2027-01-18",
@@ -2285,15 +2288,15 @@
     "17-Week": 75.0,
     "4-Week": 90.0,
     "8-Week": 95.0,
-    "6-Week": 90.0,
-    "13-Week": 95.0,
-    "26-Week": 82.0,
+    "6-Week": 95.0,
+    "13-Week": 98.0,
+    "26-Week": 85.0,
     "52-Week": 54.0
    },
    "known": [],
-   "gross": 581.0,
+   "gross": 592.0,
    "mat": 589.3,
-   "net": -8.3
+   "net": 2.7
   },
   {
    "week": "2027-01-25",
@@ -2301,14 +2304,14 @@
     "17-Week": 75.0,
     "4-Week": 90.0,
     "8-Week": 95.0,
-    "13-Week": 95.0,
-    "26-Week": 82.0,
-    "6-Week": 90.0
+    "13-Week": 98.0,
+    "26-Week": 85.0,
+    "6-Week": 95.0
    },
    "known": [],
-   "gross": 527.0,
-   "mat": 532.0,
-   "net": -5.0
+   "gross": 538.0,
+   "mat": 525.2,
+   "net": 12.8
   },
   {
    "week": "2027-02-01",
@@ -2316,14 +2319,14 @@
     "17-Week": 75.0,
     "4-Week": 90.0,
     "8-Week": 95.0,
-    "13-Week": 95.0,
-    "26-Week": 82.0,
-    "6-Week": 90.0
+    "13-Week": 98.0,
+    "26-Week": 85.0,
+    "6-Week": 95.0
    },
    "known": [],
-   "gross": 527.0,
-   "mat": 523.7,
-   "net": 3.3
+   "gross": 538.0,
+   "mat": 523.8,
+   "net": 14.2
   },
   {
    "week": "2027-02-08",
@@ -2331,14 +2334,14 @@
     "17-Week": 75.0,
     "4-Week": 90.0,
     "8-Week": 95.0,
-    "13-Week": 95.0,
-    "26-Week": 82.0,
-    "6-Week": 90.0
+    "13-Week": 98.0,
+    "26-Week": 85.0,
+    "6-Week": 95.0
    },
    "known": [],
-   "gross": 527.0,
+   "gross": 538.0,
    "mat": 528.8,
-   "net": -1.8
+   "net": 9.2
   },
   {
    "week": "2027-02-15",
@@ -2346,15 +2349,15 @@
     "17-Week": 75.0,
     "4-Week": 90.0,
     "8-Week": 95.0,
-    "6-Week": 90.0,
-    "13-Week": 95.0,
-    "26-Week": 82.0,
+    "6-Week": 95.0,
+    "13-Week": 98.0,
+    "26-Week": 85.0,
     "52-Week": 54.0
    },
    "known": [],
-   "gross": 581.0,
-   "mat": 563.8,
-   "net": 17.2
+   "gross": 592.0,
+   "mat": 568.8,
+   "net": 23.2
   },
   {
    "week": "2027-02-22",
@@ -2362,14 +2365,14 @@
     "17-Week": 75.0,
     "4-Week": 90.0,
     "8-Week": 95.0,
-    "13-Week": 95.0,
-    "26-Week": 82.0,
-    "6-Week": 90.0
+    "13-Week": 98.0,
+    "26-Week": 85.0,
+    "6-Week": 95.0
    },
    "known": [],
-   "gross": 527.0,
-   "mat": 530.7,
-   "net": -3.7
+   "gross": 538.0,
+   "mat": 528.4,
+   "net": 9.6
   },
   {
    "week": "2027-03-01",
@@ -2377,14 +2380,14 @@
     "17-Week": 75.0,
     "4-Week": 90.0,
     "8-Week": 95.0,
-    "13-Week": 95.0,
-    "26-Week": 82.0,
-    "6-Week": 90.0
+    "13-Week": 98.0,
+    "26-Week": 85.0,
+    "6-Week": 95.0
    },
    "known": [],
-   "gross": 527.0,
-   "mat": 516.5,
-   "net": 10.5
+   "gross": 538.0,
+   "mat": 529.8,
+   "net": 8.2
   },
   {
    "week": "2027-03-08",
@@ -2392,14 +2395,14 @@
     "17-Week": 75.0,
     "4-Week": 90.0,
     "8-Week": 95.0,
-    "13-Week": 95.0,
-    "26-Week": 82.0,
-    "6-Week": 90.0
+    "13-Week": 98.0,
+    "26-Week": 85.0,
+    "6-Week": 95.0
    },
    "known": [],
-   "gross": 527.0,
-   "mat": 521.5,
-   "net": 5.5
+   "gross": 538.0,
+   "mat": 526.5,
+   "net": 11.5
   },
   {
    "week": "2027-03-15",
@@ -2407,15 +2410,15 @@
     "17-Week": 75.0,
     "4-Week": 90.0,
     "8-Week": 95.0,
-    "13-Week": 95.0,
-    "26-Week": 82.0,
-    "6-Week": 90.0,
+    "13-Week": 98.0,
+    "26-Week": 85.0,
+    "6-Week": 95.0,
     "52-Week": 54.0
    },
    "known": [],
-   "gross": 581.0,
-   "mat": 569.5,
-   "net": 11.5
+   "gross": 592.0,
+   "mat": 574.5,
+   "net": 17.5
   },
   {
    "week": "2027-03-22",
@@ -2423,14 +2426,14 @@
     "17-Week": 75.0,
     "4-Week": 90.0,
     "8-Week": 95.0,
-    "13-Week": 95.0,
-    "26-Week": 82.0,
-    "6-Week": 90.0
+    "13-Week": 98.0,
+    "26-Week": 85.0,
+    "6-Week": 95.0
    },
    "known": [],
-   "gross": 527.0,
-   "mat": 529.9,
-   "net": -2.9
+   "gross": 538.0,
+   "mat": 526.7,
+   "net": 11.3
   },
   {
    "week": "2027-03-29",
@@ -2438,14 +2441,14 @@
     "17-Week": 75.0,
     "4-Week": 90.0,
     "8-Week": 95.0,
-    "13-Week": 95.0,
-    "26-Week": 82.0,
-    "6-Week": 90.0
+    "13-Week": 98.0,
+    "26-Week": 85.0,
+    "6-Week": 95.0
    },
    "known": [],
-   "gross": 527.0,
-   "mat": 532.0,
-   "net": -5.0
+   "gross": 538.0,
+   "mat": 537.0,
+   "net": 1.0
   },
   {
    "week": "2027-04-05",
@@ -2453,14 +2456,14 @@
     "17-Week": 75.0,
     "4-Week": 90.0,
     "8-Week": 95.0,
-    "13-Week": 95.0,
-    "26-Week": 82.0,
-    "6-Week": 90.0
+    "13-Week": 98.0,
+    "26-Week": 85.0,
+    "6-Week": 95.0
    },
    "known": [],
-   "gross": 527.0,
-   "mat": 524.9,
-   "net": 2.1
+   "gross": 538.0,
+   "mat": 532.9,
+   "net": 5.1
   },
   {
    "week": "2027-04-12",
@@ -2468,15 +2471,15 @@
     "17-Week": 75.0,
     "4-Week": 90.0,
     "8-Week": 95.0,
-    "13-Week": 95.0,
-    "26-Week": 82.0,
-    "6-Week": 90.0,
+    "13-Week": 98.0,
+    "26-Week": 85.0,
+    "6-Week": 95.0,
     "52-Week": 54.0
    },
    "known": [],
-   "gross": 581.0,
-   "mat": 566.1,
-   "net": 14.9
+   "gross": 592.0,
+   "mat": 574.1,
+   "net": 17.9
   },
   {
    "week": "2027-04-19",
@@ -2484,14 +2487,14 @@
     "17-Week": 75.0,
     "4-Week": 90.0,
     "8-Week": 95.0,
-    "13-Week": 95.0,
-    "26-Week": 82.0,
-    "6-Week": 90.0
+    "13-Week": 98.0,
+    "26-Week": 85.0,
+    "6-Week": 95.0
    },
    "known": [],
-   "gross": 527.0,
-   "mat": 527.0,
-   "net": -0.0
+   "gross": 538.0,
+   "mat": 535.0,
+   "net": 3.0
   },
   {
    "week": "2027-04-26",
@@ -2499,24 +2502,24 @@
     "17-Week": 75.0,
     "4-Week": 90.0,
     "8-Week": 95.0,
-    "13-Week": 95.0,
-    "26-Week": 82.0,
-    "6-Week": 90.0
+    "13-Week": 98.0,
+    "26-Week": 85.0,
+    "6-Week": 95.0
    },
    "known": [],
-   "gross": 527.0,
-   "mat": 532.4,
-   "net": -5.4
+   "gross": 538.0,
+   "mat": 534.7,
+   "net": 3.3
   }
  ],
- "first_open": "2027-01-07",
+ "first_open": "2027-01-12",
  "bill_sizes": {
   "4-Week": 90.0,
-  "6-Week": 90.0,
+  "6-Week": 95.0,
   "8-Week": 95.0,
-  "13-Week": 95.0,
+  "13-Week": 98.0,
   "17-Week": 75.0,
-  "26-Week": 82.0,
+  "26-Week": 85.0,
   "52-Week": 54.0
  },
  "missing_size": [],
@@ -2857,7 +2860,7 @@
   "tbac": "https://home.treasury.gov/system/files/221/TBACRecommendedFinancingTableByRefundingQuarter-11042026.pdf",
   "pres": "https://home.treasury.gov/system/files/221/TreasuryPresentationToTBACQ42026.pdf"
  },
- "soma_as_of": "2026-12-23",
+ "soma_as_of": "2026-12-30",
  "official": {
   "2026Q4": {
    "borrowing": 618,
@@ -3006,5 +3009,5 @@
    "FRN": 30
   }
  },
- "fetched_at": "2026-12-31T02:57:41.038580Z"
+ "fetched_at": "2026-12-31T22:50:42.854866Z"
 }
