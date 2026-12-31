@@ -106,8 +106,8 @@
    "cbo": null
   },
   "119-s-5985": {
-   "date": "2026-12-18",
-   "text": "Presented to President.",
+   "date": "2026-12-30",
+   "text": "Signed by President.",
    "cbo": null
   },
   "119-hr-1520": {
@@ -122,7 +122,7 @@
   },
   "119-s-4784": {
    "date": "2026-12-20",
-   "text": "Motion by Senator Thune to reconsider the vote (Record Vote No. 195) by which cloture was not invoked on the motion to proceed to the measure agreed to in Senate by Voice Vote. (CR S6814)",
+   "text": "Upon reconsideration, cloture on the motion to proceed to the measure not invoked in Senate by Yea-Nay Vote. 56 - 42. Record Vote Number: 340.",
    "cbo": "2026-09-28T18:40:00Z"
   }
  },
@@ -145,7 +145,7 @@
   }
  },
  "obj_last_change": {
-  "mandatory_legislation": "2026-12-23",
+  "mandatory_legislation": "2026-12-30",
   "caps_sequestration": "2026-08-10",
   "impoundment": "2026-12-30",
   "cbo_baseline": "2026-08-10",
