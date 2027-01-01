@@ -1,11 +1,11 @@
 {
- "as_of": "2027-01-01T01:43Z",
+ "as_of": "2027-01-01T03:04Z",
  "data": [
   {
    "ds": "debt",
    "name": "联邦债务日报",
-   "last": "2026-12-29",
-   "age": 3,
+   "last": "2026-12-30",
+   "age": 2,
    "max": 7,
    "late": false,
    "objs": [
@@ -16,8 +16,8 @@
   {
    "ds": "debt_limit",
    "name": "限额内债务",
-   "last": "2026-12-29",
-   "age": 3,
+   "last": "2026-12-30",
+   "age": 2,
    "max": 7,
    "late": false,
    "objs": [
@@ -27,8 +27,8 @@
   {
    "ds": "tga",
    "name": "TGA余额",
-   "last": "2026-12-29",
-   "age": 3,
+   "last": "2026-12-30",
+   "age": 2,
    "max": 7,
    "late": false,
    "objs": [
@@ -38,8 +38,8 @@
   {
    "ds": "dts_flows",
    "name": "DTS收支",
-   "last": "2026-12-29",
-   "age": 3,
+   "last": "2026-12-30",
+   "age": 2,
    "max": 7,
    "late": false,
    "objs": [
@@ -83,8 +83,8 @@
   {
    "ds": "issuance_fwd",
    "name": "月度发行前瞻(算出日)",
-   "last": "2026-12-31",
-   "age": 1,
+   "last": "2027-01-01",
+   "age": 0,
    "max": 4,
    "late": false,
    "objs": [

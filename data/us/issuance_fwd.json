@@ -1,5 +1,5 @@
 {
- "today": "2026-12-31",
+ "today": "2027-01-01",
  "calendar": {
   "name": "Nov26_Refunding_Auction_Calendar_Official_v2",
   "start": "2026-11-04",
@@ -1713,138 +1713,6 @@
  ],
  "months": [
   {
-   "month": "2025-01",
-   "status": "实际",
-   "coupon": 365.0,
-   "coupon_mat": 284.4,
-   "bills": 2284.0,
-   "bills_mat": 1630.9,
-   "bills_known": 2284.0,
-   "coupon_auc": 365.0,
-   "bills_auc": 2302.0
-  },
-  {
-   "month": "2025-02",
-   "status": "实际",
-   "coupon": 361.0,
-   "coupon_mat": 206.3,
-   "bills": 1939.0,
-   "bills_mat": 1950.9,
-   "bills_known": 1939.0,
-   "coupon_auc": 361.0,
-   "bills_auc": 1905.0
-  },
-  {
-   "month": "2025-03",
-   "status": "实际",
-   "coupon": 361.0,
-   "coupon_mat": 145.3,
-   "bills": 1789.0,
-   "bills_mat": 2000.9,
-   "bills_known": 1789.0,
-   "coupon_auc": 361.0,
-   "bills_auc": 1928.0
-  },
-  {
-   "month": "2025-04",
-   "status": "实际",
-   "coupon": 370.0,
-   "coupon_mat": 254.0,
-   "bills": 2089.0,
-   "bills_mat": 2184.9,
-   "bills_known": 2089.0,
-   "coupon_auc": 370.0,
-   "bills_auc": 2009.0
-  },
-  {
-   "month": "2025-05",
-   "status": "实际",
-   "coupon": 171.0,
-   "coupon_mat": 198.7,
-   "bills": 2023.0,
-   "bills_mat": 2079.9,
-   "bills_known": 2023.0,
-   "coupon_auc": 370.0,
-   "bills_auc": 1949.0
-  },
-  {
-   "month": "2025-06",
-   "status": "实际",
-   "coupon": 565.0,
-   "coupon_mat": 146.8,
-   "bills": 1589.0,
-   "bills_mat": 1807.9,
-   "bills_known": 1589.0,
-   "coupon_auc": 366.0,
-   "bills_auc": 1772.0
-  },
-  {
-   "month": "2025-07",
-   "status": "实际",
-   "coupon": 366.0,
-   "coupon_mat": 256.7,
-   "bills": 2303.0,
-   "bills_mat": 2090.9,
-   "bills_known": 2303.0,
-   "coupon_auc": 366.0,
-   "bills_auc": 2165.0
-  },
-  {
-   "month": "2025-08",
-   "status": "实际",
-   "coupon": 161.0,
-   "coupon_mat": 198.5,
-   "bills": 2005.0,
-   "bills_mat": 1631.9,
-   "bills_known": 2005.0,
-   "coupon_auc": 360.0,
-   "bills_auc": 2010.0
-  },
-  {
-   "month": "2025-09",
-   "status": "实际",
-   "coupon": 561.0,
-   "coupon_mat": 162.7,
-   "bills": 2260.0,
-   "bills_mat": 2231.9,
-   "bills_known": 2260.0,
-   "coupon_auc": 362.0,
-   "bills_auc": 2300.0
-  },
-  {
-   "month": "2025-10",
-   "status": "实际",
-   "coupon": 371.0,
-   "coupon_mat": 273.2,
-   "bills": 2447.0,
-   "bills_mat": 2250.8,
-   "bills_known": 2447.0,
-   "coupon_auc": 371.0,
-   "bills_auc": 2431.0
-  },
-  {
-   "month": "2025-11",
-   "status": "实际",
-   "coupon": 172.0,
-   "coupon_mat": 213.3,
-   "bills": 2168.0,
-   "bills_mat": 2037.9,
-   "bills_known": 2168.0,
-   "coupon_auc": 371.0,
-   "bills_auc": 2148.0
-  },
-  {
-   "month": "2025-12",
-   "status": "实际",
-   "coupon": 566.0,
-   "coupon_mat": 171.7,
-   "bills": 2187.0,
-   "bills_mat": 2362.9,
-   "bills_known": 2187.0,
-   "coupon_auc": 367.0,
-   "bills_auc": 2400.0
-  },
-  {
    "month": "2026-01",
    "status": "实际",
    "coupon": 140.0,
@@ -2047,22 +1915,6 @@
   }
  },
  "weeks": [
-  {
-   "week": "2026-11-02",
-   "terms": {
-    "13-Week": 95.0,
-    "26-Week": 82.0,
-    "6-Week": 100.0
-   },
-   "known": [
-    "13-Week",
-    "26-Week",
-    "6-Week"
-   ],
-   "gross": 277.0,
-   "mat": 523.6,
-   "net": -246.6
-  },
   {
    "week": "2026-11-09",
    "terms": {
@@ -3009,5 +2861,5 @@
    "FRN": 30
   }
  },
- "fetched_at": "2026-12-31T22:50:42.854866Z"
+ "fetched_at": "2027-01-01T03:03:38.214345Z"
 }
