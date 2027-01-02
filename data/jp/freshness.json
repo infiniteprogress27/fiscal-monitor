@@ -1,11 +1,11 @@
 {
- "as_of": "2027-01-01T22:52Z",
+ "as_of": "2027-01-02T01:44Z",
  "data": [
   {
    "ds": "jgb_yields",
    "name": "国债利率",
    "last": "2026-12-25",
-   "age": 7,
+   "age": 8,
    "max": 10,
    "late": false,
    "objs": [
@@ -16,7 +16,7 @@
    "ds": "auctions_jp",
    "name": "招标日历与结果",
    "last": "2027-03-30",
-   "age": -88,
+   "age": -87,
    "max": 0,
    "late": false,
    "objs": [
@@ -27,7 +27,7 @@
    "ds": "tbill_jp",
    "name": "国库短期证券日历末日(须在20天以后)",
    "last": "2027-03-26",
-   "age": -84,
+   "age": -83,
    "max": -20,
    "late": false,
    "objs": [
@@ -38,7 +38,7 @@
    "ds": "treasury_flows",
    "name": "对民间收支实绩与发行见込",
    "last": "2026-11",
-   "age": 32,
+   "age": 33,
    "max": 45,
    "late": false,
    "objs": [
@@ -49,7 +49,7 @@
    "ds": "tbill_jp",
    "name": "国库短期证券结果",
    "last": "2026-12-17",
-   "age": 15,
+   "age": 16,
    "max": 25,
    "late": false,
    "objs": [
@@ -60,7 +60,7 @@
    "ds": "tax_progress",
    "name": "税收累计",
    "last": "2026-10",
-   "age": 62,
+   "age": 63,
    "max": 68,
    "late": false,
    "objs": [
@@ -71,7 +71,7 @@
    "ds": "holders_jp",
    "name": "持有者份额",
    "last": "2026Q3",
-   "age": 93,
+   "age": 94,
    "max": 185,
    "late": false,
    "objs": [
@@ -82,7 +82,7 @@
    "ds": "macro_jp",
    "name": "日银总资产",
    "last": "2026-11",
-   "age": 32,
+   "age": 33,
    "max": 50,
    "late": false,
    "objs": [
@@ -96,7 +96,7 @@
    "name": "立法 · 税制与财源",
    "layer": "L1",
    "verified": "2026-12-30",
-   "age": 2,
+   "age": 3,
    "events": [],
    "due": false,
    "limit": 14
@@ -106,7 +106,7 @@
    "name": "发行合法性约束 · 特例国债法",
    "layer": "L1",
    "verified": "2026-12-30",
-   "age": 2,
+   "age": 3,
    "events": [],
    "due": false,
    "limit": 14
@@ -116,7 +116,7 @@
    "name": "支出约束 · 骨太目安与基本财政收支目标",
    "layer": "L1",
    "verified": "2026-12-30",
-   "age": 2,
+   "age": 3,
    "events": [],
    "due": false,
    "limit": 14
@@ -126,7 +126,7 @@
    "name": "中长期经济财政测算 · 版本矩阵",
    "layer": "L2",
    "verified": "2026-12-30",
-   "age": 2,
+   "age": 3,
    "events": [],
    "due": false,
    "limit": 14
@@ -136,7 +136,7 @@
    "name": "预算周期与当初预算构成",
    "layer": "L2",
    "verified": "2026-12-30",
-   "age": 2,
+   "age": 3,
    "events": [],
    "due": false,
    "limit": 14
@@ -146,7 +146,7 @@
    "name": "补充预算与预备费 · 年度财政扩张",
    "layer": "L2",
    "verified": "2026-12-30",
-   "age": 2,
+   "age": 3,
    "events": [],
    "due": false,
    "limit": 14
@@ -156,7 +156,7 @@
    "name": "税收进度 · 当初/决算三口径",
    "layer": "L3",
    "verified": "2026-12-30",
-   "age": 2,
+   "age": 3,
    "events": [],
    "due": false,
    "limit": 45
@@ -166,7 +166,7 @@
    "name": "国库对民间收支",
    "layer": "L3",
    "verified": "2026-12-30",
-   "age": 2,
+   "age": 3,
    "events": [],
    "due": false,
    "limit": 45
@@ -176,7 +176,7 @@
    "name": "地方财政 · 央地划分",
    "layer": "L3",
    "verified": "2026-12-30",
-   "age": 2,
+   "age": 3,
    "events": [],
    "due": false,
    "limit": 45
@@ -186,7 +186,7 @@
    "name": "国债发行计划 · 日历基准结构",
    "layer": "L4",
    "verified": "2026-12-30",
-   "age": 2,
+   "age": 3,
    "events": [],
    "due": false,
    "limit": 45
@@ -196,7 +196,7 @@
    "name": "日银国债购入 · 供给侧对手方",
    "layer": "L4",
    "verified": "2026-12-30",
-   "age": 2,
+   "age": 3,
    "events": [],
    "due": false,
    "limit": 45
@@ -206,7 +206,7 @@
    "name": "月度发行总量与前瞻",
    "layer": "L4",
    "verified": "2000-01-01",
-   "age": 9862,
+   "age": 9863,
    "events": [],
    "due": false,
    "static": true
@@ -216,7 +216,7 @@
    "name": "招标监控",
    "layer": "L4",
    "verified": "2026-12-30",
-   "age": 2,
+   "age": 3,
    "events": [],
    "due": false,
    "limit": 45
@@ -226,7 +226,7 @@
    "name": "国债残高 · 长周期与/GDP",
    "layer": "L5",
    "verified": "2026-12-30",
-   "age": 2,
+   "age": 3,
    "events": [],
    "due": false,
    "limit": 45
@@ -236,7 +236,7 @@
    "name": "持有者结构",
    "layer": "L5",
    "verified": "2026-12-30",
-   "age": 2,
+   "age": 3,
    "events": [],
    "due": false,
    "limit": 45
@@ -246,7 +246,7 @@
    "name": "利息成本 · 预算假定利率",
    "layer": "L5",
    "verified": "2026-12-30",
-   "age": 2,
+   "age": 3,
    "events": [],
    "due": false,
    "limit": 45
@@ -256,7 +256,7 @@
    "name": "国债利率曲线",
    "layer": "L5",
    "verified": "2026-12-30",
-   "age": 2,
+   "age": 3,
    "events": [],
    "due": false,
    "limit": 45
